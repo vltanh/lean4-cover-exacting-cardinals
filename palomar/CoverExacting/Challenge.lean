@@ -316,7 +316,7 @@ section
 open FirstOrder FirstOrder.Language
 variable {V : Type u} [L.Structure V]
 
-/-- The name given to a term by the names of its variables. -/
+/-- The value of the term `t` when its variables have the values `v`. -/
 def tv {n : ℕ} (t : L.Term (Empty ⊕ Fin n)) (v : Fin n → V) : V := t.realize (Sum.elim Empty.elim v)
 
 end
@@ -690,8 +690,8 @@ theorem proposition2_5_2 {Y l : V} (h : IsExactingRel Y l) : IsRegIn (HD Y) l :=
   sorry
 
 /-- The cardinal `κ` is `ω₁`-strongly compact if and only if for every cardinal `l ≥ κ` there are a
-nontrivial elementary embedding `j : V → M` and `s ∈ M` such that `j[l] ⊆ s` and `|s|^M < j(κ)`
-(`claim:embeddings`). -/
+nontrivial elementary embedding `j : V → M` and `s ∈ M` such that `j[l] ⊆ s` and
+`|s|^M < j(κ)`. -/
 theorem isOmega1StronglyCompact_iff {κ : V} (hκ : IsCard κ) : IsOmega1StronglyCompact κ ↔
     ∀ l, IsCard l → κ ⊆ l → ∃ (j : V → V) (M : V → Prop), IsEmbedding j M ∧ (∃ x, j x ≠ x) ∧
       ∃ s, M s ∧ (∀ α, α ∈ l → j α ∈ s) ∧ SizeLtIn M s (j κ) := by

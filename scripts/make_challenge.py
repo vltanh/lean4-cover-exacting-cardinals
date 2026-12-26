@@ -23,6 +23,11 @@ NOTATION = re.compile(r'^@\[inherit_doc\] scoped (?:infix|prefix|notation)\S* ".
 # The directory of the modules of each root.
 ROOTS = {'CoverExacting': ROOT, 'SetModel': ROOT / '.lake/packages/SetModel'}
 
+# Docstrings that describe a definition by its use elsewhere in the package, with the text for here.
+DOCSTRINGS = {
+    'SetModel.tv': '/-- The value of the term `t` when its variables have the values `v`. -/',
+}
+
 SCOPE = re.compile(r'^(?:noncomputable )?(namespace|section)\b\s*(\S*)')
 
 
@@ -128,6 +133,8 @@ def definitions() -> str:
                     out += ['end', ''] if last[0] == ns else ['end', '', f'end {last[0]}', '']
                 out += ([] if last is not None and last[0] == ns else [f'namespace {ns}', '']) + ['section', '', *ctx, '']
                 last = head
+            if full in DOCSTRINGS:
+                text = re.sub(r'\A/--.*?-/', lambda _: DOCSTRINGS[full], text, count=1, flags=re.S)
             out += [text, '']
             symbol = symbols.get(full.removeprefix(f'{ns}.'))
             if symbol:

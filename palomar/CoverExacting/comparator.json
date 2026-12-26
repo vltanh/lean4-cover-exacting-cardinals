@@ -1,0 +1,23 @@
+{
+  "challenge_module": "CoverExacting.Challenge",
+  "solution_module": "CoverExacting.Solution",
+  "theorem_names": [
+    "CoverExactingChallenge.main_theorem",
+    "CoverExactingChallenge.answer_to_question",
+    "CoverExactingChallenge.lemma2_4",
+    "CoverExactingChallenge.proposition2_5_1",
+    "CoverExactingChallenge.proposition2_5_2",
+    "CoverExactingChallenge.isOmega1StronglyCompact_iff",
+    "CoverExactingChallenge.proposition3_1",
+    "CoverExactingChallenge.solovay_splitting",
+    "CoverExactingChallenge.theorem3_2",
+    "CoverExactingChallenge.corollary3_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
