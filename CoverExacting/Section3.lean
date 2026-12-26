@@ -134,10 +134,9 @@ theorem isClub_limitPoints (hj : IsEmbedding j M) {δ s : V} (hδ : IsReg δ) (h
 /-- **The first claim in the proof of Proposition 3.1** (`claim:T`): `T` belongs to `HOD_{j(Y)}` of
 `M`, and its size there is less than `j(κ)`. -/
 theorem proposition3_1_claim1 [IsZF (classSub M)] (hj : IsEmbedding j M) {Y δ l κ S s : V}
-    (hδ : IsReg δ) (hω : omega ∈ δ) (hl : IsOrd l) (hlδ : l ⊆ δ) (hS : HD Y S) (hSf : IsFn S l)
-    (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ)
+    (hδ : IsReg δ) (hω : omega ∈ δ) (hl : IsOrd l) (hS : HD Y S)
     (hSd : ∀ ξ, ξ ∈ l → ∀ η, η ∈ l → ∀ α, α ∈ app S ξ → α ∈ app S η → ξ = η)
-    (hκ : IsCard κ) (hκδ : κ ⊆ δ) (hs : M s) (hsδ : ∀ α, α ∈ δ → j α ∈ s)
+    (hκ : IsCard κ) (hs : M s) (hsδ : ∀ α, α ∈ δ → j α ∈ s)
     (hsκ : SizeLtIn M s (j κ)) :
     HODIn M (j Y) (coverT j M S l (bigU δ j)) ∧
       SizeLtIn (HODIn M (j Y)) (coverT j M S l (bigU δ j)) (j κ) := by
@@ -205,8 +204,7 @@ theorem proposition3_1_claim1 [IsZF (classSub M)] (hj : IsEmbedding j M) {Y δ l
 
 /-- **The second claim in the proof of Proposition 3.1** (`claim:jT`): `j[l] ⊆ T`. -/
 theorem proposition3_1_claim2 (hj : IsEmbedding j M) {δ l S : V} (hδ : IsReg δ) (hω : omega ∈ δ)
-    (hl : IsOrd l) (hlδ : l ⊆ δ) (hSf : IsFn S l)
-    (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ) :
+        (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ) :
     ∀ ξ, ξ ∈ l → j ξ ∈ coverT j M S l (bigU δ j) := by
   intro ξ hξ
   have hO := hδ.1.1
@@ -249,8 +247,8 @@ theorem proposition3_1 {Y δ l κ S : V} (hδ : IsReg δ) (hω : omega ∈ δ) (
   obtain ⟨j, M, hj, s, hs, hsδ, hsκ⟩ := hU.exists_isEmbedding
   have := hj.isZFC
   obtain ⟨⟨hY, hT, h1⟩, α, hα, f, ⟨hY', hf, h2⟩, h3⟩ :=
-    proposition3_1_claim1 hj hδ hω hl hlδ hS hSf hSs hSd hκ hκδ hs hsδ hsκ
-  have h4 := proposition3_1_claim2 hj hδ hω hl hlδ hSf hSs
+    proposition3_1_claim1 hj hδ hω hl hS hSd hκ hs hsδ hsκ
+  have h4 := proposition3_1_claim2 hj hδ hω hSs
   intro σ hσl hσ
   -- the statement in `M` about `j(σ)`, witnessed by `T`
   refine (hj.up_iff (P := fun _ c => ∃ τ, HD (c 0) τ ∧ τ ⊆ c 1 ∧ c 2 ⊆ τ ∧
@@ -447,7 +445,7 @@ theorem theorem3_2 {γ l θ : V} (hγ : IsCard γ) (hlγ : l ⊆ γ) (h : IsCove
 /-- **The lift in the proof of Theorem 3.2** (`claim:lift`): if `U` is a fine `ω₁`-complete
 ultrafilter on `P_κ(X)` and `κ ≤ l`, then the sets `A ⊆ P_l(X)` with `A ∩ P_κ(X) ∈ U` form a fine
 `ω₁`-complete ultrafilter on `P_l(X)`. -/
-theorem IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X) (hl : IsOrd l)
+theorem IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X)
     (hκl : κ ⊆ l) :
     IsFineUltrafilter (sep (power (Pk l X)) fun A => A ∩ Pk κ X ∈ U) l X := by
   have hP : Pk κ X ⊆ Pk l X := fun s hs => by
@@ -494,11 +492,11 @@ theorem theorem3_2_second {κ l γ : V} (hκ : IsOmega1StronglyCompact κ) (hl :
   have hδ := isCard_cardSucc (leC_of_subset hθ.2.1)
   obtain ⟨U, hU⟩ := hκ.2 _ hδ fun z hz =>
     hδ.1.trans (hθ.1.1.trans (hγ.1.trans hz (hlγ κ hl)) hγθ) (mem_cardSucc_self hθ.1.1 hθ.2.1)
-  exact theorem3_2 hγ hlγ h hθ hγθ ⟨_, hU.lift h.1.1 (h.1.1.1 κ hl)⟩
+  exact theorem3_2 hγ hlγ h hθ hγθ ⟨_, hU.lift (h.1.1.1 κ hl)⟩
 
 /-- **Corollary 3.3** (`cor:successor`). If `κ ≤ γ` are cardinals and there is a fine `ω₁`-complete
 ultrafilter on `P_κ(γ^{+ω+1})`, then no cardinal greater than `κ` is `γ`-cover exacting. -/
-theorem corollary3_3 {κ γ : V} (hκ : IsCard κ) (hγ : IsCard γ) (hκγ : κ ⊆ γ)
+theorem corollary3_3 {κ γ : V} (hγ : IsCard γ)
     (hU : ∃ U, IsFineUltrafilter U κ (cardSucc (cardSuccOmega γ))) :
     ∀ l, κ ∈ l → ¬ IsCoverExacting γ l := by
   intro l hl h
@@ -506,6 +504,6 @@ theorem corollary3_3 {κ γ : V} (hκ : IsCard κ) (hγ : IsCard γ) (hκγ : κ
   have hlγ := (proposition2_5_1 hγ h).1
   have hωγ : omega ⊆ γ := fun z hz => hlγ z (h.1.1.trans hz h.isExacting.omega_mem)
   exact theorem3_2 hγ hlγ h (isSing_cardSuccOmega hγ hωγ) (self_mem_cardSuccOmega hγ hωγ)
-    ⟨_, hU.lift h.1.1 (h.1.1.1 κ hl)⟩
+    ⟨_, hU.lift (h.1.1.1 κ hl)⟩
 
 end CoverExacting
