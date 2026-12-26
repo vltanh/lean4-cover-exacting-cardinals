@@ -56,7 +56,7 @@ The theorems marked ★ are in the Challenge, [`palomar/CoverExacting/Challenge.
 | Proposition 3.1: the size of a set is bounded in `M`, and the bound in `HOD^M` needs a further step | E5 |
 | Proposition 3.1: that a set is an `ω`-club also needs the continuity of `j` at ordinals of cofinality `ω` | E6 |
 
-The results of the paper hold. The full list is in the [report](docs/CoverExacting/REPORT.md), Section 3. Every proof that the paper gives is followed (Section 7 of the report).
+The results of the paper hold, with the definitions of the source. The full list is in the [report](docs/CoverExacting/REPORT.md), Section 3. Every proof that the paper gives is followed (Section 7 of the report).
 
 ## Trust
 
