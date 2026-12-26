@@ -115,19 +115,23 @@ end Reflecting
 
 variable {V : Type u} [L.Structure V] [IsZFC V]
 
+/-- An exacting cardinal is uncountable. -/
+theorem IsExacting.omega_mem {l : V} (h : IsExacting l) : omega ∈ l :=
+  transfer (n := 1) (P := fun _ _ c => IsExacting (c 0) → omega ∈ c 0) (by prove_up)
+    (fun W _ _ δ c Θ _ hΘ _ hc h => by
+      obtain ⟨X, j, hw⟩ := h.2 Θ hΘ.isLim.1 ((ord_mem_Vs_iff hΘ.isLim.1 h.1.1).1 (hc 0))
+      exact ((hw.elemMap hΘ.reflects).isLim_of_moved h.1 hw.2.2.2.2.1).2) isReg_omega ![l] h
+
 /-- An exacting cardinal is singular of cofinality `ω` (`abl:cofinality`). -/
 theorem IsExacting.isSing {l : V} (h : IsExacting l) :
     IsSing l ∧ ∃ a, a ⊆ l ∧ a ≼ᶜ omega ∧ ∀ α, α ∈ l → ∃ β, β ∈ a ∧ α ∈ β := by
-  have h1 := transfer (n := 1) (P := fun _ _ c => IsExacting (c 0) → omega ∈ c 0 ∧
+  have hω := h.omega_mem
+  obtain ⟨a, ha, haω, hcof⟩ := transfer (n := 1) (P := fun _ _ c => IsExacting (c 0) →
       ∃ a, a ⊆ c 0 ∧ a ≼ᶜ omega ∧ ∀ α, α ∈ c 0 → ∃ β, β ∈ a ∧ α ∈ β) (by prove_up)
     (fun W _ _ δ c Θ _ hΘ _ hc h => by
-      have hl := h.1
-      have hlΘ := (ord_mem_Vs_iff hΘ.isLim.1 hl.1).1 (hc 0)
-      obtain ⟨X, j, hw⟩ := h.2 Θ hΘ.isLim.1 hlΘ
-      have H := hw.elemMap hΘ.reflects
-      exact ⟨(H.isLim_of_moved hl hw.2.2.2.2.1).2,
-        H.exists_cofinal hl hw.2.1 hw.2.2.1 hw.2.2.2.2.2 hw.2.2.2.2.1⟩) isReg_omega ![l] h
-  obtain ⟨hω, a, ha, haω, hcof⟩ := h1
+      obtain ⟨X, j, hw⟩ := h.2 Θ hΘ.isLim.1 ((ord_mem_Vs_iff hΘ.isLim.1 h.1.1).1 (hc 0))
+      exact (hw.elemMap hΘ.reflects).exists_cofinal h.1 hw.2.1 hw.2.2.1 hw.2.2.2.2.2
+        hw.2.2.2.2.1) isReg_omega ![l] h
   exact ⟨⟨h.1, h.1.1.1 _ hω, fun hreg => hreg.not_cofinal hω ha ⟨_, hω, haω⟩ hcof⟩, a, ha, haω,
     hcof⟩
 

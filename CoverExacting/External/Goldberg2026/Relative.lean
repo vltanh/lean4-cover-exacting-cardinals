@@ -87,6 +87,10 @@ theorem IsExactingRel.exists_witness_inter {Y l ζ : V} (h : IsExactingRel Y l) 
   exact hB₀.2 ⟨_, _, H.isWitnessP h.1.1 hw.2.1 hw.2.2.1 hw.2.2.2.2.1 hw.2.2.2.2.2 hζ₀ hB₀.1
     hζm hjζ hYm hjY'⟩
 
+/-- A cardinal that is exacting relative to some set is exacting. -/
+theorem IsExactingRel.isExacting {Y l : V} (h : IsExactingRel Y l) : IsExacting l :=
+  ⟨h.1, fun _ hζ hl => let ⟨X, j, hw⟩ := h.exists_witness_inter hζ hl; ⟨X, j, hw.isWitness⟩⟩
+
 /-- If every set is an element of a set of size at most `γ` relative to which the cardinal `l` is
 exacting, then `l` is `γ`-cover exacting (`goldberg:prop3.4-backward`). -/
 theorem isCoverExacting_of_isExactingRel {γ l : V} (hl : IsCard l)
