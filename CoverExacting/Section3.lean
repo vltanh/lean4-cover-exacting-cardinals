@@ -409,10 +409,10 @@ theorem theorem3_2 {γ l θ : V} (hγ : IsCard γ) (hlγ : l ⊆ γ) (h : IsCove
       hS.isOD (.ord hl.1)) fun u hu => ?_
     obtain ⟨ξ, hξ, rfl⟩ := (mem_lam).1 hu
     exact hS.mem (hSf.opair_app_mem (hlδ ξ hξ))
-  have hcov := proposition3_1 hδs.1 hδs.2.1 hl.1 hlδ hS' (isFn_lam _)
+  have hcov := proposition3_1 hδs.1 hδs.2.1 hl.1 hS'
     (fun ξ hξ => by rw [app_lam hξ]; exact hSs ξ (hlδ ξ hξ))
     (fun ξ hξ η hη => by rw [app_lam hξ, app_lam hη]; exact hSd ξ (hlδ ξ hξ) η (hlδ η hη))
-    hl hlδ hU
+    hl hU
   -- a countable cofinal subset of `l` is covered in `HOD_{Y}` by a set of size less than `l`
   obtain ⟨-, -, a, hal, haω, hcof⟩ := proposition2_5_1 hγ h
   obtain ⟨τ, hτ, hτl, haτ, α, hα, g, hg, hgi⟩ := hcov a hal haω
