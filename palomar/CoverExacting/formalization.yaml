@@ -139,11 +139,15 @@ automation:
   methods:
     - method: "agent"
       models: ["claude-opus-5-6"]
-      framework: "@@FRAMEWORK@@"
+      framework: "Claude Code 2.1.358, in the VS Code extension"
       tool_setup: >-
-        @@SETUP@@
+        The formalize-math-paper skill, version 4.8.3, commit 0d03686b5abc473a871dae2662fafb7de110be9e
+        (https://github.com/vltanh/formalize-math-paper): a main session that read the paper and its sources and wrote the
+        statements, the proofs and the documents; 8 sub-agents (at most 3 at once) for the independent reviews of the
+        statements, the proofs, the cited results, the documents and the literature, for the literature search, and for ideas
+        for further work.
       cost:
-        wall_time: "@@WALL@@"
+        wall_time: "1.8 h elapsed; 1.5 h of sub-agent work, summed, in parallel"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
@@ -180,7 +184,8 @@ review:
     - "Claude Opus 5.6 sub-agent: the statements and the Challenge, against the paper and its sources"
     - "Claude Opus 5.6 sub-agent: the proofs, against the paper's arguments, and the errors and gaps of the paper"
     - "Claude Opus 5.6 sub-agent: the cited results, their statements, arguments and references, against the sources that were available"
-    - "@@REVIEW4@@"
+    - "Claude Opus 5.6 sub-agent: the findings, the README, the metadata and the notes on the sources, against the paper, the available sources and the code"
+    - "Claude Opus 5.6 sub-agent: the account of the literature, the open directions and the simpler proofs, against the works cited"
   notes: >-
     Independent agents compared the statements and the proofs with the paper and its sources, and checked the report. No person has
     reviewed the work.
