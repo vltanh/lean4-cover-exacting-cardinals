@@ -1,5 +1,6 @@
 module
 
+public import CoverExacting.Basic.SingularCardinals
 public import CoverExacting.Section2
 public import CoverExacting.External.BagariaMagidor.Embeddings
 public import CoverExacting.External.Solovay1971.Splitting
@@ -269,37 +270,242 @@ theorem proposition3_1 {Y δ l κ S : V} (hδ : IsReg δ) (hω : omega ∈ δ) (
 `max(|σ|, |Y|)`. -/
 theorem theorem3_2_claim1 {Y R α σ : V} (hα : IsOrd α) (hR : IsWellOn R (Vs α)) (hRY : R ∈ Y)
     (hσ : σ ∈ Vs α) (hσo : ∀ β, β ∈ σ → IsOrd β) :
-    ∃ τ, HD Y τ ∧ σ ⊆ τ ∧ (τ ≼ᶜ σ ∨ τ ≼ᶜ Y) := sorry
+    ∃ τ, HD Y τ ∧ σ ⊆ τ ∧ (τ ≼ᶜ σ ∨ τ ≼ᶜ Y) := by
+  rcases mem_fins_or_omega_leC σ with hfin | hω
+  · exact ⟨σ, .of_fins hfin hσo, Subset.refl σ, .inl (.refl σ)⟩
+  obtain ⟨μ, hμ, h1, h2⟩ := exists_card σ
+  -- the sets of ordinals of size at most `|σ|` that have the rank of `σ` in the well-order `R'`
+  let C : V → V := fun R' => sep (Vs α) fun t => IsWellOn R' (Vs α) ∧
+    app (wrk R' (Vs α)) t = app (wrk R (Vs α)) σ ∧ t ≼ᶜ μ ∧ ∀ β, β ∈ t → IsOrd β
+  have hC : ∀ R' t, t ∈ C R' ↔ t ∈ Vs α ∧ IsWellOn R' (Vs α) ∧
+    app (wrk R' (Vs α)) t = app (wrk R (Vs α)) σ ∧ t ≼ᶜ μ ∧ ∀ β, β ∈ t → IsOrd β :=
+    fun R' t => mem_sep
+  have hCd : DT fun c : Fin 1 → V => sUnion (C (c 0)) := by
+    change DT fun c : Fin 1 → V => sUnion (sep _ _); prove_def
+  have hτ : ∀ z, z ∈ bigU Y (fun R' => sUnion (C R')) ↔ ∃ R', R' ∈ Y ∧ ∃ t, t ∈ C R' ∧ z ∈ t :=
+    fun z => by
+      rw [mem_bigU hCd]
+      exact exists_congr fun R' => and_congr_right fun _ => mem_sUnion
+  refine ⟨bigU Y fun R' => sUnion (C R'), ?_, fun β hβ => ?_, ?_⟩
+  · refine HD.of_subset ?_ fun z hz => ?_
+    · exact IsOD.of_UT (P := Y) (f := fun A c => bigU (c 0) fun R' : A => sUnion (sep (Vs (c 1))
+        fun t : A => IsWellOn R' (Vs (c 1)) ∧ app (wrk R' (Vs (c 1))) t = c 2 ∧ t ≼ᶜ c 3 ∧
+          ∀ β : A, β ∈ t → IsOrd β)) (by prove_up) (c := ![Y, α, app (wrk R (Vs α)) σ, μ])
+        fun i => by
+          fin_cases i
+          · exact IsOD.self Y
+          · exact .ord hα
+          · exact .ord (hR.isOrd_wrk hσ)
+          · exact .ord hμ.1
+    · obtain ⟨R', -, t, ht, hz⟩ := (hτ z).1 hz
+      exact .ord (((hC R' t).1 ht).2.2.2.2 z hz)
+  · exact (hτ β).2 ⟨R, hRY, σ, (hC R σ).2 ⟨hσ, hR, rfl, h1, hσo⟩, hβ⟩
+  · have h3 : bigU Y (fun R' => sUnion (C R')) ≼ᶜ prod Y μ := bigU_leC hCd fun R' _ => by
+      by_cases h : ∃ t, t ∈ C R'
+      · obtain ⟨t, ht⟩ := h
+        obtain ⟨ht1, hR', ht2, ht3, -⟩ := (hC R' t).1 ht
+        refine (leC_of_subset fun z hz => ?_).trans ht3
+        obtain ⟨t', ht', hz⟩ := mem_sUnion.1 hz
+        obtain ⟨h4, -, h5, -⟩ := (hC R' t').1 ht'
+        exact hR'.wrk_inj h4 ht1 (h5.trans ht2.symm) ▸ hz
+      · exact leC_of_subset fun z hz => by
+          obtain ⟨t, ht, -⟩ := mem_sUnion.1 hz; exact absurd ⟨t, ht⟩ h
+    have hωμ : omega ≼ᶜ μ := hω.trans h1
+    rcases leC_total Y μ with h4 | h4
+    · exact .inl (h3.trans ((prod_leC h4 (.refl μ)).trans ((square_leC hωμ).trans h2)))
+    · exact .inr (h3.trans ((prod_leC (.refl Y) h4).trans (square_leC (hωμ.trans h4))))
 
 /-- **The second claim in the proof of Theorem 3.2** (`fact:computing`): if `θ` is a singular cardinal
 greater than `|Y|`, and `Y` contains a well-order of `V_{θ⁺ + 1}`, then `θ⁺` is computed correctly
 in `HOD_{Y}`. -/
 theorem theorem3_2_claim2 {Y R γ θ : V} (hθ : IsSing θ) (hγ : γ ∈ θ) (hY : Y ≼ᶜ γ)
     (hR : IsWellOn R (Vs (succ (cardSucc θ)))) (hRY : R ∈ Y) :
-    cardSuccIn (HD Y) θ = cardSucc θ := sorry
+    cardSuccIn (HD Y) θ = cardSucc θ := by
+  have hθω : omega ≼ᶜ θ := leC_of_subset hθ.2.1
+  have hθO := hθ.1.1
+  obtain ⟨hκs, hκ⟩ := cardSucc_spec hθω
+  have hnot : ¬ ∃ f, HD Y f ∧ IsInj f (cardSucc θ) θ := fun ⟨f, _, hf⟩ =>
+    mem_irrefl _ ((hκ _).2 ⟨hκs.isOrd, f, hf⟩)
+  obtain ⟨hεO, h1, h2⟩ := lst_spec (P := fun μ => ¬ ∃ f, HD Y f ∧ IsInj f μ θ) hκs.isOrd hnot
+  change IsOrd (cardSuccIn (HD Y) θ) at hεO
+  change ¬ ∃ f, HD Y f ∧ IsInj f (cardSuccIn (HD Y) θ) θ at h1
+  change ∀ γ, γ ∈ cardSuccIn (HD Y) θ → ¬ ¬ ∃ f, HD Y f ∧ IsInj f γ θ at h2
+  generalize cardSuccIn (HD Y) θ = ε at hεO h1 h2
+  rcases hεO.trichotomy hκs.isOrd with h3 | h3 | h3
+  · exfalso
+    -- a cofinal subset `σ` of `ε` of size less than `θ`, and a cover `τ` of `σ` in `HOD_{Y}`
+    obtain ⟨σ, hσε, hσθ, hσ⟩ := exists_small_cofinal hθ hεO ((hκ ε).1 h3).2
+    have hαO := hκs.isOrd.succ
+    have hσV : σ ∈ Vs (succ (cardSucc θ)) := by
+      refine (mem_Vs hαO).2 (((isOrd_rk σ).mem_succ_iff hκs.isOrd).2
+        (rk_subset hκs.isOrd fun β hβ => ?_))
+      rw [rk_ord (hεO.mem (hσε β hβ))]
+      exact hκs.isOrd.trans (hσε β hβ) h3
+    obtain ⟨τ, hτ, hστ, hτs⟩ :=
+      theorem3_2_claim1 hαO hR hRY hσV fun β hβ => hεO.mem (hσε β hβ)
+    have hτθ : SizeLt (τ ∩ ε) θ := by
+      have h4 : SizeLt τ θ := by
+        rcases hτs with h4 | h4
+        · obtain ⟨α, hα, h5⟩ := hσθ; exact ⟨α, hα, h4.trans h5⟩
+        · exact ⟨γ, hγ, h4.trans hY⟩
+      obtain ⟨α, hα, h5⟩ := h4
+      exact ⟨α, hα, (leC_of_subset fun z hz => (mem_inter.1 hz).1).trans h5⟩
+    -- in `HOD_{Y}`, the ordinal `ε` is a union of fewer than `θ` sets of size at most `θ`
+    let e := HM.emb Y
+    obtain ⟨ε', hε'⟩ := HM.exists_ord Y hεO
+    obtain ⟨θ', hθ'⟩ := HM.exists_ord Y hθO
+    let τ' : HM Y := ⟨τ, hτ⟩ ∩ ε'
+    have hτ' : e τ' = τ ∩ ε := by rw [e.map_inter, hε']; rfl
+    have hτo : ∀ α, α ∈ τ ∩ ε → IsOrd α := fun α hα => hεO.mem (mem_inter.1 hα).2
+    have h5 : τ' ≼ᶜ θ' := by
+      have h6 : HD Y (τ ∩ ε) := hτ' ▸ τ'.property
+      obtain ⟨α, hα, f, hf, hfi⟩ := h6.sizeLtIn hτo hθ.1 hτθ
+      have h7 : IsInj f (τ ∩ ε) θ := ⟨hfi.1.isFn.isFunc fun x hx =>
+        hθO.trans (hfi.1.app_mem hx) hα, hfi.2⟩
+      exact ⟨⟨f, hf⟩, e.isInj_iff.1 (by rw [hτ', hθ']; exact h7)⟩
+    have hωθ' : omega ⊆ θ' := e.subset_iff.1 (by rw [e.map_omega, hθ']; exact hθ.2.1)
+    have hθ'l : IsLim θ' := e.isLim_iff.1 (by rw [hθ']; exact hθ.1.isLim hθ.2.1)
+    have h6 : ∀ β, β ∈ τ' → succ β ≼ᶜ θ' := fun β hβ => by
+      have h7 : e β ∈ ε := (mem_inter.1 (hτ' ▸ e.mem_iff.2 hβ)).2
+      obtain ⟨f, hf, hfi⟩ := not_not.1 (h2 _ h7)
+      have h8 : β ≼ᶜ θ' := ⟨⟨f, hf⟩, e.isInj_iff.1 (by rw [hθ']; exact hfi)⟩
+      exact succ_leC_of_leC (e.isOrd_iff.1 (hεO.mem h7)) (leC_of_subset hωθ') h8
+    have h7 : ε' ≼ᶜ θ' := by
+      refine (leC_of_subset fun z hz => ?_).trans ((bigU_leC (F := fun β => succ β) (l := θ')
+        (by prove_def) h6).trans ((prod_leC h5 (.refl θ')).trans (square_leC (leC_of_subset hωθ'))))
+      have h8 : e z ∈ ε := hε' ▸ e.mem_iff.2 hz
+      obtain ⟨η, h9, h10⟩ := hσ _ h8
+      have h11 : η ∈ τ ∩ ε := mem_inter.2 ⟨hστ η h9, hσε η h9⟩
+      obtain ⟨η, h12, rfl⟩ := e.mem_map.1 (hτ' ▸ h11)
+      refine (mem_bigU).2 ⟨η, h12, ?_⟩
+      rw [← e.mem_iff, e.map_succ]
+      exact ((hεO.mem h8).mem_succ_iff (hτo _ h11)).2 h10
+    obtain ⟨f, hf⟩ := h7
+    exact h1 ⟨e f, f.property, by rw [← hε', ← hθ']; exact e.isInj_iff.2 hf⟩
+  · exact h3
+  · exact absurd hnot (h2 _ h3)
 
 /-- **Theorem 3.2** (`thm:main`), first part. Let `l` be a cardinal that is `γ`-cover exacting for a
 cardinal `γ ≥ l`. Then for no singular cardinal `θ > γ` there is a fine `ω₁`-complete ultrafilter on
 `P_l(θ⁺)`. -/
 theorem theorem3_2 {γ l θ : V} (hγ : IsCard γ) (hlγ : l ⊆ γ) (h : IsCoverExacting γ l)
-    (hθ : IsSing θ) (hγθ : γ ∈ θ) : ¬ ∃ U, IsFineUltrafilter U l (cardSucc θ) := sorry
+    (hθ : IsSing θ) (hγθ : γ ∈ θ) : ¬ ∃ U, IsFineUltrafilter U l (cardSucc θ) := by
+  intro hU
+  have hl := h.1
+  have hθω : omega ≼ᶜ θ := leC_of_subset hθ.2.1
+  obtain ⟨hδs, hδ⟩ := cardSucc_spec hθω
+  have hlδ : l ⊆ cardSucc θ := fun z hz =>
+    hδs.isOrd.trans (hθ.1.1.trans (hlγ z hz) hγθ) (mem_cardSucc_self hθ.1.1 hθ.2.1)
+  -- a set `Y` that contains a well-order of `V_α`, such that `l` is exacting relative to `Y`
+  obtain ⟨R, hR⟩ := exists_isWellOn (Vs (succ (cardSucc θ)))
+  have h12 : IsCoverExacting γ l ↔ ∀ x, ∃ Y, x ∈ Y ∧ Y ≼ᶜ γ ∧ IsExactingRel Y l :=
+    (lemma2_4 hγ hl).out 1 2
+  obtain ⟨Y, hRY, hY, hrel⟩ := h12.1 h R
+  -- a sequence of disjoint stationary subsets of `θ⁺ ∩ cof(ω)` in `HOD_{Y}`
+  have hs : IsSuccCardIn (HD Y) (cardSucc θ) :=
+    ⟨θ, ⟨hθ.1.1, fun α hα ⟨f, _, hf⟩ => hθ.1.2 α hα ⟨f, hf⟩⟩,
+      (theorem3_2_claim2 hθ hγθ hY hR hRY).symm⟩
+  obtain ⟨S, hS, hSf, hSs, hSd, -⟩ := solovay_splitting hδs.1 hδs.2.1 hs
+  have hS' : HD Y (lam l fun ξ => app S ξ) := by
+    refine HD.of_subset (IsOD.op₂ (F := fun _ S l => lam l fun ξ => app S ξ) (by prove_up)
+      hS.isOD (.ord hl.1)) fun u hu => ?_
+    obtain ⟨ξ, hξ, rfl⟩ := (mem_lam).1 hu
+    exact hS.mem (hSf.opair_app_mem (hlδ ξ hξ))
+  have hcov := proposition3_1 hδs.1 hδs.2.1 hl.1 hlδ hS' (isFn_lam _)
+    (fun ξ hξ => by rw [app_lam hξ]; exact hSs ξ (hlδ ξ hξ))
+    (fun ξ hξ η hη => by rw [app_lam hξ, app_lam hη]; exact hSd ξ (hlδ ξ hξ) η (hlδ η hη))
+    hl hlδ hU
+  -- a countable cofinal subset of `l` is covered in `HOD_{Y}` by a set of size less than `l`
+  obtain ⟨-, -, a, hal, haω, hcof⟩ := proposition2_5_1 hγ h
+  obtain ⟨τ, hτ, hτl, haτ, α, hα, g, hg, hgi⟩ := hcov a hal haω
+  -- hence `l` is singular in `HOD_{Y}`
+  have hreg := proposition2_5_2 hrel
+  let F : V → V := fun i => lst fun ξ => ξ ∈ τ ∧ app g ξ = i
+  have hFd : DT fun c : Fin 1 → V => F (c 0) := by change DT fun c => lst _; prove_def
+  have hfn : IsFunc (lam α F) α l := (isFn_lam _ hFd).isFunc fun i hi => by
+    rw [app_lam hi hFd]
+    rcases lst_eq_iff.1 (rfl : F i = F i) with ⟨-, h1, -⟩ | ⟨-, h1⟩
+    · exact hτl _ h1.1
+    · rw [h1]; exact hreg.1.2.1.elim fun z hz => isOrd_empty.mem_of_subset_of_mem hl.1
+        (fun w hw => absurd hw (notMem_empty w)) hz
+  have hfY : HD Y (lam α F) := by
+    refine HD.of_subset_prod (hl.1.mem hα) hl.1 hfn.1 ?_
+    exact IsOD.op₃ (F := fun _ α τ g => lam α fun i => lst fun ξ => ξ ∈ τ ∧ app g ξ = i)
+      (by prove_up) (.ord (hl.1.mem hα)) hτ.isOD hg.isOD
+  obtain ⟨β, hβ, hb⟩ := hreg.2 α hα _ hfY hfn
+  obtain ⟨η, hη, hβη⟩ := hcof β hβ
+  have hητ := haτ η hη
+  have h1 := hb _ (hgi.1.app_mem hητ)
+  rw [app_lam (hgi.1.app_mem hητ) hFd] at h1
+  have h2 : F (app g η) = η := by
+    obtain ⟨-, h3, -⟩ := lst_spec (P := fun ξ => ξ ∈ τ ∧ app g ξ = app g η)
+      (hl.1.mem (hal η hη)) ⟨hητ, rfl⟩
+    exact hgi.2 _ _ h3.1 hητ h3.2
+  rw [h2] at h1
+  exact mem_asymm h1 hβη
 
 /-- **The lift in the proof of Theorem 3.2** (`claim:lift`): if `U` is a fine `ω₁`-complete
 ultrafilter on `P_κ(X)` and `κ ≤ l`, then the sets `A ⊆ P_l(X)` with `A ∩ P_κ(X) ∈ U` form a fine
 `ω₁`-complete ultrafilter on `P_l(X)`. -/
 theorem IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X) (hl : IsOrd l)
     (hκl : κ ⊆ l) :
-    IsFineUltrafilter (sep (power (Pk l X)) fun A => A ∩ Pk κ X ∈ U) l X := sorry
+    IsFineUltrafilter (sep (power (Pk l X)) fun A => A ∩ Pk κ X ∈ U) l X := by
+  have hP : Pk κ X ⊆ Pk l X := fun s hs => by
+    obtain ⟨h1, α, hα, h2⟩ := mem_Pk.1 hs
+    exact mem_Pk.2 ⟨h1, α, hκl α hα, h2⟩
+  have hW : ∀ A, A ∈ sep (power (Pk l X)) (fun A => A ∩ Pk κ X ∈ U) ↔
+      A ⊆ Pk l X ∧ A ∩ Pk κ X ∈ U := fun A => by rw [mem_sep, mem_power]
+  have hr : ∀ A : V, A ∩ Pk κ X ⊆ Pk κ X := fun A z hz => (mem_inter.1 hz).2
+  refine ⟨fun A hA => ((hW A).1 hA).1, fun h => ?_, fun A B hA hAB hB => (hW B).2 ⟨hB, ?_⟩,
+    fun A hA => ?_, fun f hf => (hW _).2 ⟨fun s hs => ((mem_sep).1 hs).1, ?_⟩,
+    fun x hx => (hW _).2 ⟨fun s hs => ((mem_sep).1 hs).1, ?_⟩⟩
+  · have h1 := ((hW ∅).1 h).2
+    rw [show (∅ : V) ∩ Pk κ X = ∅ from
+      eq_empty_iff.2 fun z hz => notMem_empty z (mem_inter.1 hz).1] at h1
+    exact hU.empty_notMem h1
+  · exact hU.mono _ _ ((hW A).1 hA).2
+      (fun z hz => mem_inter.2 ⟨hAB z (mem_inter.1 hz).1, (mem_inter.1 hz).2⟩) (hr B)
+  · rcases hU.ultra _ (hr A) with h | h
+    · exact .inl ((hW A).2 ⟨hA, h⟩)
+    · refine .inr ((hW _).2 ⟨fun z hz => (mem_sdiff.1 hz).1, hU.mono _ _ h (fun z hz => ?_) (hr _)⟩)
+      obtain ⟨h1, h2⟩ := mem_sdiff.1 hz
+      exact mem_inter.2 ⟨mem_sdiff.2 ⟨hP z h1, fun h3 => h2 (mem_inter.2 ⟨h3, h1⟩)⟩, h1⟩
+  · have hg : IsFunc (lam omega fun k => app f k ∩ Pk κ X) omega U :=
+      (isFn_lam _).isFunc fun k hk => by rw [app_lam hk]; exact ((hW _).1 (hf.app_mem hk)).2
+    refine hU.mono _ _ (hU.complete _ hg) (fun s hs => ?_) (hr _)
+    obtain ⟨h1, h2⟩ := (mem_sep).1 hs
+    refine mem_inter.2 ⟨(mem_sep).2 ⟨hP s h1, fun k hk => ?_⟩, h1⟩
+    have h3 := h2 k hk
+    rw [app_lam hk] at h3
+    exact (mem_inter.1 h3).1
+  · refine hU.mono _ _ (hU.fine x hx) (fun s hs => ?_) (hr _)
+    obtain ⟨h1, h2⟩ := (mem_sep).1 hs
+    exact mem_inter.2 ⟨(mem_sep).2 ⟨hP s h1, h2⟩, h1⟩
 
 /-- **Theorem 3.2** (`thm:main-second`), second part. If `κ` is an `ω₁`-strongly compact cardinal, then no
 cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
 theorem theorem3_2_second {κ l γ : V} (hκ : IsOmega1StronglyCompact κ) (hl : κ ∈ l)
-    (hγ : IsCard γ) : ¬ IsCoverExacting γ l := sorry
+    (hγ : IsCard γ) : ¬ IsCoverExacting γ l := by
+  intro h
+  have hlγ := (proposition2_5_1 hγ h).1
+  have hωγ : omega ⊆ γ := fun z hz => hlγ z (h.1.1.trans hz h.isExacting.omega_mem)
+  have hθ := isSing_cardSuccOmega hγ hωγ
+  have hγθ := self_mem_cardSuccOmega hγ hωγ
+  have hδ := isCard_cardSucc (leC_of_subset hθ.2.1)
+  obtain ⟨U, hU⟩ := hκ.2 _ hδ fun z hz =>
+    hδ.1.trans (hθ.1.1.trans (hγ.1.trans hz (hlγ κ hl)) hγθ) (mem_cardSucc_self hθ.1.1 hθ.2.1)
+  exact theorem3_2 hγ hlγ h hθ hγθ ⟨_, hU.lift h.1.1 (h.1.1.1 κ hl)⟩
 
 /-- **Corollary 3.3** (`cor:successor`). If `κ ≤ γ` are cardinals and there is a fine `ω₁`-complete
 ultrafilter on `P_κ(γ^{+ω+1})`, then no cardinal greater than `κ` is `γ`-cover exacting. -/
 theorem corollary3_3 {κ γ : V} (hκ : IsCard κ) (hγ : IsCard γ) (hκγ : κ ⊆ γ)
     (hU : ∃ U, IsFineUltrafilter U κ (cardSucc (cardSuccOmega γ))) :
-    ∀ l, κ ∈ l → ¬ IsCoverExacting γ l := sorry
+    ∀ l, κ ∈ l → ¬ IsCoverExacting γ l := by
+  intro l hl h
+  obtain ⟨U, hU⟩ := hU
+  have hlγ := (proposition2_5_1 hγ h).1
+  have hωγ : omega ⊆ γ := fun z hz => hlγ z (h.1.1.trans hz h.isExacting.omega_mem)
+  exact theorem3_2 hγ hlγ h (isSing_cardSuccOmega hγ hωγ) (self_mem_cardSuccOmega hγ hωγ)
+    ⟨_, hU.lift h.1.1 (h.1.1.1 κ hl)⟩
 
 end CoverExacting

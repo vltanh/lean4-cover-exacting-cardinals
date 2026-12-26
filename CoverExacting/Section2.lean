@@ -285,10 +285,23 @@ nontrivial elementary embedding `j : V → M` and `s ∈ M` such that `j[l] ⊆ 
 (`claim:embeddings`). -/
 theorem isOmega1StronglyCompact_iff {κ : V} (hκ : IsCard κ) : IsOmega1StronglyCompact κ ↔
     ∀ l, IsCard l → κ ⊆ l → ∃ (j : V → V) (M : V → Prop), IsEmbedding j M ∧ (∃ x, j x ≠ x) ∧
-      ∃ s, M s ∧ (∀ α, α ∈ l → j α ∈ s) ∧ SizeLtIn M s (j κ) := sorry
+      ∃ s, M s ∧ (∀ α, α ∈ l → j α ∈ s) ∧ SizeLtIn M s (j κ) := by
+  refine ⟨fun h l hl hκl => ?_, fun h => ⟨hκ, fun l hl hκl => ?_⟩⟩
+  · obtain ⟨U, hU⟩ := h.2 l hl hκl
+    obtain ⟨j, M, hj, s, hs, hsl, hsκ⟩ := hU.exists_isEmbedding
+    refine ⟨j, M, hj, ?_, s, hs, hsl, hsκ⟩
+    -- the identity would give a cover of `l` of size less than `κ`
+    by_contra hid
+    push Not at hid
+    obtain ⟨α, hα, f, -, hf⟩ := hsκ
+    rw [hid] at hα
+    exact hl.2 α (hκl α hα) ((leC_of_subset fun α hα => hid α ▸ hsl α hα).trans ⟨f, hf⟩)
+  · obtain ⟨j, M, hj, -, s, hs, hsl, hsκ⟩ := h l hl hκl
+    exact hj.exists_isFineUltrafilter hs hsl hsκ
 
 /-- A strongly compact cardinal is `ω₁`-strongly compact (`claim:stronglyCompact`). -/
 theorem IsStronglyCompact.isOmega1StronglyCompact {κ : V} (h : IsStronglyCompact κ) :
-    IsOmega1StronglyCompact κ := sorry
+    IsOmega1StronglyCompact κ :=
+  ⟨h.1, fun l hl hκl => let ⟨U, hU, _⟩ := h.2.2 l hl hκl; ⟨U, hU⟩⟩
 
 end CoverExacting
