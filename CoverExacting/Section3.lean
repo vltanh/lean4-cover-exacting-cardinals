@@ -237,11 +237,11 @@ end Covering
 an ordinal, and let `⟨S_ξ : ξ < l⟩ ∈ HOD_{Y}` be a sequence of disjoint stationary subsets of
 `δ ∩ cof(ω)`. If `κ ≤ δ` is a cardinal and there is a fine `ω₁`-complete ultrafilter on `P_κ(δ)`,
 then `(HOD_{Y}, V)` has the `(ω₁, κ)`-cover property at `l`. -/
-theorem proposition3_1 {Y δ l κ S : V} (hδ : IsReg δ) (hω : omega ∈ δ) (hl : IsOrd l) (hlδ : l ⊆ δ)
-    (hS : HD Y S) (hSf : IsFn S l)
+theorem proposition3_1 {Y δ l κ S : V} (hδ : IsReg δ) (hω : omega ∈ δ) (hl : IsOrd l)
+    (hS : HD Y S)
     (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ)
     (hSd : ∀ ξ, ξ ∈ l → ∀ η, η ∈ l → ∀ α, α ∈ app S ξ → α ∈ app S η → ξ = η)
-    (hκ : IsCard κ) (hκδ : κ ⊆ δ) (hU : ∃ U, IsFineUltrafilter U κ δ) :
+    (hκ : IsCard κ) (hU : ∃ U, IsFineUltrafilter U κ δ) :
     HasCoverProperty (HD Y) κ l := by
   obtain ⟨U, hU⟩ := hU
   obtain ⟨j, M, hj, s, hs, hsδ, hsκ⟩ := hU.exists_isEmbedding
