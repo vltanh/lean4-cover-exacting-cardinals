@@ -77,8 +77,8 @@ theorem IsExactingRel.exists_witness_mem {Y l ζ x : V} (h : IsExactingRel Y l) 
     hYX hjY).isWitness, mem_inter.2 ⟨hwX, hwη⟩, mem_inter.2 ⟨hYX, hYη'⟩, ?_⟩
   exact (app_lam (mem_inter.2 ⟨hYX, hYη'⟩)).trans hjY
 
-/-- An elementary embedding `j : X → V_ζ` that fixes the element `y` of `V_ζ` witnesses the exactness
-of `l` relative to `y` at `ζ`. -/
+/-- An elementary embedding `j : X → V_ζ` that fixes the element `y` of `V_ζ` witnesses the
+exactness of `l` relative to `y` at `ζ`. -/
 theorem IsWitness.isWitnessP {l ζ y X j : V} (h : IsWitness l ζ X j) (hζ : IsOrd ζ)
     (h0 : ∅ ∈ X) (hy : y ∈ X) (hjy : app j y = y) : IsWitnessP l ζ y X j :=
   have hyζ : y ⊆ Vs ζ := isTrans_Vs hζ _ (h.1.1 _ hy)
@@ -154,15 +154,6 @@ theorem lemma2_4 {γ l : V} (hγ : IsCard γ) (hl : IsCard l) : List.TFAE [
     exact ⟨y, hx, hy, isExactingRel_of_witnesses hl fun ζ hζ hl hyζ =>
       let ⟨X, j, h1, _, h2⟩ := h ζ hζ hl hyζ; ⟨X, j, h1, h2⟩⟩
   tfae_finish
-
-/-- The order type of a set of ordinals of size less than the cardinal `l` is less than `l`. -/
-theorem otp_mem {c l : V} (hl : IsCard l) (hc : ∀ α, α ∈ c → IsOrd α) (h : SizeLt c l) :
-    col c c ∈ l := by
-  refine ((isOrd_otp hc).mem_or_subset hl.1).resolve_right fun h1 => ?_
-  obtain ⟨α, hα, h2⟩ := h
-  refine hl.2 α hα ((leC_of_subset h1).trans (.trans ?_ h2))
-  rw [col_eq]
-  exact (repl_leC _).trans (leC_of_subset fun z hz => (mem_inter.1 hz).1)
 
 /-- The application of the Kunen inconsistency in the proof of Proposition 2.5: an elementary map
 that fixes `l` and moves some ordinal below `l` does not fix a cofinal subset of `l` of order type
@@ -253,8 +244,8 @@ theorem proposition2_5_1 {γ l : V} (hγ : IsCard γ) (h : IsCoverExacting γ l)
     · exact ((mem_sep (P := fun b => b ⊆ l ∧ b ≼ᶜ omega)).1 hb).2.2.trans (leC_of_subset h2)
     · exact ((mem_sep (P := fun b => b ⊆ l ∧ b ≼ᶜ omega)).1 hz).1
 
-/-- **Proposition 2.5(2)** (`lemma:regularity-2`). If the cardinal `l` is exacting relative to the set
-`Y`, then `l` is regular in `HOD_{Y}`. -/
+/-- **Proposition 2.5(2)** (`lemma:regularity-2`). If the cardinal `l` is exacting relative to the
+set `Y`, then `l` is regular in `HOD_{Y}`. -/
 theorem proposition2_5_2 {Y l : V} (h : IsExactingRel Y l) : IsRegIn (HD Y) l := by
   have hl := h.1
   have hw : ∀ ζ, IsOrd ζ → l ∈ ζ → rk Y ∈ ζ →

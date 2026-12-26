@@ -6,15 +6,19 @@ public import CoverExacting.Witnesses
 # Exacting cardinals have cofinality `ω`
 
 Let `l` be an exacting cardinal and let `j : X → V_Θ` be a witness, where `V_Θ` reflects all
-formulas. The critical sequence of `j` is cofinal in `l`: otherwise its supremum `μ < l` is fixed
-by `j`, and the restriction of `j` to `V_{μ+2}` contradicts the Kunen inconsistency. For the critical
-point, the least `μ < l` such that no witness has its critical point above `μ`, at some `ζ > l`, is
-definable from `l`, so it is fixed by `j`, and then the critical point of `j` is above `μ`.
+formulas.
+
+* The critical sequence of `j` is cofinal in `l`: otherwise its supremum `μ < l` is fixed by `j`,
+  and the restriction of `j` to `V_{μ+2}` contradicts the Kunen inconsistency.
+* For every `μ < l`, some witness fixes all ordinals below `μ`, so that its critical point is at
+  least `μ`. The least `μ < l` for which this fails, at some `ζ > l`, is definable from `l`, so `j`
+  fixes it. By the Kunen inconsistency, `j` then fixes all ordinals below `μ`. So does its
+  restriction to `V_ζ`, for the least such `ζ`, and this restriction is a witness at `ζ`.
 
 ## References
 
 * J. P. Aguilera, J. Bagaria, P. Lücke, *Large cardinals, structural reflection, and the HOD
-  Conjecture*, arXiv:2411.11568, Section 2.
+  Conjecture*, arXiv:2411.11568, Lemma 2.3 and the remark after Definition 2.4.
 -/
 
 @[expose] public section
@@ -136,7 +140,8 @@ theorem IsExacting.isSing {l : V} (h : IsExacting l) :
     hcof⟩
 
 /-- In the definition of an exacting cardinal `l`, the critical point of the embedding can be chosen
-above any given ordinal below `l` (`abl:critical-point`). -/
+arbitrarily large below `l`: for every `μ < l` there is an embedding that fixes all ordinals below
+`μ` (`abl:critical-point`). -/
 theorem IsExacting.exists_witness_above {l ζ μ : V} (h : IsExacting l) (hζ : IsOrd ζ) (hl : l ∈ ζ)
     (hμ : μ ∈ l) : ∃ X j, IsWitness l ζ X j ∧ ∀ α, α ∈ μ → app j α = α := by
   refine transfer (n := 3) (P := fun _ _ c => IsExacting (c 0) → IsOrd (c 1) → c 0 ∈ c 1 →

@@ -49,8 +49,8 @@ noncomputable def IsWitness.elemMap (h : IsWitness l Θ X j)
 
 variable {m : V}
 
-/-- The restriction of `j` to `X ∩ V_ζ` witnesses the exactness of `l` relative to `Y` at `ζ`, if `j`
-fixes `ζ` and `Y`. -/
+/-- The restriction of `j` to `X ∩ V_ζ` witnesses the exactness of `l` relative to `Y` at `ζ`, if
+`j` fixes `ζ` and `Y`. -/
 theorem ElemMap.isWitnessP (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m) (hlm : l ∈ m)
     (hne : ∃ α, α ∈ l ∧ app j α ≠ α) (hjl : app j l = l) (hζ : IsOrd ζ) (hlζ : l ∈ ζ)
     (hζm : ζ ∈ m) (hjζ : app j ζ = ζ) (hY : Y ∈ m) (hjY : app j Y = Y) :

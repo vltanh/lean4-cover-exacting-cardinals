@@ -8,12 +8,12 @@ public import SetModel.SetTheory.ConstructibleModel
 /-!
 # Sufficiently elementary rank-initial segments
 
-Arguments in ZFC often fix an ordinal `ρ` such that `V_ρ` is sufficiently elementary in `V`, that is,
-such that `V_ρ` reflects the finitely many formulas that the argument uses. The transfer principle
-`transfer` gives, for this purpose, ordinals that reflect all formulas: a first-order statement holds
-in all models of ZFC if it holds in the models in which some `V_Θ` that contains the parameters
-reflects all formulas. The set `V_Θ` can also be taken closed under the sequences of length less than
-a given regular cardinal.
+Arguments in ZFC often fix an ordinal `ρ` such that `V_ρ` is sufficiently elementary in `V`, that
+is, such that `V_ρ` reflects the finitely many formulas that the argument uses. The transfer
+principle `transfer` gives, for this purpose, ordinals that reflect all formulas: a first-order
+statement holds in all models of ZFC if it holds in the models in which some `V_Θ` that contains the
+parameters reflects all formulas. The set `V_Θ` can also be taken closed under the sequences of
+length less than a given regular cardinal.
 -/
 
 @[expose] public section
@@ -33,9 +33,9 @@ structure IsCorrect {W : Type u} [L.Structure W] [IsZF W] (Θ δ : W) : Prop whe
   closed : ∀ s, s ⊆ Vs Θ → SizeLt s δ → s ∈ Vs Θ
   reflects : ∀ (n : ℕ) (φ : L.BoundedFormula Empty n), Reflects φ Θ
 
-/-- **Transfer principle.** A first-order statement about the sets `c i` and the regular cardinal `δ`
-holds in every model of ZFC if it holds in the models of ZFC that have an ordinal `Θ` such that `V_Θ`
-contains the parameters, reflects all formulas, and is closed under the subsets of size less
+/-- **Transfer principle.** A first-order statement about the sets `c i` and the regular cardinal
+`δ` holds in every model of ZFC if it holds in the models of ZFC that have an ordinal `Θ` such that
+`V_Θ` contains the parameters, reflects all formulas, and is closed under the subsets of size less
 than `δ`. -/
 theorem transfer {P : ∀ A : ZModel.{u}, A → (Fin n → A) → Prop}
     (hP : UP fun A (c : Fin (n + 1) → A) => P A (c 0) fun i => c i.succ)

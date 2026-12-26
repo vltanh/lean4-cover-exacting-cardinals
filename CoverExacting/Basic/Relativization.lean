@@ -235,7 +235,8 @@ theorem exists_code_bound (c : V) : ∀ n, n ∈ (omega : V) →
     obtain ⟨d', hd, hd'⟩ := ih d mem_tc_opair (succ n) hn1
     -- the formula `∀ v, v ∈ v₀ → d'`
     refine ⟨opair (succ (succ (succ ∅))) (opair (succ (succ ∅))
-        (opair (opair (succ ∅) (opair (succ n) ∅)) d')), fun h => ?_, fun M P a s t h0 hs ht h => ?_⟩
+        (opair (opair (succ ∅) (opair (succ n) ∅)) d')), fun h => ?_,
+          fun M P a s t h0 hs ht h => ?_⟩
     · exact num_opair_mem_Vs 3 (num_opair_mem_Vs 2 (opair_mem_Vs isLim_omega
         (num_opair_mem_Vs 1 (opair_mem_Vs isLim_omega (ord_mem_Vs isLim_omega hn1)
           (ord_mem_Vs isLim_omega empty_mem_omega))) (hd (of_opair_mem_Vs h).2)))

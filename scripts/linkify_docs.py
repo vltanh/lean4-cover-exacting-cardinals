@@ -39,10 +39,13 @@ from pathlib import Path
 
 # ---- configuration -------------------------------------------------------------------------
 # The Markdown documents to process.
-DOCS = ['README.md', 'docs/PaperName/REPORT.md', 'docs/PaperName/CREDITS.md']
+DOCS = ['README.md', 'docs/CoverExacting/REPORT.md', 'docs/CoverExacting/CREDITS.md',
+        'CoverExacting/External/AguileraBagariaLuecke/README.md',
+        'CoverExacting/External/BagariaMagidor/README.md', 'CoverExacting/External/Goldberg2026/README.md',
+        'CoverExacting/External/Kunen1971/README.md', 'CoverExacting/External/Solovay1971/README.md']
 # Namespaces in which the documents name declarations without their prefix, most specific last:
 # the paper's library, then its Challenge.
-NAMESPACES = ['PaperName', 'PaperNameChallenge']
+NAMESPACES = ['CoverExacting', 'CoverExactingChallenge']
 # With several papers in one repository (references/multi-paper.md): the namespaces of the documents
 # in each top-level directory, tried before `NAMESPACES`, so that a short name in a paper's documents
 # names that paper's declaration; the first namespace that declares a name wins, and the longest
@@ -50,30 +53,30 @@ NAMESPACES = ['PaperName', 'PaperNameChallenge']
 # {'docs/PaperA': ['PaperA', 'PaperAChallenge'], 'docs/PaperB': ['PaperB', 'PaperBChallenge']}.
 NAMESPACES_BY_DIR = {}
 # Top-level module names of the project: a code span naming such a module links to its file. With
-# one paper, every module is under `PaperName`: the library's (`PaperName.Main`,
-# `PaperName.Basic.…`) and the Challenge and the Solution (`PaperName.Challenge`,
-# `PaperName.Solution`). With several papers, the project's root and every paper's name (the root
+# one paper, every module is under `CoverExacting`: the library's (`CoverExacting.Main`,
+# `CoverExacting.Basic.…`) and the Challenge and the Solution (`CoverExacting.Challenge`,
+# `CoverExacting.Solution`). With several papers, the project's root and every paper's name (the root
 # of its Challenge and Solution): ('ProjectName', 'PaperA', 'PaperB').
-MODULE_ROOTS = ('PaperName',)
+MODULE_ROOTS = ('CoverExacting',)
 # The module whose declarations win when a name is declared in several modules: the Challenge,
 # whose theorems the Solution restates. With several papers, a tuple of modules, one per paper
 # (each Challenge repeats its own paper's definitions): ('PaperA.Challenge', 'PaperB.Challenge').
 # In a package with Palomar entries, the library's definitions first, then the Challenges; the
 # first module of the tuple that declares a name wins.
-PREFERRED_MODULE = 'PaperName.Challenge'
+PREFERRED_MODULE = 'CoverExacting.Challenge'
 # The source directory of each module root whose `lean_lib` has a `srcDir` other than the
 # repository root: the Challenges and Solutions are in `palomar/`. With several papers, one entry
 # per paper: {'PaperA': 'palomar', 'PaperB': 'palomar'}. A root can have modules in both places
-# (with one paper, `PaperName.Challenge` in `palomar/` and `PaperName.Main` at the root): a module
+# (with one paper, `CoverExacting.Challenge` in `palomar/` and `CoverExacting.Main` at the root): a module
 # is looked for in its root's source directory first, then at the repository root.
-SOURCE_DIRS = {'PaperName': 'palomar'}
+SOURCE_DIRS = {'CoverExacting': 'palomar'}
 # Directories, besides the document's own and the repository root, against which the paths in the
 # documents of a given directory are resolved: a code span `REPORT.md` in the README names
-# `docs/PaperName/REPORT.md`, and `Challenge.lean` names `palomar/PaperName/Challenge.lean`. With
+# `docs/CoverExacting/REPORT.md`, and `Challenge.lean` names `palomar/CoverExacting/Challenge.lean`. With
 # several papers, give each paper's document directory its own Palomar directory, and the umbrella
 # README none: {'': ['.github/workflows'], 'docs/PaperA': ['palomar/PaperA'], …}.
-PATH_BASES = {'': ['.github/workflows', 'docs/PaperName', 'palomar/PaperName'],
-              'docs/PaperName': ['palomar/PaperName']}
+PATH_BASES = {'': ['.github/workflows', 'docs/CoverExacting', 'palomar/CoverExacting'],
+              'docs/CoverExacting': ['palomar/CoverExacting']}
 # Paths that are never linked, whether or not git ignores them: the working notes, which are not
 # published. Any other path that git ignores is not linked either.
 PRIVATE = ('notes',)
@@ -82,7 +85,7 @@ PRIVATE = ('notes',)
 # address of its files on GitHub, up to the commit. Their names link to their lines at the commit
 # that the manifest pins, so build them in full first (`lake build <Library>`), in CI too. Example:
 # {'<Area>': 'https://github.com/<owner>/lean4-<area>/blob/'}.
-LIBRARIES = {}
+LIBRARIES = {'SetModel': 'https://github.com/vltanh/lean4-set-model/blob/'}
 # ---------------------------------------------------------------------------------------------
 
 # A configuration block without LIBRARIES links no library.
@@ -127,8 +130,8 @@ def warn(message):
 def module_file(module):
     """The file of `module`, relative to the repository root: in the source directory of its root
     (`SOURCE_DIRS`) when the file is there, otherwise at the repository root. Both hold modules of
-    one root when the root is a paper's name (`PaperName.Challenge` in `palomar/`,
-    `PaperName.Basic.X` at the root)."""
+    one root when the root is a paper's name (`CoverExacting.Challenge` in `palomar/`,
+    `CoverExacting.Basic.X` at the root)."""
     path = '/'.join(module.split('.')) + '.lean'
     base = SOURCE_DIRS.get(module.split('.')[0])
     if base and (ROOT / base / path).is_file():

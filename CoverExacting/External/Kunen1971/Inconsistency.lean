@@ -6,14 +6,16 @@ public import CoverExacting.External.Kunen1971.Jonsson
 /-!
 # The Kunen inconsistency
 
-There is no nontrivial elementary embedding of `V_{α+2}` in itself. The proof uses the function of
-Erdős and Hajnal on infinite sequences. Let `j` be nontrivial, let `κ` be its critical point and let
-`β` be the largest limit ordinal below `α + 2`. Then `κ < β` and `j(β) = β`. Let `F` be the set of
-sequences for `β`, which belongs to `V_{β+2}`. By elementarity, `j(F)` has the same property for the
-injection `j ↾ β`, so `κ` is the value `s(0)` of a sequence `s` in `j(F)` with `s(k) = j(t(k))` for
-all `k > 0`, for a sequence `t` of elements of `β`. By elementarity some `s'` in `F` agrees with `t`
-except at `0`, and then `j(s')` agrees with `s` except at `0`. Hence `κ = j(s'(0))`, but `κ` is not in
-the range of `j`.
+There is no nontrivial elementary embedding of `V_{α+2}` in itself. The argument is Kunen's, by the
+function of Erdős and Hajnal on infinite sequences, carried out inside `V_{α+2}`.
+
+Let `j` be nontrivial, let `κ` be its critical point and let `β` be the largest limit ordinal below
+`α + 2`. Then `κ < β` and `j(β) = β`; Kunen's argument takes the supremum of the critical sequence
+for `β`. Let `F` be the set of sequences for `β`, which belongs to `V_{β+2}`. By elementarity,
+`j(F)` has the same property for the injection `j ↾ β`, so `κ` is the value `s(0)` of a sequence `s`
+in `j(F)` with `s(k) = j(t(k))` for all `k > 0`, for a sequence `t` of elements of `β`. By
+elementarity some `s'` in `F` agrees with `t` except at `0`, and then `j(s')` agrees with `s` except
+at `0`. Hence `κ = j(s'(0))`, but `κ` is not in the range of `j`.
 
 ## References
 
@@ -52,8 +54,8 @@ theorem D0.isValueOf {n : ℕ} {b s g k : ∀ A : ZModel.{u}, (Fin n → A) → 
     (.eqApp hg.init.init ?_ ?_)))
   all_goals exact ⟨_, fun _ _ => rfl⟩
 
-/-- Every element of `b` is the value `s(0)` of some `s` in `F` whose other values are in the range of
-`g`, if `g` is an injection of `b` in itself. The parameters `w` and `z` are `ω` and `0`. -/
+/-- Every element of `b` is the value `s(0)` of some `s` in `F` whose other values are in the range
+of `g`, if `g` is an injection of `b` in itself. The parameters `w` and `z` are `ω` and `0`. -/
 def TakesValues (F b w z g : V) : Prop :=
   IsInjOn g b → ∀ y, y ∈ b → ∃ s, s ∈ F ∧ y = app s z ∧ ∀ k, k ∈ w → k = z ∨ IsValueOf b s g k
 
@@ -128,7 +130,8 @@ theorem exists_isLim_fixed {α κ j : V} (hα : IsOrd α) (h : SetEmb j (Vs (suc
       fin_cases i; exact hβV).2 (fun x hx hxl => hsub x ((ord_mem_Vs_iff hαs hxl.1).1 hx) hxl)
     β hβV hl'
 
-/-- **The Kunen inconsistency** (`kunen:inconsistency`): an elementary embedding of `V_{α+2}` in itself is the identity. -/
+/-- **The Kunen inconsistency** (`kunen:inconsistency`): an elementary embedding of `V_{α+2}` in
+itself is the identity. -/
 theorem kunen_inconsistency {α j : V} (hα : IsOrd α)
     (hj : IsElemEmb j (Vs (succ (succ α))) (Vs (succ (succ α)))) :
     ∀ x, x ∈ Vs (succ (succ α)) → app j x = x := by

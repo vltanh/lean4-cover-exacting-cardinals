@@ -40,8 +40,8 @@ end
 variable {V : Type u} [L.Structure V] [IsZFC V]
 
 /-- An extendible cardinal is `ω₁`-strongly compact: if `j : V_{Λ + 1} → V_{j(Λ) + 1}` has critical
-point `κ` and `l < Λ < j(κ)`, then the sets `A ⊆ P_κ(l)` with `j[l] ∈ j(A)` form a fine `ω₁`-complete
-ultrafilter. -/
+point `κ` and `l < Λ < j(κ)`, then the sets `A ⊆ P_κ(l)` with `j[l] ∈ j(A)` form a fine
+`ω₁`-complete ultrafilter. -/
 theorem _root_.SetModel.IsExtendible.isOmega1StronglyCompact {κ : V} (h : IsExtendible κ) :
     IsOmega1StronglyCompact κ := by
   obtain ⟨hreg, hω, hext⟩ := h
@@ -131,7 +131,8 @@ theorem _root_.SetModel.IsExtendible.isOmega1StronglyCompact {κ : V} (h : IsExt
     refine (hS.d0_iff hM hN (P := fun A c => ∀ x : A, x ∈ c 0 →
       (∀ k : A, k ∈ c 3 → x ∈ app (c 1) k) → x ∈ c 2) (by prove_d0)
       ![Pk κ l, f, sep (Pk κ l) fun s => ∀ k, k ∈ (omega : V) → s ∈ app f k, omega] fun i => by
-        fin_cases i <;> [exact hsub hPV; exact hfV; exact hB; exact hsub hωV]).2 hBm s hsP fun k hk => ?_
+        fin_cases i <;> [exact hsub hPV; exact hfV; exact hB; exact hsub hωV]).2 hBm s hsP
+          fun k hk => ?_
     change k ∈ app j omega at hk
     rw [hS.omega hM hN (hsub hωV)] at hk
     have h1 := (hU _).1 (hf.app_mem hk)
@@ -148,13 +149,13 @@ theorem _root_.SetModel.IsExtendible.isOmega1StronglyCompact {κ : V} (h : IsExt
           exact hB]).2 hBm s hsP ?_
     exact (hs _).2 ⟨x, hx, rfl⟩
 
-/-- **Theorem 1.1** (`thm:GoldbergMain`, Blue and Goldberg). If `κ` is an extendible cardinal, then no
-cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
+/-- **Theorem 1.1** (`thm:GoldbergMain`, Blue and Goldberg). If `κ` is an extendible cardinal, then
+no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
 theorem theorem1_1 {κ l γ : V} (hκ : IsExtendible κ) (hl : κ ∈ l) (hγ : IsCard γ) :
     ¬ IsCoverExacting γ l := theorem3_2_second hκ.isOmega1StronglyCompact hl hγ
 
-/-- **The main theorem** (`thm: answertoGoldberg`). If `κ` is an `ω₁`-strongly compact cardinal, then
-no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
+/-- **The main theorem** (`thm: answertoGoldberg`). If `κ` is an `ω₁`-strongly compact cardinal,
+then no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
 theorem main_theorem {κ l γ : V} (hκ : IsOmega1StronglyCompact κ) (hl : κ ∈ l) (hγ : IsCard γ) :
     ¬ IsCoverExacting γ l := theorem3_2_second hκ hl hγ
 

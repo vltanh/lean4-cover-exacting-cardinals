@@ -6,16 +6,24 @@ public import SetModel.UniversallyBaire.Trees
 /-!
 # A function on infinite sequences that takes all values on large sets
 
-For every set `X` with two elements there is a partial function from the infinite sequences of
-elements of `X` to `X` that takes all values on the sequences of elements of the range of `g`, for
-every injection `g` of `X` in itself. This is the theorem of Erdős and Hajnal on `ω`-Jónsson
-functions, with the proof of Galvin and Prikry: choose a representative of every class of sequences
-that agree from some point on, and map a sequence to the value of its representative at the last
-place where the two differ. The combinatorial core of the proof of the Kunen inconsistency uses this
-function.
+For every set `X` with at least two elements there is a partial function from the infinite sequences
+of elements of `X` to `X` that takes all values on the sequences of elements of the range of `g`,
+for every injection `g` of `X` in itself. This is a form, for sequences, of the theorem of Erdős and
+Hajnal on `ω`-Jónsson functions, which is usually stated for the countably infinite subsets of `X`
+and the subsets of `X` of the same size as `X`.
 
-The function is given as a set `F` of sequences: `s ∈ F` means that the sequence `s(1), s(2), …` has
-the value `s(0)`.
+The proof is the one of Galvin and Prikry.
+
+* Choose a representative of every class of sequences that agree from some point on, and map a
+  sequence to the value of its representative at the last place where the two differ.
+* There is a subset `A` of `X`, of the same size as `X`, all of whose elements are values of this
+  map on the sequences of elements of `B`, for every `B ⊆ A` of the size of `X`
+  (`exists_large_values`). Otherwise there is a descending sequence of sets `A_n` with elements `a_n
+  ∈ A_n` that are not values on `A_{n+1}`, and the sequence of the `a_n` gives a contradiction.
+* An injection of `X` in `A` carries the function from `A` back to `X`.
+
+The combinatorial core of the proof of the Kunen inconsistency uses this function. It is given as a
+set `F` of sequences: `s ∈ F` means that the sequence `s(1), s(2), …` has the value `s(0)`.
 
 ## References
 
@@ -177,7 +185,8 @@ theorem exists_large_values {X r b₀ b₁ : V} (hb₀ : b₀ ∈ X) (hb₁ : b�
         first | rfl | exact (h1 h2).elim | exact (h2 h1).elim)
   have ht1 : ∀ k, k ∈ (omega : V) → succ m ∈ k → app t k = app s k := fun k hk h =>
     (htv k hk).elim (fun h1 => h1.2) fun h1 => (h1.1 h).elim
-  have ht2 : app t (succ m) = b := (htv _ hn).elim (fun h1 => (mem_irrefl _ h1.1).elim) fun h1 => h1.2
+  have ht2 : app t (succ m) = b := (htv _ hn).elim (fun h1 => (mem_irrefl _ h1.1).elim)
+    fun h1 => h1.2
   have htA : t ∈ funcs omega (A (succ (succ m))) := mem_funcs.2 (ht.isFunc fun k hk => by
     rcases htv k hk with ⟨h1, h2⟩ | ⟨-, h2⟩
     · rw [h2, hs k hk]
@@ -196,11 +205,11 @@ theorem exists_large_values {X r b₀ b₁ : V} (hb₀ : b₀ ∈ X) (hb₁ : b�
     rw [← hr' s t hsX htX hst, ht1 k hk hnk,
       hms k hk ((isOrd_of_mem_omega hk).trans (mem_succ.2 (.inr rfl)) hnk)]
 
-/-- **The theorem of Erdős and Hajnal** on `ω`-Jónsson functions: for every set `X` with two
-elements there is a set `F` of sequences of elements of `X` such that the value `s(0)` of a sequence
-`s` in `F` depends only on `s(1), s(2), …`, and such that for every injection `g` of `X` in itself
-all elements of `X` are values `s(0)` of sequences `s` in `F` whose other elements are in the range
-of `g`. -/
+/-- **The theorem of Erdős and Hajnal** on `ω`-Jónsson functions, for sequences: for every set `X`
+with at least two elements there is a set `F` of sequences of elements of `X` such that the value
+`s(0)` of a sequence `s` in `F` depends only on `s(1), s(2), …`, and such that for every injection
+`g` of `X` in itself all elements of `X` are values `s(0)` of sequences `s` in `F` whose other
+elements are in the range of `g`. -/
 theorem exists_jonsson {X b₀ b₁ : V} (hb₀ : b₀ ∈ X) (hb₁ : b₁ ∈ X) (hb : b₀ ≠ b₁) :
     ∃ F, F ⊆ funcs omega X ∧
       (∀ s, s ∈ F → ∀ s', s' ∈ F → (∀ k, k ∈ (omega : V) → k ≠ ∅ → app s k = app s' k) →

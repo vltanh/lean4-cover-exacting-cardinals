@@ -42,8 +42,8 @@ their elementarity is expressed through the satisfaction relation of `V`.
 * `IsRegIn N κ`, `SizeLtIn N x κ`, `IsSuccCardIn N κ`: `κ` is regular, `x` has size less than `κ`,
   and `κ` is a successor cardinal, in the sense of the inner model `N`.
 * `IsFineUltrafilter U κ X`: `U` is a fine `ω₁`-complete ultrafilter on `P_κ(X)`.
-* `IsEmbedding j M`: `j` is an elementary embedding of the universe in the transitive class `M`; both
-  are definable with parameters.
+* `IsEmbedding j M`: `j` is an elementary embedding of the universe in the transitive class `M`;
+  both are definable with parameters.
 
 **Theorems.**
 

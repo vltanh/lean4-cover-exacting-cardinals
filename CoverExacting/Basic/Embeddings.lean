@@ -8,9 +8,10 @@ public import SetModel.StationaryTower.HullPair
 # Elementary embeddings of the universe
 
 Let `j` be an elementary embedding of a model `V` of ZFC in a transitive class `M`. The structure
-`(M, ∈)` is a model of ZFC (`IsEmbedding.isZFC`), and a statement that is given by one formula is true
-in `M` at `j(c)` exactly if it is true in `V` at `c` (`IsEmbedding.up_iff`). The class `M` contains
-all ordinals, `α ≤ j(α)` for every ordinal `α`, and `j(σ) = j[σ]` for every countable set `σ`.
+`(M, ∈)` is a model of ZFC (`IsEmbedding.isZFC`), and a statement that is given by one formula is
+true in `M` at `j(c)` exactly if it is true in `V` at `c` (`IsEmbedding.up_iff`). The class `M`
+contains all ordinals, `α ≤ j(α)` for every ordinal `α`, and `j(σ) = j[σ]` for every countable set
+`σ`.
 -/
 
 @[expose] public section

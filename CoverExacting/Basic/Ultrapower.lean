@@ -9,9 +9,9 @@ public import SetModel.UniversallyBaire.Trees
 # The ultrapower of the universe by an `ω₁`-complete ultrafilter
 
 Let `U` be an `ω₁`-complete ultrafilter on the set `S`, in a model `V` of ZFC. The functions on `S`
-are compared modulo `U`. The membership relation modulo `U` is well-founded by the `ω₁`-completeness,
-and the ultrapower is identified with its transitive collapse: `cl U S f` is the element represented
-by the function `f`, and `Ult U S` is the class of these elements.
+are compared modulo `U`. The membership relation modulo `U` is well-founded by the
+`ω₁`-completeness, and the ultrapower is identified with its transitive collapse: `cl U S f` is the
+element represented by the function `f`, and `Ult U S` is the class of these elements.
 
 * `mem_cl`, `cl_eq_iff`: membership and equality of the represented elements.
 * `los`: **Łoś's theorem**.
@@ -64,13 +64,15 @@ theorem ae_mono (h : AE U S P) (hi : ∀ s, s ∈ S → P s → Q s)
 
 theorem ae_of_forall (h : ∀ s, s ∈ S → P s)
     (hP : DP fun c : Fin 1 → V => P (c 0) := by prove_def) : AE U S P :=
-  hU.mono _ _ hU.self_mem (fun s hs => (mem_sep hP).2 ⟨hs, h s hs⟩) fun _ hs => ((mem_sep hP).1 hs).1
+  hU.mono _ _ hU.self_mem (fun s hs => (mem_sep hP).2 ⟨hs, h s hs⟩) fun _ hs =>
+    ((mem_sep hP).1 hs).1
 
 theorem ae_exists (h : AE U S P) (hP : DP fun c : Fin 1 → V => P (c 0) := by prove_def) :
     ∃ s, s ∈ S ∧ P s := by
   by_contra hcon
   push Not at hcon
-  have : sep S P = ∅ := eq_empty_iff.2 fun s hs => hcon s ((mem_sep hP).1 hs).1 ((mem_sep hP).1 hs).2
+  have : sep S P = ∅ := eq_empty_iff.2 fun s hs =>
+      hcon s ((mem_sep hP).1 hs).1 ((mem_sep hP).1 hs).2
   exact hU.empty_notMem (this ▸ h)
 
 theorem ae_omega {P : V → V → Prop} (h : ∀ k, k ∈ (omega : V) → AE U S (P k))

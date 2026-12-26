@@ -9,8 +9,8 @@ public import SetModel.OrdinalDefinability.HOD
 * `cardSucc_spec`: for an infinite set `x`, the ordinals below `cardSucc x` are those that inject
   into `x`, and `cardSucc x` is regular.
 * `isSing_cardSuccOmega`: the cardinal `κ^{+ω}` is singular.
-* `exists_small_cofinal`: an ordinal that injects into a singular cardinal `θ` has a cofinal subset of
-  size less than `θ`.
+* `exists_small_cofinal`: an ordinal that injects into a singular cardinal `θ` has a cofinal subset
+  of size less than `θ`.
 * `exists_isWellOn`: every set has a well-order.
 -/
 
@@ -107,7 +107,8 @@ theorem isSing_cardSuccOmega : IsSing (cardSuccOmega κ) := by
 
 end Omega
 
-/-- An ordinal that injects into a singular cardinal `θ` has a cofinal subset of size less than `θ`. -/
+/-- An ordinal that injects into a singular cardinal `θ` has a cofinal subset of size less than `θ`.
+-/
 theorem exists_small_cofinal {θ ε : V} (hθ : IsSing θ) (hε : IsOrd ε) (h : ε ≼ᶜ θ) :
     ∃ σ, σ ⊆ ε ∧ SizeLt σ θ ∧ ∀ β, β ∈ ε → ∃ η, η ∈ σ ∧ β ⊆ η := by
   obtain ⟨g, hg, hinj⟩ := h

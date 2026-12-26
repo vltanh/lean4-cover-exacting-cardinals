@@ -13,13 +13,15 @@ public import CoverExacting.Defs
 * `IsEmbedding.exists_isFineUltrafilter`: conversely, such `j` and `s` give the fine `ω₁`-complete
   ultrafilter of the sets `A ⊆ P_κ(l)` with `s ∩ j(l) ∈ j(A)`.
 
-These are the standard arguments for strongly compact cardinals.
+These are the standard arguments for strongly compact cardinals, which Bagaria and Magidor adapt to
+`ω₁`-complete ultrafilters.
 
 ## References
 
 * J. Bagaria, M. Magidor, *On ω₁-strongly compact cardinals*, J. Symbolic Logic 79 (2014),
   266–278.
-* A. Kanamori, *The Higher Infinite*, second edition, Springer (2003), Section 22.
+* J. Bagaria, M. Magidor, *Group radicals and strongly compact cardinals*, Trans. Amer. Math.
+  Soc. 366 (2014), 1857–1877.
 -/
 
 @[expose] public section
@@ -90,8 +92,8 @@ theorem IsEmbedding.exists_isFineUltrafilter {j : V → V} {M : V → Prop} (hj 
     · refine .inr ((hU _).2 ⟨fun t ht => (mem_sdiff.1 ht).1, ?_⟩)
       rw [hj.map_sdiff]
       exact mem_sdiff.2 ⟨haP, h⟩
-  · have h1 := hj.ut_eq (f := fun A c => sep (c 0) fun t : A => ∀ k : A, k ∈ (omega : A) → t ∈ app (c 1) k)
-      (by prove_up) ![Pk κ l, f]
+  · have h1 := hj.ut_eq (f := fun A c => sep (c 0) fun t : A =>
+      ∀ k : A, k ∈ (omega : A) → t ∈ app (c 1) k) (by prove_up) ![Pk κ l, f]
     refine coe_mem_coe.2 (h1.subst (motive := fun y => a ∈ y)
       ((mem_sep (by prove_def)).2 ⟨coe_mem_coe.1 haP, fun k hk => ?_⟩))
     have h2 : (k : V) ∈ (omega : V) := by

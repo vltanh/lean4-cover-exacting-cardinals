@@ -7,19 +7,26 @@ public import SetModel.StationaryTower.HullPair
 /-!
 # Solovay's splitting theorem in `HOD_{Y}`
 
-Let `κ` be an uncountable regular cardinal that is a successor cardinal `μ⁺` in `HOD_{Y}`. The class
-`HOD_{Y}` contains a sequence of injections `e_β : β → μ`, for `β < κ`. For `η < κ` and `ξ < μ` let
-`S_{η,ξ}` be the set of the `β` in `κ ∩ cof(ω)` with `η < β` and `e_β(η) = ξ` (an Ulam matrix). By
-Fodor's lemma, for every `η` some `S_{η,ξ}` is stationary, and then one `ξ` works for unboundedly
-many `η`. For this `ξ` the stationary sets among the `S_{η,ξ}` are disjoint, there are `κ` many of
-them, and they are definable from `Y` and ordinals. The rest of `κ ∩ cof(ω)` is added to the first
-one.
+Let `κ` be an uncountable regular cardinal that is a successor cardinal in `HOD_{Y}`. Then
+`κ ∩ cof(ω)` is the disjoint union of `κ` many stationary sets, by a sequence that belongs to
+`HOD_{Y}`. Solovay's theorem splits every stationary subset of a regular cardinal. For successor
+cardinals the argument with an Ulam matrix is enough, and here the matrix is in `HOD_{Y}`.
+
+Let `κ = μ⁺` in `HOD_{Y}`. This class contains a sequence of injections `e_β : β → μ`, for `β < κ`.
+For `η < κ` and `ξ < μ` let `S_{η,ξ}` be the set of the `β` in `κ ∩ cof(ω)` with `η < β` and
+`e_β(η) = ξ`. By Fodor's lemma, for every `η` some `S_{η,ξ}` is stationary, and then one `ξ` works
+for unboundedly many `η`. For this `ξ` the stationary sets among the `S_{η,ξ}` are disjoint, there
+are `κ` many of them, and they are definable from `Y` and ordinals. The rest of `κ ∩ cof(ω)` is
+added to the first one.
 
 ## References
 
 * R. M. Solovay, *Real-valued measurable cardinals*, in: Axiomatic Set Theory, Proc. Sympos. Pure
-  Math. 13, Part I (1971), 397–428, Theorem 9.
-* T. Jech, *Set Theory*, third millennium edition (2003), Lemma 8.8 and Theorem 8.10.
+  Math. 13, Part I (1971), 397–428. The theorem.
+* S. Ulam, *Zur Masstheorie in der allgemeinen Mengenlehre*, Fund. Math. 16 (1930), 140–150. The
+  matrix.
+* T. Jech, *Set Theory*, third millennium edition (2003): Theorem 8.10 (the theorem), Lemmas 10.12
+  to 10.14 (the matrix).
 -/
 
 @[expose] public section
@@ -57,8 +64,8 @@ noncomputable def ulamIndex (κ E ξ : V) : V := sep κ fun η => IsStationary (
 theorem mem_ulamIndex {κ E ξ η : V} :
     η ∈ ulamIndex κ E ξ ↔ η ∈ κ ∧ IsStationary (ulam κ E η ξ) κ := mem_sep
 
-/-- The partition of `κ ∩ cof(ω)` given by the stationary entries `S_{η,ξ}`. The piece with the index
-`i` is the `i`-th stationary entry, and the rest is added to the piece with the index `0`. -/
+/-- The partition of `κ ∩ cof(ω)` given by the stationary entries `S_{η,ξ}`. The piece with the
+index `i` is the `i`-th stationary entry, and the rest is added to the piece with the index `0`. -/
 noncomputable def ulamPartition (κ E ξ : V) : V := lam κ fun i => sep (cofOmega κ) fun β =>
   (∃ η, η ∈ ulamIndex κ E ξ ∧ col (ulamIndex κ E ξ) η = i ∧ β ∈ ulam κ E η ξ) ∨
     (i = ∅ ∧ ∀ η, η ∈ ulamIndex κ E ξ → β ∉ ulam κ E η ξ)

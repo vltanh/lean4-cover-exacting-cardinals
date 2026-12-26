@@ -21,53 +21,6 @@ variable {V : Type u} [L.Structure V] [IsZFC V]
 
 /-! ### Covering -/
 
-section Counting
-
-/-- Disjoint sets that all meet a set `E` of limit points of `s` are at most as many as the elements
-of `s`: the least element of `E` in the set `S_ξ` determines `ξ`, and the least element of `s` above
-a limit point determines the limit point. -/
-theorem leC_of_meets {T S E s : V} (hEo : ∀ p, p ∈ E → IsOrd p) (hso : ∀ b, b ∈ s → IsOrd b)
-    (hE : ∀ p, p ∈ E → ∀ β, β ∈ p → ∃ η, η ∈ s ∧ η ∈ p ∧ β ∈ η)
-    (hEs : ∀ p, p ∈ E → ∃ b, b ∈ s ∧ p ⊆ b) (hT : ∀ ξ, ξ ∈ T → ∃ p, p ∈ app S ξ ∧ p ∈ E)
-    (hd : ∀ ξ, ξ ∈ T → ∀ η, η ∈ T → ∀ α, α ∈ app S ξ → α ∈ app S η → ξ = η) : T ≼ᶜ s := by
-  let p : V → V := fun ξ => lst fun p => p ∈ app S ξ ∧ p ∈ E
-  let b : V → V := fun q => lst fun b => b ∈ s ∧ q ⊆ b
-  have hp : ∀ ξ, ξ ∈ T → p ξ ∈ app S ξ ∧ p ξ ∈ E := fun ξ hξ => by
-    obtain ⟨q, h1, h2⟩ := hT ξ hξ
-    exact (lst_spec (P := fun p => p ∈ app S ξ ∧ p ∈ E) (hEo q h2) ⟨h1, h2⟩).2.1
-  have hb : ∀ q, q ∈ E → (b q ∈ s ∧ q ⊆ b q) ∧ ∀ c, c ∈ b q → ¬ (c ∈ s ∧ q ⊆ c) := fun q hq => by
-    obtain ⟨c, h1, h2⟩ := hEs q hq
-    exact (lst_spec (P := fun b => b ∈ s ∧ q ⊆ b) (hso c h1) ⟨h1, h2⟩).2
-  have hlt : ∀ q r, q ∈ E → r ∈ E → q ∈ r → b q ≠ b r := fun q r hq hr hqr h => by
-    obtain ⟨η, h1, h2, h3⟩ := hE r hr q hqr
-    have h4 : η ∈ b q := h ▸ (hb r hr).1.2 _ h2
-    exact (hb q hq).2 η h4 ⟨h1, (hso η h1).1 q h3⟩
-  refine leC_of (F := fun ξ => b (p ξ)) (fun ξ hξ => (hb _ (hp ξ hξ).2).1.1)
-    (fun ξ η hξ hη h => ?_) (by change DT fun c => lst _; prove_def)
-  have h1 := hp ξ hξ
-  have h2 := hp η hη
-  rcases (hEo _ h1.2).trichotomy (hEo _ h2.2) with h3 | h3 | h3
-  · exact absurd h (hlt _ _ h1.2 h2.2 h3)
-  · exact hd ξ hξ η hη _ h1.1 (h3 ▸ h2.1)
-  · exact absurd h.symm (hlt _ _ h2.2 h1.2 h3)
-
-/-- A set of ordinals in `HOD_{Y}` of size less than the cardinal `κ` has size less than `κ` in
-`HOD_{Y}`: it is isomorphic to its order type, and the isomorphism belongs to `HOD_{Y}`. -/
-theorem _root_.SetModel.HD.sizeLtIn {Y T κ : V} (hT : HD Y T) (hTo : ∀ α, α ∈ T → IsOrd α)
-    (hκ : IsCard κ) (h : SizeLt T κ) : SizeLtIn (HD Y) T κ := by
-  have h1 := otp_mem hκ hTo h
-  have hfn : IsFunc (lam T fun ξ => col T ξ) T (col T T) :=
-    (isFn_lam _).isFunc fun ξ hξ => by rw [app_lam hξ]; exact col_mem_col hξ hξ
-  refine ⟨col T T, h1, lam T fun ξ => col T ξ, ?_, hfn, fun ξ η hξ hη h2 => ?_⟩
-  · refine HD.of_subset_prod (isOrd_rk T) (hκ.1.mem h1) (fun z hz => ?_)
-      (hT.isOD.op₁ (F := fun _ T => lam T fun ξ => col T ξ) (by prove_up))
-    obtain ⟨ξ, η, hξ, hη, rfl⟩ := mem_prod.1 (hfn.1 z hz)
-    exact opair_mem_prod.2 ⟨by simpa [rk_ord (hTo ξ hξ)] using rk_mem hξ, hη⟩
-  · rw [app_lam hξ, app_lam hη] at h2
-    exact (isExt_of_isOrd hTo).col_inj hξ hη h2
-
-end Counting
-
 section Covering
 
 variable {j : V → V} {M : V → Prop}
@@ -108,28 +61,83 @@ theorem exists_mem_map_of_cofOmega (hj : IsEmbedding j M) {δ α γ : V} (hα : 
   obtain ⟨β, hβ, h4⟩ := (hj.mem_map_of_countable ha).1 (coe_mem_coe.2 h2)
   exact ⟨β, haα β hβ, h4 ▸ coe_mem_coe.2 h3⟩
 
-/-- The limit points below `δ_*` of a set that contains `j[δ]` form a closed unbounded subset
-of `δ_*`. -/
-theorem isClub_limitPoints (hj : IsEmbedding j M) {δ s : V} (hδ : IsReg δ) (hω : omega ∈ δ)
-    (hs : ∀ α, α ∈ δ → j α ∈ s) :
-    IsClub (sep (bigU δ j) fun p => ∅ ∈ p ∧ ∀ β, β ∈ p → ∃ η, η ∈ s ∧ η ∈ p ∧ β ∈ η)
-      (bigU δ j) := by
-  have hO := hδ.1.1
-  have hD := isOrd_sup_map hj hO
-  refine ⟨fun p hp => ((mem_sep).1 hp).1, fun α hα => ?_, fun α hα h0 h => ?_⟩
+/-- The ordinal `δ_*` has uncountable cofinality: its cofinality is `δ`. -/
+theorem uncountableCof_sup_map (hj : IsEmbedding j M) {δ : V} (hδ : IsReg δ) (hω : omega ∈ δ) :
+    UncountableCof (bigU δ j) := by
+  refine ⟨isOrd_sup_map hj hδ.1.1, ?_, fun a ha haω => ?_⟩
+  · have := map_mem_sup hj hδ.1 (hδ.1.1.trans empty_mem_omega hω)
+    rwa [hj.map_empty] at this
+  · have hd : ∀ {m : ℕ} {f : (Fin m → V) → V}, DT f → DT fun c => j (f c) := hj.dt
+    obtain ⟨g, -, hg⟩ := exists_fn (R := fun η α => α ∈ δ ∧ η ∈ j α) a fun η hη =>
+      (mem_sup_map hj).1 (ha η hη)
+    obtain ⟨β, hβ, h1⟩ := (hδ.smallCard hω).bounded ⟨omega, hω, haω⟩ (F := fun η => app g η)
+      (by prove_def) fun η hη => (hg η hη).1
+    exact ⟨j β, map_mem_sup hj hδ.1 hβ, fun η hη =>
+      (hj.isOrd_iff.2 (hδ.1.1.mem hβ)).trans (hg η hη).2 (hj.mem_iff.2 (h1 η hη))⟩
+
+/-- The ordinal `δ_*` has uncountable cofinality in `M`. -/
+theorem uncountableCof_sup_map_in (hj : IsEmbedding j M) {δ : V} (hδ : IsReg δ) (hω : omega ∈ δ) :
+    have := hj.isZFC
+    UncountableCof (⟨bigU δ j, hj.ord_mem (isOrd_sup_map hj hδ.1.1)⟩ : classSub M) := by
+  have := hj.isZFC
+  let e := classEmb hj.trans
+  obtain ⟨h1, h2, h3⟩ := uncountableCof_sup_map hj hδ hω
+  refine ⟨(e.isOrd_iff (x := ⟨bigU δ j, _⟩)).1 h1, ?_, fun a ha ⟨f, hf⟩ => ?_⟩
+  · refine e.mem_iff.1 ?_
+    rw [e.map_empty]; exact h2
+  · obtain ⟨β, hβ, h4⟩ := h3 (e a) (e.subset_iff.2 ha)
+      ⟨e f, by have := e.isInj_iff.2 hf; rwa [e.map_omega] at this⟩
+    exact ⟨⟨β, hj.trans _ _ (hj.ord_mem h1) hβ⟩, coe_mem_coe.1 hβ, fun η hη =>
+      coe_mem_coe.1 (h4 η (coe_mem_coe.2 hη))⟩
+
+/-- `cof^M(δ_*) < j(κ)`, in the proof of Proposition 3.1 (`claim:cofinality`): if `s ∈ M` contains
+`j[δ]` and `|s|^M < j(κ)`, then `s ∩ δ_*` is a cofinal subset of `δ_*` in `M` of size less than
+`j(κ)`. -/
+theorem proposition3_1_cofinality (hj : IsEmbedding j M) {δ κ s : V} (hδ : IsReg δ) (hs : M s)
+    (hsδ : ∀ α, α ∈ δ → j α ∈ s) (hsκ : SizeLtIn M s (j κ)) :
+    ∃ a, M a ∧ a ⊆ bigU δ j ∧ (∀ α, α ∈ bigU δ j → ∃ β, β ∈ a ∧ α ∈ β) ∧ SizeLtIn M a (j κ) := by
+  have := hj.isZFC
+  let e := classEmb hj.trans
+  let D : classSub M := ⟨bigU δ j, hj.ord_mem (isOrd_sup_map hj hδ.1.1)⟩
+  let a : classSub M := ⟨s, hs⟩ ∩ D
+  have ha : (a : V) = s ∩ bigU δ j := e.map_inter _ _
+  refine ⟨a, a.property, fun z hz => (mem_inter.1 (ha ▸ hz)).2, fun α hα => ?_, ?_⟩
   · obtain ⟨α₀, hα₀, h1⟩ := (mem_sup_map hj).1 hα
-    obtain ⟨η, hη, hηδ, h2⟩ := (isStationary_cofOmega (hδ.smallCard hω)).exists_mem
-      (hδ.smallCard hω) hα₀
-    refine ⟨j η, (mem_sep).2 ⟨map_mem_sup hj hδ.1 hηδ, ?_, fun β hβ => ?_⟩,
-      (hj.isOrd_iff.2 (hO.mem hηδ)).trans h1 (hj.mem_iff.2 h2)⟩
-    · have := hj.mem_iff.2 (mem_cofOmega.1 hη).2.1
-      rwa [hj.map_empty] at this
-    · obtain ⟨β₀, h3, h4⟩ := exists_mem_map_of_cofOmega hj hη hβ
-      exact ⟨j β₀, hs β₀ (hO.trans h3 hηδ), hj.mem_iff.2 h3, h4⟩
-  · refine (mem_sep).2 ⟨hα, h0, fun β hβ => ?_⟩
-    obtain ⟨p, hp, hpα, hβp⟩ := h β hβ
-    obtain ⟨η, h1, h2, h3⟩ := ((mem_sep).1 hp).2.2 β hβp
-    exact ⟨η, h1, (hD.mem hα).trans h2 hpα, h3⟩
+    exact ⟨j α₀, ha ▸ mem_inter.2 ⟨hsδ α₀ hα₀, map_mem_sup hj hδ.1 hα₀⟩, h1⟩
+  · obtain ⟨α, hα, h1⟩ := (sizeLtIn_iff hj.trans ⟨s, hs⟩ (hj.toFun κ)).1 hsκ
+    exact (sizeLtIn_iff hj.trans a (hj.toFun κ)).2
+      ⟨α, hα, (leC_of_subset fun z hz => (mem_inter.1 hz).1).trans h1⟩
+
+/-- `δ_* < j(δ)`, and `j` is nontrivial, in the proof of Proposition 3.1 (`claim:deltaStar`): `j(δ)`
+is regular in `M` and `cof^M(δ_*) < j(κ) ≤ j(δ)`. -/
+theorem proposition3_1_deltaStar (hj : IsEmbedding j M) {δ κ s : V} (hδ : IsReg δ)
+    (hω : omega ∈ δ) (hκδ : κ ⊆ δ) (hs : M s) (hsδ : ∀ α, α ∈ δ → j α ∈ s)
+    (hsκ : SizeLtIn M s (j κ)) : bigU δ j ∈ j δ ∧ ∃ x, j x ≠ x := by
+  have := hj.isZFC
+  let e := classEmb hj.trans
+  have hO := hδ.1.1
+  have hsup := isOrd_sup_map hj hO
+  have hle : bigU δ j ⊆ j δ := fun γ hγ => by
+    obtain ⟨α, hα, h1⟩ := (mem_sup_map hj).1 hγ
+    exact (hj.isOrd_iff.2 hO).trans h1 (hj.mem_iff.2 hα)
+  have hne : bigU δ j ≠ j δ := fun h => by
+    obtain ⟨a, ha, haδ, hcof, hsm⟩ := proposition3_1_cofinality hj hδ hs hsδ hsκ
+    obtain ⟨h1, h2, h3⟩ := (hj.up_iff (P := fun _ c => IsReg (c 0) ∧ omega ∈ c 0 ∧ c 1 ⊆ c 0)
+      (by prove_up) ![δ, κ]).2 ⟨hδ, hω, hκδ⟩
+    obtain ⟨α, hα, h4⟩ := (sizeLtIn_iff hj.trans ⟨a, ha⟩ (hj.toFun κ)).1 hsm
+    let a' : classSub M := ⟨a, ha⟩
+    have h5 : a' ⊆ hj.toFun δ := fun z hz => coe_mem_coe.1 (hle _ (haδ _ (coe_mem_coe.2 hz)))
+    refine IsReg.not_cofinal h1 h2 h5 ⟨α, h3 α hα, h4⟩ fun β hβ => ?_
+    obtain ⟨η, h5, h6⟩ := hcof β (h ▸ coe_mem_coe.2 hβ)
+    exact ⟨⟨η, hj.trans _ _ ha h5⟩, coe_mem_coe.1 h5, coe_mem_coe.1 h6⟩
+  have h1 : bigU δ j ∈ j δ := ((hsup.subset_iff (hj.isOrd_iff.2 hO)).1 hle).resolve_right hne
+  refine ⟨h1, ?_⟩
+  by_contra hid
+  push Not at hid
+  rw [hid δ] at h1
+  have h2 := map_mem_sup hj hδ.1 h1
+  rw [hid] at h2
+  exact mem_irrefl _ h2
 
 /-- **The first claim in the proof of Proposition 3.1** (`claim:T`): `T` belongs to `HOD_{j(Y)}` of
 `M`, and its size there is less than `j(κ)`. -/
@@ -168,75 +176,81 @@ theorem proposition3_1_claim1 [IsZF (classSub M)] (hj : IsEmbedding j M) {Y δ l
     (hj.up_iff (P := fun _ c => IsCard (c 0)) (by prove_up) ![κ]).2 hκ
   have hdis := (hj.up_iff (P := fun A c => ∀ ξ : A, ξ ∈ c 0 → ∀ η : A, η ∈ c 0 → ∀ α : A,
     α ∈ app (c 1) ξ → α ∈ app (c 1) η → ξ = η) (by prove_up) ![l, S]).2 hSd
-  -- there are at most `|s|` disjoint stationary subsets of `δ_*`
-  let s' : classSub M := ⟨s, hs⟩ ∩ D
-  have hs' : (s' : V) = s ∩ bigU δ j := e.map_inter _ _
-  let E : classSub M := sep D fun p => ∅ ∈ p ∧ ∀ β, β ∈ p → ∃ η, η ∈ s' ∧ η ∈ p ∧ β ∈ η
-  have hE : IsClub E D := by
-    refine (isClub_iff hj.trans E D).1 ?_
-    have h1 : (E : V) = sep (bigU δ j) fun p => ∅ ∈ p ∧ ∀ β, β ∈ p →
-        ∃ η, η ∈ s ∩ bigU δ j ∧ η ∈ p ∧ β ∈ η := by
-      refine e.map_sep (fun p _ => ?_)
-      rw [← hs', ← e.map_empty, e.mem_iff, e.forall_mem]
-      refine and_congr_right fun _ => forall_congr' fun β => imp_congr_right fun _ => ?_
-      exact (e.exists_mem (x := s') (P := fun η => η ∈ e p ∧ e β ∈ η)).trans
-        (exists_congr fun η => by rw [e.mem_iff, e.mem_iff])
-    rw [h1]
-    exact isClub_limitPoints hj hδ hω fun α hα =>
-      mem_inter.2 ⟨hsδ α hα, map_mem_sup hj hδ.1 hα⟩
-  have hTs : T ≼ᶜ s' := by
-    refine leC_of_meets (S := S') (E := E) (fun p hp => hD.mem (hE.1 p hp))
-      (fun b hb => hD.mem (mem_inter.1 hb).2) (fun p hp => ((mem_sep).1 hp).2.2)
-      (fun p hp => ?_) (fun ξ hξ => ?_) fun ξ hξ η hη =>
-        hdis ξ ((mem_sep).1 hξ).1 η ((mem_sep).1 hη).1
-    · obtain ⟨q, hq, hpq⟩ := hE.2.1 p (hE.1 p hp)
-      obtain ⟨η, h1, h2, h3⟩ := ((mem_sep).1 hq).2.2 p hpq
-      exact ⟨η, h1, (hD.mem (mem_inter.1 h1).2).1 p h3⟩
-    · obtain ⟨p, h1, h2⟩ := ((mem_sep).1 hξ).2 E hE
-      exact ⟨p, (mem_inter.1 h1).1, h2⟩
+  -- in `M` there are fewer than `j(κ)` disjoint stationary subsets of `δ_*`, by `cof^M(δ_*) < j(κ)`
   have hTκ : SizeLt T (hj.toFun κ) := by
-    obtain ⟨α, hα, h1⟩ := (sizeLtIn_iff hj.trans ⟨s, hs⟩ (hj.toFun κ)).1 hsκ
-    exact ⟨α, hα, hTs.trans (.trans (leC_of_subset fun z hz => (mem_inter.1 hz).1) h1)⟩
+    obtain ⟨a, ha, haD, hcof, hsm⟩ := proposition3_1_cofinality hj hδ hs hsδ hsκ
+    obtain ⟨α, hα, h1⟩ := (sizeLtIn_iff hj.trans ⟨a, ha⟩ (hj.toFun κ)).1 hsm
+    let a' : classSub M := ⟨a, ha⟩
+    have haD' : a' ⊆ D := fun z hz => coe_mem_coe.1 (haD _ (coe_mem_coe.2 hz))
+    have hcof' : ∀ β, β ∈ D → ∃ η, η ∈ a' ∧ β ∈ η := fun β hβ => by
+      obtain ⟨η, h5, h6⟩ := hcof β (coe_mem_coe.2 hβ)
+      exact ⟨⟨η, hj.trans _ _ ha h5⟩, coe_mem_coe.1 h5, coe_mem_coe.1 h6⟩
+    have hu : UncountableCof D := uncountableCof_sup_map_in hj hδ hω
+    have h2 : T ≼ᶜ a' := hu.leC_of_stationary (S := fun ξ => app S' ξ ∩ D) haD' hcof'
+      (fun ξ hξ => ((mem_sep).1 hξ).2) fun ξ hξ η hη α h2 h3 =>
+        hdis ξ ((mem_sep).1 hξ).1 η ((mem_sep).1 hη).1 α (mem_inter.1 h2).1 (mem_inter.1 h3).1
+    exact ⟨α, hα, h2.trans h1⟩
   rw [← hTeq]
   refine ⟨⟨hj.mem Y, T.property, hTHD⟩, ?_⟩
   obtain ⟨α, hα, f, hf, hfi⟩ := hTHD.sizeLtIn hTo hκM hTκ
   exact ⟨α, coe_mem_coe.2 hα, f, ⟨hj.mem Y, f.property, hf⟩, e.isInj_iff.2 hfi⟩
 
-/-- **The second claim in the proof of Proposition 3.1** (`claim:jT`): `j[l] ⊆ T`. -/
-theorem proposition3_1_claim2 (hj : IsEmbedding j M) {δ l S : V} (hδ : IsReg δ) (hω : omega ∈ δ)
-        (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ) :
-    ∀ ξ, ξ ∈ l → j ξ ∈ coverT j M S l (bigU δ j) := by
-  intro ξ hξ
+/-- The set `D` in the proof of the second claim (`claim:omegaClub`): if `C` is a closed unbounded
+subset of `δ_*`, then `D = {α < δ : j(α) ∈ C}` is an `ω`-club in `δ`. -/
+theorem proposition3_1_omegaClub (hj : IsEmbedding j M) {δ C : V} (hδ : IsReg δ) (hω : omega ∈ δ)
+    (hC : IsClub C (bigU δ j)) : IsOmegaClub (sep δ fun α => j α ∈ C) δ := by
   have hO := hδ.1.1
   have hD := isOrd_sup_map hj hO
   have hd : ∀ {m : ℕ} {f : (Fin m → V) → V}, DT f → DT fun c => j (f c) := hj.dt
+  have hm : ∀ α, α ∈ sep δ (fun α => j α ∈ C) ↔ α ∈ δ ∧ j α ∈ C := fun α => mem_sep
+  -- `j` is continuous at the ordinals of cofinality `ω`
+  have hcl : ∀ η, η ∈ cofOmega δ → (∀ β, β ∈ η → ∃ γ, γ ∈ C ∧ γ ∈ j η ∧ j β ∈ γ) → j η ∈ C :=
+    fun η hη h => by
+      obtain ⟨hηδ, h0, -⟩ := mem_cofOmega.1 hη
+      have hjη := map_mem_sup hj hδ.1 hηδ
+      refine hC.2.2 (j η) hjη (by have := hj.mem_iff.2 h0; rwa [hj.map_empty] at this)
+        fun β hβ => ?_
+      obtain ⟨β₀, h1, h2⟩ := exists_mem_map_of_cofOmega hj hη hβ
+      obtain ⟨γ, hγ, h3, h4⟩ := h β₀ h1
+      exact ⟨γ, hγ, h3, (hD.mem (hC.1 γ hγ)).trans h2 h4⟩
+  refine ⟨fun α hα => ((hm α).1 hα).1, fun α hα => ?_, fun η hη h => ?_⟩
+  · obtain ⟨f, hf, hf'⟩ := exists_fn (R := fun α β => β ∈ δ ∧ ∃ γ, γ ∈ C ∧ j α ∈ γ ∧ γ ∈ j β) δ
+      fun α hα => by
+        obtain ⟨γ, hγ, h1⟩ := hC.2.1 _ (map_mem_sup hj hδ.1 hα)
+        obtain ⟨β, hβ, h2⟩ := (mem_sup_map hj).1 (hC.1 γ hγ)
+        exact ⟨β, hβ, γ, hγ, h1, h2⟩
+    have hsm := hδ.smallCard hω
+    obtain ⟨η, h1, h2⟩ := ((isStationary_cofOmega hsm).tail hsm hα) _
+      (isClub_closurePoints hsm (hf.isFunc fun α hα => (hf' α hα).1))
+    obtain ⟨hη, hαη⟩ := (mem_sep (P := fun η => α ∈ η)).1 h1
+    obtain ⟨hηδ, -, h3⟩ := (mem_sep (P := fun η => ∅ ∈ η ∧ ∀ β, β ∈ η → app f β ∈ η)).1 h2
+    refine ⟨η, (hm η).2 ⟨hηδ, hcl η hη fun β hβ => ?_⟩, hαη⟩
+    obtain ⟨-, γ, hγ, h4, h5⟩ := hf' β (hO.trans hβ hηδ)
+    exact ⟨γ, hγ, (hj.isOrd_iff.2 (hO.mem hηδ)).trans h5 (hj.mem_iff.2 (h3 β hβ)), h4⟩
+  · refine (hm η).2 ⟨(mem_cofOmega.1 hη).1, hcl η hη fun β hβ => ?_⟩
+    obtain ⟨ζ, h1, h2, h3⟩ := h β hβ
+    exact ⟨j ζ, ((hm ζ).1 h1).2, hj.mem_iff.2 h2, hj.mem_iff.2 h3⟩
+
+/-- **The second claim in the proof of Proposition 3.1** (`claim:jT`): `j[l] ⊆ T`. -/
+theorem proposition3_1_claim2 (hj : IsEmbedding j M) {δ l S : V} (hδ : IsReg δ) (hω : omega ∈ δ)
+    (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ) :
+    ∀ ξ, ξ ∈ l → j ξ ∈ coverT j M S l (bigU δ j) := by
+  intro ξ hξ
+  have hd : ∀ {m : ℕ} {f : (Fin m → V) → V}, DT f → DT fun c => j (f c) := hj.dt
   refine (mem_coverT hj).2 ⟨hj.mem_iff.2 hξ, fun C _ hC => ?_⟩
-  -- the ordinals `η < δ` such that `j(η)` is a limit of elements of `C` form an `ω`-club
-  obtain ⟨f, hf, hf'⟩ := exists_fn (R := fun α β => β ∈ δ ∧ ∃ γ, γ ∈ C ∧ j α ∈ γ ∧ γ ∈ j β) δ
-    fun α hα => by
-      obtain ⟨γ, hγ, h1⟩ := hC.2.1 _ (map_mem_sup hj hδ.1 hα)
-      obtain ⟨β, hβ, h2⟩ := (mem_sup_map hj).1 (hC.1 γ hγ)
-      exact ⟨β, hβ, γ, hγ, h1, h2⟩
   obtain ⟨hξc, hξs⟩ := hSs ξ hξ
-  obtain ⟨η, hη, hηC⟩ := hξs _ (isClub_closurePoints (hδ.smallCard hω)
-    (hf.isFunc fun α hα => (hf' α hα).1))
-  obtain ⟨hηδ, h0, hcl⟩ := (mem_sep (P := fun η => ∅ ∈ η ∧ ∀ β, β ∈ η → app f β ∈ η)).1 hηC
-  have hjη := map_mem_sup hj hδ.1 hηδ
-  refine ⟨j η, mem_inter.2 ⟨?_, hjη⟩, hC.2.2 (j η) hjη ?_ fun β hβ => ?_⟩
-  · rw [← hj.map_app]; exact hj.mem_iff.2 hη
-  · have := hj.mem_iff.2 h0
-    rwa [hj.map_empty] at this
-  · obtain ⟨β₀, h1, h2⟩ := exists_mem_map_of_cofOmega hj (hξc η hη) hβ
-    obtain ⟨-, γ, hγ, h3, h4⟩ := hf' β₀ (hO.trans h1 hηδ)
-    have hjo := hD.mem hjη
-    exact ⟨γ, hγ, hjo.trans h4 (hj.mem_iff.2 (hcl β₀ h1)), (hD.mem (hC.1 γ hγ)).trans h2 h3⟩
+  obtain ⟨η, hη, hηξ⟩ := (proposition3_1_omegaClub hj hδ hω hC).exists_mem
+    (hδ.smallCard hω).uncountableCof hξs hξc
+  obtain ⟨hηδ, hηC⟩ := (mem_sep (P := fun α => j α ∈ C)).1 hη
+  refine ⟨j η, mem_inter.2 ⟨?_, map_mem_sup hj hδ.1 hηδ⟩, hηC⟩
+  rw [← hj.map_app]; exact hj.mem_iff.2 hηξ
 
 end Covering
 
-/-- **Proposition 3.1** (`fact:covering`). Let `δ` be an uncountable regular cardinal, let `l ≤ δ` be
-an ordinal, and let `⟨S_ξ : ξ < l⟩ ∈ HOD_{Y}` be a sequence of disjoint stationary subsets of
-`δ ∩ cof(ω)`. If `κ ≤ δ` is a cardinal and there is a fine `ω₁`-complete ultrafilter on `P_κ(δ)`,
-then `(HOD_{Y}, V)` has the `(ω₁, κ)`-cover property at `l`. -/
+/-- **Proposition 3.1** (`fact:covering`). Let `δ` be an uncountable regular cardinal, let `l ≤ δ`
+be an ordinal, and let `⟨S_ξ : ξ < l⟩ ∈ HOD_{Y}` be a sequence of disjoint stationary subsets of `δ
+∩ cof(ω)`. If `κ ≤ δ` is a cardinal and there is a fine `ω₁`-complete ultrafilter on `P_κ(δ)`, then
+`(HOD_{Y}, V)` has the `(ω₁, κ)`-cover property at `l`. -/
 theorem proposition3_1 {Y δ l κ S : V} (hδ : IsReg δ) (hω : omega ∈ δ) (hl : IsOrd l)
     (hS : HD Y S)
     (hSs : ∀ ξ, ξ ∈ l → app S ξ ⊆ cofOmega δ ∧ IsStationary (app S ξ) δ)
@@ -313,9 +327,9 @@ theorem theorem3_2_claim1 {Y R α σ : V} (hα : IsOrd α) (hR : IsWellOn R (Vs 
     · exact .inl (h3.trans ((prod_leC h4 (.refl μ)).trans ((square_leC hωμ).trans h2)))
     · exact .inr (h3.trans ((prod_leC (.refl Y) h4).trans (square_leC (hωμ.trans h4))))
 
-/-- **The second claim in the proof of Theorem 3.2** (`fact:computing`): if `θ` is a singular cardinal
-greater than `|Y|`, and `Y` contains a well-order of `V_{θ⁺ + 1}`, then `θ⁺` is computed correctly
-in `HOD_{Y}`. -/
+/-- **The second claim in the proof of Theorem 3.2** (`fact:computing`): if `θ` is a singular
+cardinal greater than `|Y|`, and `Y` contains a well-order of `V_{θ⁺ + 1}`, then `θ⁺` is computed
+correctly in `HOD_{Y}`. -/
 theorem theorem3_2_claim2 {Y R γ θ : V} (hθ : IsSing θ) (hγ : γ ∈ θ) (hY : Y ≼ᶜ γ)
     (hR : IsWellOn R (Vs (succ (cardSucc θ)))) (hRY : R ∈ Y) :
     cardSuccIn (HD Y) θ = cardSucc θ := by
@@ -348,38 +362,35 @@ theorem theorem3_2_claim2 {Y R γ θ : V} (hθ : IsSing θ) (hγ : γ ∈ θ) (h
         · exact ⟨γ, hγ, h4.trans hY⟩
       obtain ⟨α, hα, h5⟩ := h4
       exact ⟨α, hα, (leC_of_subset fun z hz => (mem_inter.1 hz).1).trans h5⟩
-    -- in `HOD_{Y}`, the ordinal `ε` is a union of fewer than `θ` sets of size at most `θ`
     let e := HM.emb Y
     obtain ⟨ε', hε'⟩ := HM.exists_ord Y hεO
     obtain ⟨θ', hθ'⟩ := HM.exists_ord Y hθO
+    have hωθ' : omega ⊆ θ' := e.subset_iff.1 (by rw [e.map_omega, hθ']; exact hθ.2.1)
+    have hε'O : IsOrd ε' := e.isOrd_iff.1 (hε' ▸ hεO)
+    -- `ε` is a successor cardinal in `HOD_{Y}`, hence regular there
+    have hsucc : cardSucc θ' = ε' := by
+      obtain ⟨-, h5⟩ := cardSucc_spec (leC_of_subset hωθ')
+      have h6 : ¬ ε' ≼ᶜ θ' := fun ⟨f, hf⟩ => h1 ⟨e f, f.property, by
+        rw [← hε', ← hθ']; exact e.isInj_iff.2 hf⟩
+      refine ext fun β => (h5 β).trans ⟨fun ⟨hβ, h7⟩ => ?_, fun hβ => ⟨hε'O.mem hβ, ?_⟩⟩
+      · exact (hβ.mem_or_subset hε'O).resolve_right fun h8 => h6 ((leC_of_subset h8).trans h7)
+      · obtain ⟨f, hf, hfi⟩ := not_not.1 (h2 _ (hε' ▸ e.mem_iff.2 hβ))
+        exact ⟨⟨f, hf⟩, e.isInj_iff.1 (by rw [hθ']; exact hfi)⟩
+    have hreg : SmallCard ε' := hsucc ▸ (cardSucc_spec (leC_of_subset hωθ')).1
+    -- `τ ∩ ε` witnesses that `ε` is singular in `HOD_{Y}`
     let τ' : HM Y := ⟨τ, hτ⟩ ∩ ε'
     have hτ' : e τ' = τ ∩ ε := by rw [e.map_inter, hε']; rfl
-    have hτo : ∀ α, α ∈ τ ∩ ε → IsOrd α := fun α hα => hεO.mem (mem_inter.1 hα).2
-    have h5 : τ' ≼ᶜ θ' := by
-      have h6 : HD Y (τ ∩ ε) := hτ' ▸ τ'.property
-      obtain ⟨α, hα, f, hf, hfi⟩ := h6.sizeLtIn hτo hθ.1 hτθ
-      have h7 : IsInj f (τ ∩ ε) θ := ⟨hfi.1.isFn.isFunc fun x hx =>
-        hθO.trans (hfi.1.app_mem hx) hα, hfi.2⟩
-      exact ⟨⟨f, hf⟩, e.isInj_iff.1 (by rw [hτ', hθ']; exact h7)⟩
-    have hωθ' : omega ⊆ θ' := e.subset_iff.1 (by rw [e.map_omega, hθ']; exact hθ.2.1)
-    have hθ'l : IsLim θ' := e.isLim_iff.1 (by rw [hθ']; exact hθ.1.isLim hθ.2.1)
-    have h6 : ∀ β, β ∈ τ' → succ β ≼ᶜ θ' := fun β hβ => by
-      have h7 : e β ∈ ε := (mem_inter.1 (hτ' ▸ e.mem_iff.2 hβ)).2
-      obtain ⟨f, hf, hfi⟩ := not_not.1 (h2 _ h7)
-      have h8 : β ≼ᶜ θ' := ⟨⟨f, hf⟩, e.isInj_iff.1 (by rw [hθ']; exact hfi)⟩
-      exact succ_leC_of_leC (e.isOrd_iff.1 (hεO.mem h7)) (leC_of_subset hωθ') h8
-    have h7 : ε' ≼ᶜ θ' := by
-      refine (leC_of_subset fun z hz => ?_).trans ((bigU_leC (F := fun β => succ β) (l := θ')
-        (by prove_def) h6).trans ((prod_leC h5 (.refl θ')).trans (square_leC (leC_of_subset hωθ'))))
-      have h8 : e z ∈ ε := hε' ▸ e.mem_iff.2 hz
-      obtain ⟨η, h9, h10⟩ := hσ _ h8
-      have h11 : η ∈ τ ∩ ε := mem_inter.2 ⟨hστ η h9, hσε η h9⟩
-      obtain ⟨η, h12, rfl⟩ := e.mem_map.1 (hτ' ▸ h11)
-      refine (mem_bigU).2 ⟨η, h12, ?_⟩
-      rw [← e.mem_iff, e.map_succ]
-      exact ((hεO.mem h8).mem_succ_iff (hτo _ h11)).2 h10
-    obtain ⟨f, hf⟩ := h7
-    exact h1 ⟨e f, f.property, by rw [← hε', ← hθ']; exact e.isInj_iff.2 hf⟩
+    refine hreg.1.not_cofinal hreg.2.1 (a := τ') (fun z hz => (mem_inter.1 hz).2) ?_ fun β hβ => ?_
+    · have h6 : HD Y (τ ∩ ε) := hτ' ▸ τ'.property
+      obtain ⟨α, hα, f, hf, hfi⟩ :=
+        h6.sizeLtIn (fun α hα => hεO.mem (mem_inter.1 hα).2) hθ.1 hτθ
+      obtain ⟨α', h7, rfl⟩ := e.mem_map.1 (hθ' ▸ hα)
+      have h8 : θ' ∈ ε' := hsucc ▸ mem_cardSucc_self (e.isOrd_iff.1 (hθ' ▸ hθO)) hωθ'
+      exact ⟨α', hε'O.trans h7 h8, ⟨f, hf⟩, e.isInj_iff.1 (by rw [hτ']; exact hfi)⟩
+    · have h7 : e (succ β) ∈ ε := hε' ▸ e.mem_iff.2 (hreg.succ_mem hβ)
+      obtain ⟨η, h9, h10⟩ := hσ _ h7
+      obtain ⟨η, h12, rfl⟩ := e.mem_map.1 (hτ' ▸ mem_inter.2 ⟨hστ η h9, hσε η h9⟩)
+      exact ⟨η, h12, e.subset_iff.1 h10 β (mem_succ.2 (.inr rfl))⟩
   · exact h3
   · exact absurd hnot (h2 _ h3)
 
@@ -480,8 +491,8 @@ theorem IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X)
     obtain ⟨h1, h2⟩ := (mem_sep).1 hs
     exact mem_inter.2 ⟨(mem_sep).2 ⟨hP s h1, h2⟩, h1⟩
 
-/-- **Theorem 3.2** (`thm:main-second`), second part. If `κ` is an `ω₁`-strongly compact cardinal, then no
-cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
+/-- **Theorem 3.2** (`thm:main-second`), second part. If `κ` is an `ω₁`-strongly compact cardinal,
+then no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
 theorem theorem3_2_second {κ l γ : V} (hκ : IsOmega1StronglyCompact κ) (hl : κ ∈ l)
     (hγ : IsCard γ) : ¬ IsCoverExacting γ l := by
   intro h

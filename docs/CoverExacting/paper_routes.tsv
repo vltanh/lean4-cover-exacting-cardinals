@@ -27,9 +27,13 @@ bagmag:ultrapower	text	0
 bagmag:derived	text	0	
 claim:embeddings	text	1	bagmag:ultrapower,bagmag:derived
 claim:stronglyCompact	text	0	
-# The two claims in the proof of Proposition 3.1.
-claim:T	text	1	
-claim:jT	text	1	
+# Statements in the proof of Proposition 3.1: cof^M(delta_*) < j(kappa); delta_* < j(delta) and j is
+# nontrivial; the set D is an omega-club; and its two claims.
+claim:cofinality	text	1	
+claim:deltaStar	text	1	claim:cofinality
+claim:omegaClub	text	1	
+claim:T	text	1	claim:cofinality
+claim:jT	text	1	claim:omegaClub
 fact:covering	prop	1	bagmag:ultrapower,claim:T,claim:jT
 # The first claim in the proof of Theorem 3.2.
 claim:cover	text	1	

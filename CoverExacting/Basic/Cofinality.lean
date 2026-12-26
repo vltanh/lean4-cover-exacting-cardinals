@@ -123,11 +123,17 @@ theorem _root_.SetModel.IsCard.isLim [IsZFC V] {κ : V} (hκ : IsCard κ) (h : o
     · exact (mem_irrefl _ hα).elim
 
 /-- An uncountable regular cardinal has no cofinal subset of smaller size. -/
-theorem _root_.SetModel.IsReg.not_cofinal [IsZF V] {κ a : V} (hκ : IsReg κ) (hω : omega ∈ κ) (ha : a ⊆ κ)
-    (h : SizeLt a κ) : ¬ ∀ α, α ∈ κ → ∃ β, β ∈ a ∧ α ∈ β := fun hcof => by
+theorem _root_.SetModel.IsReg.not_cofinal [IsZF V] {κ a : V} (hκ : IsReg κ) (hω : omega ∈ κ)
+    (ha : a ⊆ κ) (h : SizeLt a κ) : ¬ ∀ α, α ∈ κ → ∃ β, β ∈ a ∧ α ∈ β := fun hcof => by
   obtain ⟨β, hβ, hb⟩ := (hκ.smallCard hω).bounded h (F := fun x => x) (by prove_def) ha
   obtain ⟨γ, hγ, hβγ⟩ := hcof β hβ
   exact mem_asymm hβγ (hb γ hγ)
+
+/-- There is a regular cardinal above every ordinal. -/
+theorem exists_isReg_mem [IsZFC V] (γ : V) (hγ : IsOrd γ) : ∃ δ : V, IsReg δ ∧ γ ∈ δ := by
+  obtain ⟨δ, hδ, h⟩ := exists_succCard (A := γ ∪ omega)
+    (leC_of_subset fun z hz => mem_union.2 (.inr hz))
+  exact ⟨δ, hδ.1, (h γ).2 ⟨hγ, leC_of_subset fun z hz => mem_union.2 (.inl hz)⟩⟩
 
 end ZFC
 

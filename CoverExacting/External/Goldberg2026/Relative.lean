@@ -34,12 +34,6 @@ universe u
 
 variable {V : Type u} [L.Structure V] [IsZFC V]
 
-/-- There is a regular cardinal above every ordinal. -/
-theorem exists_isReg_mem (γ : V) (hγ : IsOrd γ) : ∃ δ : V, IsReg δ ∧ γ ∈ δ := by
-  obtain ⟨δ, hδ, h⟩ := exists_succCard (A := γ ∪ omega)
-    (leC_of_subset fun z hz => mem_union.2 (.inr hz))
-  exact ⟨δ, hδ.1, (h γ).2 ⟨hγ, leC_of_subset fun z hz => mem_union.2 (.inl hz)⟩⟩
-
 /-- If `l` is `γ`-cover exacting, then every set is an element of a set `Y` of size at most `γ`
 relative to which `l` is exacting (`goldberg:prop3.4-forward`). -/
 theorem IsCoverExacting.exists_isExactingRel {γ l : V} (hγ : IsCard γ) (h : IsCoverExacting γ l)

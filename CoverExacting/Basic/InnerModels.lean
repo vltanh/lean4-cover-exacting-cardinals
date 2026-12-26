@@ -14,6 +14,8 @@ that, for a transitive class that is a model of ZF, this is their truth in the s
 * `IsRegIn N κ`, `IsCardIn N κ`, `SizeLtIn N x κ`, `cardSuccIn N x`, `IsSuccCardIn N κ`.
 * `HasCoverProperty N κ α`: the pair `(N, V)` has the `(ω₁, κ)`-cover property at `α`.
 * `IsEmbedding j M`: `j` is an elementary embedding of the universe in the transitive class `M`.
+* `HD.sizeLtIn`: a set of ordinals in `HOD_{Y}` of size less than a cardinal has size less than this
+  cardinal in `HOD_{Y}`.
 -/
 
 @[expose] public section
@@ -64,8 +66,8 @@ structure IsEmbedding (j : V → V) (M : V → Prop) : Prop where
 def HODIn (M : V → Prop) [IsZF (classSub M)] (y x : V) : Prop :=
   ∃ (hy : M y) (hx : M x), HD (⟨y, hy⟩ : classSub M) ⟨x, hx⟩
 
-/-- `S` is stationary in `δ` in the sense of the class `M`: it meets every closed unbounded subset of
-`δ` that belongs to `M`. -/
+/-- `S` is stationary in `δ` in the sense of the class `M`: it meets every closed unbounded subset
+of `δ` that belongs to `M`. -/
 def IsStationaryIn (M : V → Prop) (S δ : V) : Prop :=
   ∀ C, M C → IsClub C δ → ∃ α, α ∈ S ∧ α ∈ C
 
@@ -127,7 +129,8 @@ theorem isClub_iff (C δ : classSub N) : IsClub (C : V) (δ : V) ↔ IsClub C δ
     exact (e.exists_mem (P := fun β => e α ∈ β)).trans (exists_congr fun β => by rw [e.mem_iff])
   · refine forall_congr' fun α => imp_congr_right fun _ => ?_
     rw [← e.map_empty, e.mem_iff, e.mem_iff, e.forall_mem]
-    refine imp_congr_right fun _ => imp_congr_left (forall_congr' fun β => imp_congr_right fun _ => ?_)
+    refine imp_congr_right fun _ => imp_congr_left (forall_congr' fun β =>
+      imp_congr_right fun _ => ?_)
     exact (e.exists_mem (P := fun η => η ∈ e α ∧ e β ∈ η)).trans
       (exists_congr fun η => by rw [e.mem_iff, e.mem_iff])
 
@@ -143,5 +146,37 @@ theorem isStationaryIn_iff (S δ : classSub N) :
     exact ⟨α, coe_mem_coe.2 h1, coe_mem_coe.2 h2⟩
 
 end Bridges
+
+/-! ### Order types -/
+
+section OrderType
+
+variable {V : Type u} [L.Structure V] [IsZFC V]
+
+/-- The order type of a set of ordinals of size less than the cardinal `l` is less than `l`. -/
+theorem otp_mem {c l : V} (hl : IsCard l) (hc : ∀ α, α ∈ c → IsOrd α) (h : SizeLt c l) :
+    col c c ∈ l := by
+  refine ((isOrd_otp hc).mem_or_subset hl.1).resolve_right fun h1 => ?_
+  obtain ⟨α, hα, h2⟩ := h
+  refine hl.2 α hα ((leC_of_subset h1).trans (.trans ?_ h2))
+  rw [col_eq]
+  exact (repl_leC _).trans (leC_of_subset fun z hz => (mem_inter.1 hz).1)
+
+/-- A set of ordinals in `HOD_{Y}` of size less than the cardinal `κ` has size less than `κ` in
+`HOD_{Y}`: it is isomorphic to its order type, and the isomorphism belongs to `HOD_{Y}`. -/
+theorem _root_.SetModel.HD.sizeLtIn {Y T κ : V} (hT : HD Y T) (hTo : ∀ α, α ∈ T → IsOrd α)
+    (hκ : IsCard κ) (h : SizeLt T κ) : SizeLtIn (HD Y) T κ := by
+  have h1 := otp_mem hκ hTo h
+  have hfn : IsFunc (lam T fun ξ => col T ξ) T (col T T) :=
+    (isFn_lam _).isFunc fun ξ hξ => by rw [app_lam hξ]; exact col_mem_col hξ hξ
+  refine ⟨col T T, h1, lam T fun ξ => col T ξ, ?_, hfn, fun ξ η hξ hη h2 => ?_⟩
+  · refine HD.of_subset_prod (isOrd_rk T) (hκ.1.mem h1) (fun z hz => ?_)
+      (hT.isOD.op₁ (F := fun _ T => lam T fun ξ => col T ξ) (by prove_up))
+    obtain ⟨ξ, η, hξ, hη, rfl⟩ := mem_prod.1 (hfn.1 z hz)
+    exact opair_mem_prod.2 ⟨by simpa [rk_ord (hTo ξ hξ)] using rk_mem hξ, hη⟩
+  · rw [app_lam hξ, app_lam hη] at h2
+    exact (isExt_of_isOrd hTo).col_inj hξ hη h2
+
+end OrderType
 
 end CoverExacting
