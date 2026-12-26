@@ -1,5 +1,7 @@
 # Cover exacting cardinals, in Lean
 
+[![Lean Action CI](https://github.com/vltanh/lean4-cover-exacting-cardinals/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vltanh/lean4-cover-exacting-cardinals/actions/workflows/lean_action_ci.yml)
+
 A Lean 4 formalization of P. Lücke and A. Poveda, *On cover exacting cardinals*, [arXiv:2611.20299v1](https://arxiv.org/abs/2611.20299v1) (15 November 2026), a preprint.
 
 Exacting cardinals are large cardinals just below Kunen's inconsistency: `λ` is exacting if every rank `V_ζ` with `ζ > λ` has an elementary submodel `X ⊇ V_λ ∪ {λ}` with an elementary embedding `j : X → V_ζ` that fixes `λ` and moves an ordinal below `λ`.
