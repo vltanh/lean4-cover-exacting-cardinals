@@ -116,6 +116,32 @@ theorem sizeLtIn_iff (x κ : classSub N) : SizeLtIn N (x : V) (κ : V) ↔ SizeL
   · rintro ⟨α, hα, f, hf⟩
     exact ⟨e α, e.mem_iff.2 hα, e f, f.property, e.isInj_iff.2 hf⟩
 
+/-- Being closed and unbounded is absolute for the transitive class `N`. -/
+theorem isClub_iff (C δ : classSub N) : IsClub (C : V) (δ : V) ↔ IsClub C δ := by
+  let e := classEmb htr
+  have he : ∀ x : classSub N, e x = (x : V) := classEmb_apply htr
+  unfold IsClub
+  rw [← he C, ← he δ, e.subset_iff, e.forall_mem, e.forall_mem]
+  refine and_congr_right fun _ => and_congr ?_ ?_
+  · refine forall_congr' fun α => imp_congr_right fun _ => ?_
+    exact (e.exists_mem (P := fun β => e α ∈ β)).trans (exists_congr fun β => by rw [e.mem_iff])
+  · refine forall_congr' fun α => imp_congr_right fun _ => ?_
+    rw [← e.map_empty, e.mem_iff, e.mem_iff, e.forall_mem]
+    refine imp_congr_right fun _ => imp_congr_left (forall_congr' fun β => imp_congr_right fun _ => ?_)
+    exact (e.exists_mem (P := fun η => η ∈ e α ∧ e β ∈ η)).trans
+      (exists_congr fun η => by rw [e.mem_iff, e.mem_iff])
+
+/-- Stationarity in `N` is stationarity in the structure `(N, ∈)`. -/
+theorem isStationaryIn_iff (S δ : classSub N) :
+    IsStationaryIn N (S : V) (δ : V) ↔ IsStationary S δ := by
+  constructor
+  · intro h C hC
+    obtain ⟨α, h1, h2⟩ := h C C.property ((isClub_iff htr C δ).2 hC)
+    exact ⟨⟨α, htr _ _ C.property h2⟩, coe_mem_coe.1 h1, coe_mem_coe.1 h2⟩
+  · intro h C hN hC
+    obtain ⟨α, h1, h2⟩ := h ⟨C, hN⟩ ((isClub_iff htr ⟨C, hN⟩ δ).1 hC)
+    exact ⟨α, coe_mem_coe.2 h1, coe_mem_coe.2 h2⟩
+
 end Bridges
 
 end CoverExacting
