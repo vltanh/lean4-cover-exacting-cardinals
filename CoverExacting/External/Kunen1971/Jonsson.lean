@@ -12,7 +12,7 @@ for every injection `g` of `X` in itself. This is a form, for sequences, of the 
 Hajnal on `ω`-Jónsson functions, which is usually stated for the countably infinite subsets of `X`
 and the subsets of `X` of the same size as `X`.
 
-The proof is the one of Galvin and Prikry.
+The proof is the one attributed to Galvin and Prikry.
 
 * Choose a representative of every class of sequences that agree from some point on, and map a
   sequence to the value of its representative at the last place where the two differ.

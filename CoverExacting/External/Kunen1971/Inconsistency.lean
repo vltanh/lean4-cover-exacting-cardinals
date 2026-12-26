@@ -6,7 +6,7 @@ public import CoverExacting.External.Kunen1971.Jonsson
 /-!
 # The Kunen inconsistency
 
-There is no nontrivial elementary embedding of `V_{α+2}` in itself. The argument is Kunen's, by the
+There is no nontrivial elementary embedding of `V_{α+2}` in itself. The argument is the one attributed to Kunen, by the
 function of Erdős and Hajnal on infinite sequences, carried out inside `V_{α+2}`.
 
 Let `j` be nontrivial, let `κ` be its critical point and let `β` be the largest limit ordinal below

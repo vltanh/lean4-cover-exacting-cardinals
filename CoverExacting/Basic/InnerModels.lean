@@ -8,8 +8,9 @@ public import SetModel.OrdinalDefinability.HOD
 
 For a class `N` that contains all ordinals, the notions of a regular cardinal, of a successor
 cardinal and of the size of a set are relativized to `N` by restricting the functions in their
-definitions to elements of `N`. The bridges `isRegIn_iff`, `isCardIn_iff` and `sizeLtIn_iff` show
-that, for a transitive class that is a model of ZF, this is their truth in the structure `(N, ∈)`.
+definitions to elements of `N`. The bridges `isRegIn_iff`, `isCardIn_iff`, `isSuccCardIn_iff` and
+`sizeLtIn_iff` show that, for a transitive class that is a model of ZF, this is their truth in the
+structure `(N, ∈)`.
 
 * `IsRegIn N κ`, `IsCardIn N κ`, `SizeLtIn N x κ`, `cardSuccIn N x`, `IsSuccCardIn N κ`.
 * `HasCoverProperty N κ α`: the pair `(N, V)` has the `(ω₁, κ)`-cover property at `α`.
@@ -117,6 +118,34 @@ theorem sizeLtIn_iff (x κ : classSub N) : SizeLtIn N (x : V) (κ : V) ↔ SizeL
     exact ⟨α, hα', ⟨f, hN⟩, e.isInj_iff.1 (by rwa [he])⟩
   · rintro ⟨α, hα, f, hf⟩
     exact ⟨e α, e.mem_iff.2 hα, e f, f.property, e.isInj_iff.2 hf⟩
+
+/-- The successor cardinal in `N` is the successor cardinal in the structure `(N, ∈)`. -/
+theorem cardSuccIn_coe (x : classSub N) :
+    cardSuccIn N (x : V) = ((cardSucc x : classSub N) : V) := by
+  let e := classEmb htr
+  have he : ∀ x : classSub N, e x = (x : V) := classEmb_apply htr
+  have hP : ∀ μ : classSub N, (∃ f, N f ∧ IsInj f (μ : V) (x : V)) ↔ μ ≼ᶜ x := fun μ => by
+    rw [← he μ, ← he x]
+    exact ⟨fun ⟨f, hN, hf⟩ => ⟨⟨f, hN⟩, e.isInj_iff.1 (by rwa [he])⟩,
+      fun ⟨f, hf⟩ => ⟨e f, f.property, e.isInj_iff.2 hf⟩⟩
+  obtain ⟨κ, hκ, h1⟩ := exists_hartogs x
+  have h2 : ¬ κ ≼ᶜ x := fun h => mem_irrefl κ ((h1 κ).2 ⟨hκ.1, h⟩)
+  obtain ⟨h3, h4, h5⟩ := lst_spec (P := fun μ => ¬ μ ≼ᶜ x) hκ.1 h2
+  refine (lst_eq_iff.2 (.inl ⟨?_, fun h => h4 ((hP _).1 h), fun γ hγ h => ?_⟩)).symm
+  · exact (he _ ▸ e.isOrd_iff.2 h3 : IsOrd ((cardSucc x : classSub N) : V))
+  · have hN : N γ := htr _ _ (cardSucc x).property hγ
+    exact h5 ⟨γ, hN⟩ (coe_mem_coe.1 hγ) fun h' => h ((hP ⟨γ, hN⟩).2 h')
+
+/-- Being a successor cardinal in `N` is being one in the structure `(N, ∈)`, for a class `N` that
+contains all ordinals. -/
+theorem isSuccCardIn_iff (hO : ∀ α, IsOrd α → N α) (κ : classSub N) :
+    IsSuccCardIn N (κ : V) ↔ ∃ μ : classSub N, IsCard μ ∧ κ = cardSucc μ := by
+  constructor
+  · rintro ⟨μ, hμ, h⟩
+    exact ⟨⟨μ, hO μ hμ.1⟩, (isCardIn_iff htr ⟨μ, hO μ hμ.1⟩).1 hμ,
+      Subtype.ext (h.trans (cardSuccIn_coe htr ⟨μ, hO μ hμ.1⟩))⟩
+  · rintro ⟨μ, hμ, rfl⟩
+    exact ⟨μ, (isCardIn_iff htr μ).2 hμ, (cardSuccIn_coe htr μ).symm⟩
 
 /-- Being closed and unbounded is absolute for the transitive class `N`. -/
 theorem isClub_iff (C δ : classSub N) : IsClub (C : V) (δ : V) ↔ IsClub C δ := by

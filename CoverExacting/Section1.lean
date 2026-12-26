@@ -150,7 +150,10 @@ theorem _root_.SetModel.IsExtendible.isOmega1StronglyCompact {κ : V} (h : IsExt
     exact (hs _).2 ⟨x, hx, rfl⟩
 
 /-- **Theorem 1.1** (`thm:GoldbergMain`, Blue and Goldberg). If `κ` is an extendible cardinal, then
-no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`. -/
+no cardinal `l > κ` is `γ`-cover exacting for some cardinal `γ`.
+
+The paper quotes this theorem from Goldberg's note. The proof here is from the main theorem of the
+paper: an extendible cardinal is `ω₁`-strongly compact (`IsExtendible.isOmega1StronglyCompact`). -/
 theorem theorem1_1 {κ l γ : V} (hκ : IsExtendible κ) (hl : κ ∈ l) (hγ : IsCard γ) :
     ¬ IsCoverExacting γ l := theorem3_2_second hκ.isOmega1StronglyCompact hl hγ
 

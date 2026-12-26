@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "On cover exacting cardinals"
+  description: >-
+    A Lean 4 formalization of P. Lücke and A. Poveda, "On cover exacting cardinals" (arXiv:2611.20299v1, an unrefereed
+    preprint), which answers a question of Goldberg. No result of the literature is a hypothesis.
+
+
+    A cardinal lambda is exacting if every rank V_zeta above it has an elementary submodel that contains V_lambda and
+    lambda, with an elementary embedding in V_zeta that fixes lambda and moves an ordinal below lambda. It is gamma-cover
+    exacting if the embedding can also respect a set of size at most gamma that contains any given point. Proved for every
+    model of ZFC: no cardinal above an omega_1-strongly compact cardinal is gamma-cover exacting, for any cardinal
+    gamma. In particular there is none above a strongly compact cardinal, which is Goldberg's question, and none above an
+    extendible cardinal, which is a theorem of Blue and Goldberg.
+
+
+    Also proved: the characterization of cover exacting cardinals by exactness relative to a set; that a gamma-cover
+    exacting cardinal is singular of countable cofinality and at most gamma, and that a cardinal that is exacting relative
+    to Y is regular in HOD_{Y}; the covering property of HOD_{Y} from a sequence of disjoint stationary sets and a
+    fine omega_1-complete ultrafilter; and the results that the proofs cite, among them the Kunen inconsistency for
+    V_{alpha+2} and Solovay's splitting of the ordinals of cofinality omega in stationary sets inside HOD_{Y}, for a cardinal
+    that is a successor there.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03E55", "03E45", "03E05"]
+
+sources:
+  - title: "On cover exacting cardinals"
+    authors:
+      - "P. Lücke"
+      - "A. Poveda"
+    id: "arXiv:2611.20299v1"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.20299v1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Consistency beyond the Kunen inconsistency"
+    authors:
+      - "G. Goldberg"
+    type: "lecture notes"
+    location: "notes of joint work with D. Blue, 1 July 2026"
+    relationship: "adapts"
+    note: >-
+      The source of the definitions and of the question. The equivalence of (1) and (2) in Proposition 3.4 is proved by
+      Goldberg's argument, with one rank that reflects all formulas in place of a proper class of ranks. Theorem 3.6 (Blue
+      and Goldberg, Theorem 1.1 of the paper) is proved by another argument, from the main theorem of the paper.
+  - title: "Large cardinals, structural reflection, and the HOD Conjecture"
+    authors:
+      - "J. P. Aguilera"
+      - "J. Bagaria"
+      - "P. Lücke"
+    id: "arXiv:2411.11568"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2411.11568"
+    relationship: "adapts"
+    note: >-
+      From Section 2: an exacting cardinal is singular of cofinality omega, and the critical points of the embeddings can be
+      chosen arbitrarily high (Lemma 2.3, without its parameter).
+  - title: "Elementary embeddings and infinitary combinatorics"
+    authors:
+      - "K. Kunen"
+    type: "article"
+    location: "J. Symbolic Logic 36 (1971), 407-413"
+    relationship: "adapts"
+    note: >-
+      The inconsistency is proved for elementary embeddings of V_{alpha+2} in itself, by the usual argument, attributed to Kunen,
+      carried out inside V_{alpha+2}. The article was not consulted.
+  - title: "Infinitary Jonsson algebras and partition relations"
+    authors:
+      - "F. Galvin"
+      - "K. Prikry"
+    type: "article"
+    location: "Algebra Universalis 6 (1976), 367-376"
+    relationship: "adapts"
+    note: >-
+      The proof attributed to them of the theorem of Erdős and Hajnal on omega-Jónsson functions, for sequences in place of
+      countable sets. The article was not consulted.
+  - title: "Real-valued measurable cardinals"
+    authors:
+      - "R. M. Solovay"
+    type: "article"
+    location: "Axiomatic Set Theory, Proc. Sympos. Pure Math. 13, Part I (1971), 397-428"
+    relationship: "adapts"
+    note: >-
+      The splitting of stationary sets, for the ordinals of cofinality omega below a regular cardinal that is a successor cardinal
+      in HOD_{Y}, with the partition in HOD_{Y}. The proof uses an Ulam matrix, the argument for successor cardinals. The
+      article was not consulted.
+  - title: "On ω₁-strongly compact cardinals"
+    authors:
+      - "J. Bagaria"
+      - "M. Magidor"
+    type: "article"
+    location: "J. Symbolic Logic 79 (2014), 266-278"
+    relationship: "adapts"
+    note: >-
+      The definition of omega_1-strongly compact cardinals, and their characterization by elementary embeddings of the universe,
+      with the standard proof for strongly compact cardinals. The article was not consulted; the statement is the one of
+      the paper.
+
+related_formalizations:
+  - id: "https://github.com/znssong/SetTheory"
+    relationship: "independent"
+    note: "Lean 4: elementary embeddings and the Kunen inconsistency, for the universe. Not used."
+  - id: "https://github.com/TearGosling/large_cardinal_openquestions"
+    relationship: "independent"
+    note: >-
+      Lean 4: the Kunen inconsistency for ZFC with a symbol for the embedding, omega-Jónsson functions on types, and the
+      splitting of stationary subsets of successor cardinals by an Ulam matrix. Not used.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: >-
+      Lean 4: its library has a splitting theorem for stationary sets of ordinals of cofinality omega, strongly compact
+      cardinals and ultrapowers of transitive models. Not used.
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/16041"
+    relationship: "independent"
+    note: "Lean 4: the splitting of stationary subsets of successor cardinals, by an Ulam matrix. Not used."
+
+status:
+  scope: >-
+    Proved: Theorem 1.1, the main theorem and the answer to Goldberg's question, Lemma 2.4, Proposition 2.5, the characterization
+    of omega_1-strongly compact cardinals by embeddings, Proposition 3.1, Theorem 3.2 and Corollary 3.3, with the claims inside
+    their proofs, the claims of the introduction on exacting cardinals and HOD, and the results that the proofs cite. Not
+    formalized: the results that the paper quotes for context, namely the consistency of exacting and cover exacting cardinals,
+    their relation to the Weak HOD Conjecture, the effects of forcing, and the possible values of the first omega_1-strongly
+    compact cardinal (docs/CoverExacting/REPORT.md, Section 9).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "@@FRAMEWORK@@"
+      tool_setup: >-
+        @@SETUP@@
+      cost:
+        wall_time: "@@WALL@@"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper; Claude Code, with Claude Opus 5.6, wrote the formalization and the documents, with
+    independent agent reviews. No person has reviewed the statements or the proofs. See docs/CoverExacting/CREDITS.md in the
+    repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Setting. Every theorem is about an arbitrary model V of first-order ZFC, and all notions are defined inside V. Elementary
+    submodels and embeddings between sets are elements of V, with the satisfaction relation of V. An elementary embedding of the
+    universe and its target are definable with parameters. Where the paper takes a rank that is sufficiently elementary in V, the
+    formalization takes one that reflects all formulas, in an elementary extension of a countable elementary submodel of V that
+    contains the parameters, and transfers the statement to V.
+
+
+    Statements. The definitions of a gamma-cover exacting cardinal and of a cardinal that is exacting relative to Y are those of
+    Goldberg's notes, the source of both: (X, X ∩ Y) is an elementary submodel of (V_zeta, Y). The paper prints that X is an
+    elementary submodel of V_zeta, but its proofs use the condition of the source (E1 in the report). The condition of the source implies the
+    printed one, so the theorems that there are no such cardinals are formally weaker than the printed sentences read
+    literally. No other statement is changed. The library omits redundant hypotheses, which the Challenge keeps.
+
+
+    Proofs. Every proof that the paper gives is followed. Gaps are filled along the lines of the paper: the short cofinal set of
+    Proposition 2.5(1), the size of a set in HOD of the ultrapower and the omega-club in Proposition 3.1, and the
+    case of finite sets in Theorem 3.2. Theorem 1.1, which the paper quotes from Goldberg's notes, is deduced from the main theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: the statements and the Challenge, against the paper and its sources"
+    - "Claude Opus 5.6 sub-agent: the proofs, against the paper's arguments, and the errors and gaps of the paper"
+    - "Claude Opus 5.6 sub-agent: the cited results, their statements, arguments and references, against the sources that were available"
+    - "@@REVIEW4@@"
+  notes: >-
+    Independent agents compared the statements and the proofs with the paper and its sources, and checked the report. No person has
+    reviewed the work.
+
+alignment:
+  namespace: "CoverExactingChallenge"
+  statements:
+    - source: "Section 1, the theorem of the introduction; Theorem 3.2, second part"
+      lean: "CoverExactingChallenge.main_theorem"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definition of gamma-cover exacting cardinals of Goldberg's notes"
+    - source: "Section 1, Goldberg's question"
+      lean: "CoverExactingChallenge.answer_to_question"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "the negative answer, for strongly compact cardinals, with the definition of Goldberg's notes"
+    - source: "Lemma 2.4"
+      lean: "CoverExactingChallenge.lemma2_4"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definitions of Goldberg's notes; the words contained in and containing of the paper mean membership"
+    - source: "Proposition 2.5(1)"
+      lean: "CoverExactingChallenge.proposition2_5_1"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definitions of Goldberg's notes"
+    - source: "Proposition 2.5(2)"
+      lean: "CoverExactingChallenge.proposition2_5_2"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definitions of Goldberg's notes"
+    - source: "Section 2, the characterization after Definition 2.6"
+      lean: "CoverExactingChallenge.isOmega1StronglyCompact_iff"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "both directions, for every cardinal at least kappa"
+    - source: "Proposition 3.1"
+      lean: "CoverExactingChallenge.proposition3_1"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+    - source: "Section 3, the fact due to Solovay"
+      lean: "CoverExactingChallenge.solovay_splitting"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "cited in the paper without a proof"
+    - source: "Theorem 3.2, first part"
+      lean: "CoverExactingChallenge.theorem3_2"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definitions of Goldberg's notes"
+    - source: "Corollary 3.3"
+      lean: "CoverExactingChallenge.corollary3_3"
+      module: "CoverExacting.Challenge"
+      status: "proved"
+      note: "with the definitions of Goldberg's notes"
+
+acknowledgements: >-
+  Mathlib: first-order logic and model theory, order theory and the tactics.
+
+  The package lean4-set-model (https://github.com/vltanh/lean4-set-model), by the same maintainer: set theory in models of ZF and
+  ZFC, with definability, ordinal definability, large cardinals, and models in which a rank reflects all formulas.
