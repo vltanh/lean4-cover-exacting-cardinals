@@ -5,6 +5,23 @@ public import CoverExacting.Basic.ElementaryMaps
 
 /-!
 # Cover exacting cardinals and exactness relative to a set
+
+A cardinal `l` is `γ`-cover exacting if and only if every set is an element of a set of size at most
+`γ` relative to which `l` is exacting: Goldberg's Proposition 3.4, (1) and (2).
+
+* From (1) to (2), the argument is Goldberg's: if an embedding at a large ordinal `Θ` is elementary
+  for the predicate `Y ∈ V_Θ`, then the least `ζ` at which there is no embedding for `Y` would be
+  fixed, and the restriction to `V_ζ` would be such an embedding. Goldberg takes `Θ` in a proper
+  class of ordinals of cofinality greater than `γ` and finds one `Y` for all of them by Fodor's
+  lemma. Here `V_Θ` reflects all formulas and is closed under subsets of size `γ` (`transfer`), so
+  that one `Θ` is enough.
+* From (2) to (1), which Goldberg leaves to the reader, the set at `ζ` is `Y ∩ V_ζ`, by the same
+  argument with the least `ζ`.
+
+## References
+
+* G. Goldberg, *Consistency beyond the Kunen inconsistency*, notes of joint work with D. Blue,
+  1 July 2026, Definitions 3.1 and 3.2, Proposition 3.4.
 -/
 
 @[expose] public section

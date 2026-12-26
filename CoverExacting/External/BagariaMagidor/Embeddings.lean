@@ -5,6 +5,21 @@ public import CoverExacting.Defs
 
 /-!
 # Fine ultrafilters and elementary embeddings of the universe
+
+* `IsFineUltrafilter.exists_isEmbedding`: a fine `ω₁`-complete ultrafilter `U` on `P_κ(X)` gives an
+  elementary embedding `j : V → M`, the ultrapower embedding, and a set `s ∈ M` with `j[X] ⊆ s` and
+  `|s|^M < j(κ)`, the class of the identity function. Fineness gives `j[X] ⊆ s`, and Łoś's theorem
+  gives the bound on the size.
+* `IsEmbedding.exists_isFineUltrafilter`: conversely, such `j` and `s` give the fine `ω₁`-complete
+  ultrafilter of the sets `A ⊆ P_κ(l)` with `s ∩ j(l) ∈ j(A)`.
+
+These are the standard arguments for strongly compact cardinals.
+
+## References
+
+* J. Bagaria, M. Magidor, *On ω₁-strongly compact cardinals*, J. Symbolic Logic 79 (2014),
+  266–278.
+* A. Kanamori, *The Higher Infinite*, second edition, Springer (2003), Section 22.
 -/
 
 @[expose] public section
@@ -20,7 +35,8 @@ variable {V : Type u} [L.Structure V] [IsZFC V]
 theorem IsFineUltrafilter.isCompleteUltrafilter {U κ X : V} (hU : IsFineUltrafilter U κ X) :
     IsCompleteUltrafilter U (Pk κ X) := ⟨hU.1, hU.2, hU.3, hU.4, hU.5⟩
 
-/-- The ultrapower embedding of a fine `ω₁`-complete ultrafilter on `P_κ(X)` (`bagmag:ultrapower`). -/
+/-- The ultrapower embedding of a fine `ω₁`-complete ultrafilter on `P_κ(X)`
+(`bagmag:ultrapower`). -/
 theorem IsFineUltrafilter.exists_isEmbedding {U κ X : V} (hU : IsFineUltrafilter U κ X) :
     ∃ (j : V → V) (M : V → Prop), IsEmbedding j M ∧
       ∃ s, M s ∧ (∀ x, x ∈ X → j x ∈ s) ∧ SizeLtIn M s (j κ) := by
