@@ -1,0 +1,43 @@
+# label	environment	proved	cited statements
+# Rows marked "text" are statements that the paper gives without a label or cites from the
+# literature; their labels are assigned here and used in the Lean docstrings.
+thm:GoldbergMain	theorem	0	
+# The theorem of the introduction is the second part of Theorem 3.2.
+thm: answertoGoldberg	theorem	1	thm:main-second
+# Goldberg's question 5.2, which the introduction says the theorem answers.
+question:Goldberg	text	1	thm: answertoGoldberg,claim:stronglyCompact
+# Goldberg, Consistency beyond the Kunen inconsistency, Proposition 3.4, in its two directions.
+goldberg:prop3.4-forward	text	0	
+goldberg:prop3.4-backward	text	0	
+lemma:CharCoverExacting	lemma	1	goldberg:prop3.4-forward,goldberg:prop3.4-backward
+# "The Kunen Inconsistency", named in the proof of Proposition 2.5.
+kunen:inconsistency	text	0	
+# "The analysis of [ABL, Section 2]", cited in the proof of Proposition 2.5(1), and the footnote to
+# Definition 2.1.
+abl:cofinality	text	0	
+abl:critical-point	text	0	
+claim:strengthening	text	0	
+lemma:regularity-1	prop	1	claim:strengthening,abl:cofinality,lemma:CharCoverExacting,kunen:inconsistency
+lemma:regularity-2	prop	1	kunen:inconsistency
+# The introduction: exacting cardinals are regular in HOD, singular in V, and refute V = HOD.
+claim:regularInHOD	text	0	
+claim:VneHOD	text	0	
+# The two directions of the characterization after Definition 2.6.
+bagmag:ultrapower	text	0	
+bagmag:derived	text	0	
+claim:embeddings	text	1	bagmag:ultrapower,bagmag:derived
+claim:stronglyCompact	text	0	
+# The two claims in the proof of Proposition 3.1.
+claim:T	text	1	
+claim:jT	text	1	
+fact:covering	prop	1	bagmag:ultrapower,claim:T,claim:jT
+# The first claim in the proof of Theorem 3.2.
+claim:cover	text	1	
+fact:computing	claim	1	claim:cover
+fact:Solovay	fact	0	
+thm:main	theorem	1	lemma:CharCoverExacting,fact:computing,fact:Solovay,fact:covering,lemma:regularity-1,lemma:regularity-2
+# The ultrafilter W in the proof of the second part.
+claim:lift	text	1	
+thm:main-second	theorem	1	lemma:regularity-1,thm:main,claim:lift
+# The unlabelled Corollary 3.3: "the previous proof actually yields" it.
+cor:successor	text	1	lemma:regularity-1,thm:main,claim:lift
