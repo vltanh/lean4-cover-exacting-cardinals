@@ -1,5 +1,6 @@
 module
 
+public import CoverExacting.Basic.Relativization
 public import CoverExacting.External.AguileraBagariaLuecke.Exacting
 public import CoverExacting.External.BagariaMagidor.Embeddings
 public import CoverExacting.External.Goldberg2026.Relative
@@ -76,41 +77,61 @@ theorem IsExactingRel.exists_witness_mem {Y l ζ x : V} (h : IsExactingRel Y l) 
     hYX hjY).isWitness, mem_inter.2 ⟨hwX, hwη⟩, mem_inter.2 ⟨hYX, hYη'⟩, ?_⟩
   exact (app_lam (mem_inter.2 ⟨hYX, hYη'⟩)).trans hjY
 
-/-- The step from (3) to (2) in the proof of Lemma 2.4.
+/-- An elementary embedding `j : X → V_ζ` that fixes the element `y` of `V_ζ` witnesses the exactness
+of `l` relative to `y` at `ζ`. -/
+theorem IsWitness.isWitnessP {l ζ y X j : V} (h : IsWitness l ζ X j) (hζ : IsOrd ζ)
+    (h0 : ∅ ∈ X) (hy : y ∈ X) (hjy : app j y = y) : IsWitnessP l ζ y X j :=
+  have hyζ : y ⊆ Vs ζ := isTrans_Vs hζ _ (h.1.1 _ hy)
+  ⟨h.1.isElemSubP h0 hy hyζ, h.2.1, h.2.2.1, h.2.2.2.1.isElemEmbP h0 (h.1.1 _ h0) hy hjy hyζ,
+    h.2.2.2.2⟩
 
-Departure from the paper: the paper restricts an embedding of a submodel of `V_{rank(y)+1}` to
-`V_{rank(y)}`, and takes the embeddings at larger `ζ` from (3). Here the embedding of a submodel of
-a sufficiently elementary `V_ρ` is restricted to `V_ζ`, for the least `ζ` without a witness, as in
-the step from (2) to (3). This gives the embeddings that are elementary for the predicate `y`, at
-all `ζ`. -/
+/-- If `j : (X, X ∩ y) → (V_{α+1}, y)` witnesses the exactness of `l` relative to `y ⊆ V_α` at
+`α + 1`, where `l < α`, then its restriction to `X ∩ V_α` witnesses it at `α`. -/
+theorem IsWitnessP.restrict {l α y X j : V} (hl : IsOrd l) (hα : IsOrd α) (hlα : l ∈ α)
+    (h0 : ∅ ∈ X) (h : IsWitnessP l (succ α) y X j) (hy : y ⊆ Vs α) :
+    IsWitnessP l α y (X ∩ Vs α) (lam (X ∩ Vs α) (app j)) := by
+  have hVX := (h.isWitness.1.Vs_mem hα).1
+  have hjV := h.isWitness.2.2.2.1.app_Vs hα h.isWitness.1
+  have hVV : Vs α ⊆ Vs (succ α) := isTrans_Vs hα.succ _ (Vs_mem_Vs_succ hα)
+  have h0α : ∅ ∈ Vs α := (ord_mem_Vs_iff hα isOrd_empty).2 (isOrd_empty.mem_of_subset_of_mem hα
+    (fun z hz => (notMem_empty z hz).elim) hlα)
+  have hlV : l ∈ X ∩ Vs α := mem_inter.2 ⟨h.2.2.1, (ord_mem_Vs_iff hα hl).2 hlα⟩
+  have hsub : Vs l ⊆ X ∩ Vs α := fun x hx =>
+    mem_inter.2 ⟨h.2.1 x hx, Vs_mono hl hα (hα.1 _ hlα) x hx⟩
+  obtain ⟨β, hβ, hβj⟩ := h.2.2.2.2.1
+  refine ⟨h.1.inter h0 h0α hVX hVV hy, hsub, hlV,
+    h.2.2.2.1.restrict h0 h0α hVX hVV hy hjV fun x hx hxα => ?_, ⟨β, hβ, ?_⟩, ?_⟩
+  · have := h.isWitness.2.2.2.1.app_mem_app hx hVX hxα
+    rwa [hjV] at this
+  · rwa [app_lam (hsub _ ((ord_mem_Vs_iff hl (hl.mem hβ)).2 hβ))]
+  · rw [app_lam hlV]; exact h.2.2.2.2.2
+
+/-- The step from (3) to (2) in the proof of Lemma 2.4. -/
 theorem isExactingRel_of_witnesses {y l : V} (hl : IsCard l)
     (h : ∀ ζ, IsOrd ζ → l ∈ ζ → rk y ∈ ζ → ∃ X j, IsWitness l ζ X j ∧ y ∈ X ∧ app j y = y) :
     IsExactingRel y l := by
-  refine transfer (n := 2) (P := fun _ _ c => IsCard (c 1) → (∀ ζ, IsOrd ζ → c 1 ∈ ζ →
-    rk (c 0) ∈ ζ → ∃ X j, IsWitness (c 1) ζ X j ∧ c 0 ∈ X ∧ app j (c 0) = c 0) →
-      IsExactingRel (c 0) (c 1)) (by prove_up)
-    (fun W _ _ δ c Θ _ hΘ _ hc => ?_) isReg_omega ![y, l] hl h
-  clear h hl
-  have hc0 := hc 0
-  have hc1 := hc 1
-  revert hc0 hc1
-  generalize c 0 = y, c 1 = l
-  intro hyΘ hlV hl h
-  have hΘO := hΘ.isLim.1
-  obtain ⟨X, j, hw, hyX, hjy⟩ := h Θ hΘO ((ord_mem_Vs_iff hΘO hl.1).1 hlV) ((mem_Vs hΘO).1 hyΘ)
-  have H := hw.elemMap hΘ.reflects
+  -- above the rank of `y`, the embeddings are elementary for the predicate `y`
+  have key : ∀ ζ, IsOrd ζ → l ∈ ζ → rk y ∈ ζ → ∃ X j, ∅ ∈ X ∧ IsWitnessP l ζ y X j :=
+      fun ζ hζ hlζ hyζ => by
+    obtain ⟨X, j, hw, hy, hjy⟩ := h ζ hζ hlζ hyζ
+    obtain ⟨α, hα, -⟩ := hw.2.2.2.2.1
+    have h0 : ∅ ∈ X := hw.2.1 _ ((ord_mem_Vs_iff hl.1 isOrd_empty).2
+      (isOrd_empty.mem_of_subset_of_mem hl.1 (fun z hz => (notMem_empty z hz).elim) hα))
+    exact ⟨X, j, h0, hw.isWitnessP hζ h0 hy hjy⟩
   refine ⟨hl, ?_⟩
   by_contra hcon
-  obtain ⟨ζ, hζ, hB⟩ : ∃ ζ, IsOrd ζ ∧ l ∈ ζ ∧ rk y ⊆ ζ ∧ ¬ ∃ X j, IsWitnessP l ζ y X j := by
-    by_contra h'
-    exact hcon fun ζ hζ h1 h2 => by_contra fun h3 => h' ⟨ζ, hζ, h1, h2, h3⟩
-  obtain ⟨hζ₀, hB₀, -⟩ := lst_spec (P := fun ζ => l ∈ ζ ∧ rk y ⊆ ζ ∧
-    ¬ ∃ X j, IsWitnessP l ζ y X j) hζ hB
-  obtain ⟨hζm, hjζ⟩ := H.map₂ (F := fun _ l y => lst fun ζ => l ∈ ζ ∧ rk y ⊆ ζ ∧
-    ¬ ∃ X j, IsWitnessP l ζ y X j) (by prove_up) hw.2.2.1 hyX
-  rw [hw.2.2.2.2.2, hjy] at hjζ
-  exact hB₀.2.2 ⟨_, _, H.isWitnessP hl.1 hw.2.1 hw.2.2.1 hw.2.2.2.2.1 hw.2.2.2.2.2 hζ₀ hB₀.1
-    hζm hjζ hyX hjy⟩
+  push Not at hcon
+  obtain ⟨ζ, hζ, hlζ, hyζ, hno⟩ := hcon
+  -- so the embeddings are missing at `rank(y) > l`
+  obtain rfl : ζ = rk y := by
+    rcases hζ.trichotomy (isOrd_rk y) with h1 | h1 | h1
+    · exact (mem_irrefl _ (hyζ _ h1)).elim
+    · exact h1
+    · obtain ⟨X, j, -, hw⟩ := key ζ hζ hlζ h1
+      exact (hno X j hw).elim
+  -- the restriction of an embedding at `rank(y) + 1`
+  obtain ⟨X, j, h0, hw⟩ := key _ hζ.succ (mem_succ.2 (.inl hlζ)) (mem_succ.2 (.inr rfl))
+  exact hno _ _ (hw.restrict hl.1 hζ hlζ h0 fun x hx => (mem_Vs hζ).2 (rk_mem hx))
 
 /-- **Lemma 2.4** (`lemma:CharCoverExacting`). For all cardinals `γ` and `l` the following are
 equivalent: (1) `l` is `γ`-cover exacting; (2) every set is an element of a set `Y` of size at most

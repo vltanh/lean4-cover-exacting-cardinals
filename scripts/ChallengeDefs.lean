@@ -6,6 +6,7 @@ import all CoverExacting.Basic.ElementaryMaps
 import all CoverExacting.Basic.Embeddings
 import all CoverExacting.Basic.InnerModels
 import all CoverExacting.Basic.PredicateSat
+import all CoverExacting.Basic.Relativization
 import all CoverExacting.Basic.SetEmbeddings
 import all CoverExacting.Basic.SingularCardinals
 import all CoverExacting.Basic.Stationary
