@@ -1,24 +1,10 @@
 module
 
 public meta import Lean.Elab.Command
-import all CoverExacting.Basic.Cofinality
-import all CoverExacting.Basic.ElementaryMaps
-import all CoverExacting.Basic.Embeddings
-import all CoverExacting.Basic.InnerModels
-import all CoverExacting.Basic.PredicateSat
-import all CoverExacting.Basic.Relativization
-import all CoverExacting.Basic.SetEmbeddings
-import all CoverExacting.Basic.SingularCardinals
-import all CoverExacting.Basic.Stationary
-import all CoverExacting.Basic.Transfer
-import all CoverExacting.Basic.Ultrapower
 import all CoverExacting.Defs
 import all CoverExacting.External.AguileraBagariaLuecke.Exacting
 import all CoverExacting.External.BagariaMagidor.Embeddings
 import all CoverExacting.External.Goldberg2026.Relative
-import all CoverExacting.External.Kunen1971.Inconsistency
-import all CoverExacting.External.Kunen1971.Jonsson
-import all CoverExacting.External.Solovay1971.Splitting
 import all CoverExacting.Section1
 import all CoverExacting.Section2
 import all CoverExacting.Section3
@@ -88,6 +74,21 @@ import all SetModel.Determinacy.Wadge
 import all SetModel.Determinacy.WadgeDeterminacy
 import all SetModel.Determinacy.WadgeOrder
 import all SetModel.Determinacy.WeakHomogeneity
+import all SetModel.Embeddings.ClassEmbeddings
+import all SetModel.Embeddings.Cofinality
+import all SetModel.Embeddings.CompleteUltrapower
+import all SetModel.Embeddings.ElementaryMaps
+import all SetModel.Embeddings.InnerModels
+import all SetModel.Embeddings.Jonsson
+import all SetModel.Embeddings.KunenInconsistency
+import all SetModel.Embeddings.PredicateSatisfaction
+import all SetModel.Embeddings.Relativization
+import all SetModel.Embeddings.SetEmbeddings
+import all SetModel.Embeddings.SingularCardinals
+import all SetModel.Embeddings.Splitting
+import all SetModel.Embeddings.StationarySets
+import all SetModel.Embeddings.StronglyCompact
+import all SetModel.Embeddings.Transfer
 import all SetModel.Forcing.Absorption
 import all SetModel.Forcing.BethFixed
 import all SetModel.Forcing.BoxExtension
@@ -162,6 +163,7 @@ import all SetModel.Reflection.UltrapowerTreeAbsoluteness
 import all SetModel.Reflection.WoodinModelTrees
 import all SetModel.SetTheory.Axioms
 import all SetModel.SetTheory.BethFixed
+import all SetModel.SetTheory.Bijections
 import all SetModel.SetTheory.BrouwerKleene
 import all SetModel.SetTheory.Cardinals
 import all SetModel.SetTheory.Choice
@@ -181,6 +183,7 @@ import all SetModel.SetTheory.Delta0Embeddings
 import all SetModel.SetTheory.DerivedMeasures
 import all SetModel.SetTheory.Elementary
 import all SetModel.SetTheory.EndEmbedding
+import all SetModel.SetTheory.EndEmbeddingFactor
 import all SetModel.SetTheory.FinSeqOrder
 import all SetModel.SetTheory.Hessenberg
 import all SetModel.SetTheory.InnerMeasures
@@ -323,7 +326,7 @@ meta def mainResults : List Name :=
   [`CoverExacting.main_theorem, `CoverExacting.answer_to_question, `CoverExacting.lemma2_4,
     `CoverExacting.proposition2_5_1, `CoverExacting.proposition2_5_2,
     `CoverExacting.isOmega1StronglyCompact_iff, `CoverExacting.proposition3_1,
-    `CoverExacting.solovay_splitting, `CoverExacting.theorem3_2, `CoverExacting.corollary3_3]
+    `SetModel.solovay_splitting, `CoverExacting.theorem3_2, `CoverExacting.corollary3_3]
 
 /-- Whether `n` is declared in the library or in the package `SetModel`. -/
 meta def inLibrary (env : Environment) (n : Name) : Bool :=

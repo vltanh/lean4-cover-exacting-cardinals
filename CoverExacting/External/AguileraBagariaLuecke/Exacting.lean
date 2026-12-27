@@ -35,8 +35,8 @@ variable {V : Type u} [L.Structure V] [IsZFC V]
 
 /-- The critical sequence of an elementary map that fixes the cardinal `l` and moves some ordinal
 below `l` is cofinal in `l`. -/
-theorem ElemMap.exists_cofinal {m j l : V} (H : ElemMap m j) (hl : IsCard l) (hsub : Vs l ⊆ m)
-    (hlm : l ∈ m) (hjl : app j l = l) (hne : ∃ α, α ∈ l ∧ app j α ≠ α) :
+theorem _root_.SetModel.ElemMap.exists_cofinal {m j l : V} (H : ElemMap m j) (hl : IsCard l)
+    (hsub : Vs l ⊆ m) (hlm : l ∈ m) (hjl : app j l = l) (hne : ∃ α, α ∈ l ∧ app j α ≠ α) :
     ∃ a, a ⊆ l ∧ a ≼ᶜ SetModel.omega ∧ ∀ α, α ∈ l → ∃ β, β ∈ a ∧ α ∈ β := by
   obtain ⟨hlim, hωl⟩ := H.isLim_of_moved hl hne
   have hm : ∀ {α}, α ∈ l → α ∈ m := fun hα => hsub _ (ord_mem_Vs hlim hα)

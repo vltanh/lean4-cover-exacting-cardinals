@@ -16,27 +16,6 @@ namespace CoverExacting
 
 universe u
 
-section
-
-variable {V : Type u} [L.Structure V] [IsZF V]
-
-/-- `P` contains every subset `s` of `l` in `v` that is the image of some `α ∈ κ` under a function
-in `v`. -/
-def ContainsSmall (v P l κ : V) : Prop :=
-  ∀ s, s ∈ v → ∀ α, α ∈ κ → ∀ f, f ∈ v → (∀ y, y ∈ s → y ∈ l) →
-    (∀ y, y ∈ s → ∃ ξ, ξ ∈ α ∧ y = app f ξ) → s ∈ P
-
-theorem D0.containsSmall : D0 fun (A : ZModel.{u}) (c : Fin 4 → A) =>
-    ContainsSmall (c 0) (c 1) (c 2) (c 3) := by
-  unfold ContainsSmall; prove_d0
-
-theorem isTrans_Vs_of_any (α : V) : SetModel.IsTrans (Vs α) :=
-  mem_induction (P := fun α => SetModel.IsTrans (Vs α)) (by prove_def) (fun α ih x hx z hz => by
-    obtain ⟨β, hβ, h⟩ := mem_Vs'.1 hx
-    exact mem_Vs'.2 ⟨β, hβ, ih β hβ z (h z hz)⟩) α
-
-end
-
 variable {V : Type u} [L.Structure V] [IsZFC V]
 
 /-- An extendible cardinal is `ω₁`-strongly compact: if `j : V_{Λ + 1} → V_{j(Λ) + 1}` has critical

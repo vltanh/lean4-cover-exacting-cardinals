@@ -1,6 +1,6 @@
 module
 
-public import CoverExacting.Basic.Relativization
+public import SetModel.Embeddings.Relativization
 public import CoverExacting.External.AguileraBagariaLuecke.Exacting
 public import CoverExacting.External.BagariaMagidor.Embeddings
 public import CoverExacting.External.Goldberg2026.Relative
@@ -159,9 +159,9 @@ theorem lemma2_4 {γ l : V} (hγ : IsCard γ) (hl : IsCard l) : List.TFAE [
 that fixes `l` and moves some ordinal below `l` does not fix a cofinal subset of `l` of order type
 less than `l`. Otherwise it fixes the order type of the subset, hence all ordinals below the order
 type and all elements of the subset, and then all ordinals below `l`. -/
-theorem ElemMap.otp_notMem {m j l c : V} (H : ElemMap m j) (hl : IsCard l) (hsub : Vs l ⊆ m)
-    (hne : ∃ α, α ∈ l ∧ app j α ≠ α) (hcm : c ∈ m) (hjc : app j c = c) (hcl : c ⊆ l)
-    (hcof : ∀ α, α ∈ l → ∃ β, β ∈ c ∧ α ∈ β) : col c c ∉ l := fun ho => by
+theorem _root_.SetModel.ElemMap.otp_notMem {m j l c : V} (H : ElemMap m j) (hl : IsCard l)
+    (hsub : Vs l ⊆ m) (hne : ∃ α, α ∈ l ∧ app j α ≠ α) (hcm : c ∈ m) (hjc : app j c = c)
+    (hcl : c ⊆ l) (hcof : ∀ α, α ∈ l → ∃ β, β ∈ c ∧ α ∈ β) : col c c ∉ l := fun ho => by
   obtain ⟨hlim, -⟩ := H.isLim_of_moved hl hne
   obtain ⟨κ, hκ, hc⟩ := H.exists_crit hl.1 hsub hne
   have hm : ∀ {α}, α ∈ l → α ∈ m := fun hα => hsub _ (ord_mem_Vs hlim hα)
@@ -312,8 +312,8 @@ theorem isOmega1StronglyCompact_iff {κ : V} (hκ : IsCard κ) : IsOmega1Strongl
     exact hj.exists_isFineUltrafilter hs hsl hsκ
 
 /-- A strongly compact cardinal is `ω₁`-strongly compact (`claim:stronglyCompact`). -/
-theorem IsStronglyCompact.isOmega1StronglyCompact {κ : V} (h : IsStronglyCompact κ) :
-    IsOmega1StronglyCompact κ :=
+theorem _root_.SetModel.IsStronglyCompact.isOmega1StronglyCompact {κ : V}
+    (h : IsStronglyCompact κ) : IsOmega1StronglyCompact κ :=
   ⟨h.1, fun l hl hκl => let ⟨U, hU, _⟩ := h.2.2 l hl hκl; ⟨U, hU⟩⟩
 
 end CoverExacting

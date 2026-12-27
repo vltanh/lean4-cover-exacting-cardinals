@@ -1,9 +1,9 @@
 module
 
-public import CoverExacting.Basic.SingularCardinals
+public import SetModel.Embeddings.SingularCardinals
 public import CoverExacting.Section2
 public import CoverExacting.External.BagariaMagidor.Embeddings
-public import CoverExacting.External.Solovay1971.Splitting
+public import SetModel.Embeddings.Splitting
 
 /-!
 # Section 3: The main result
@@ -198,7 +198,7 @@ theorem proposition3_1_claim1 [IsZF (classSub M)] (hj : IsEmbedding j M) {Y δ l
 /-- The set `D` in the proof of the second claim (`claim:omegaClub`): if `C` is a closed unbounded
 subset of `δ_*`, then `D = {α < δ : j(α) ∈ C}` is an `ω`-club in `δ`. -/
 theorem proposition3_1_omegaClub (hj : IsEmbedding j M) {δ C : V} (hδ : IsReg δ) (hω : omega ∈ δ)
-    (hC : IsClub C (bigU δ j)) : IsOmegaClub (sep δ fun α => j α ∈ C) δ := by
+    (hC : IsClubIn C (bigU δ j)) : IsOmegaClub (sep δ fun α => j α ∈ C) δ := by
   have hO := hδ.1.1
   have hD := isOrd_sup_map hj hO
   have hd : ∀ {m : ℕ} {f : (Fin m → V) → V}, DT f → DT fun c => j (f c) := hj.dt
@@ -221,7 +221,7 @@ theorem proposition3_1_omegaClub (hj : IsEmbedding j M) {δ C : V} (hδ : IsReg 
         exact ⟨β, hβ, γ, hγ, h1, h2⟩
     have hsm := hδ.smallCard hω
     obtain ⟨η, h1, h2⟩ := ((isStationary_cofOmega hsm).tail hsm hα) _
-      (isClub_closurePoints hsm (hf.isFunc fun α hα => (hf' α hα).1))
+      (isClubIn_closurePoints hsm (hf.isFunc fun α hα => (hf' α hα).1))
     obtain ⟨hη, hαη⟩ := (mem_sep (P := fun η => α ∈ η)).1 h1
     obtain ⟨hηδ, -, h3⟩ := (mem_sep (P := fun η => ∅ ∈ η ∧ ∀ β, β ∈ η → app f β ∈ η)).1 h2
     refine ⟨η, (hm η).2 ⟨hηδ, hcl η hη fun β hβ => ?_⟩, hαη⟩
@@ -406,7 +406,7 @@ theorem theorem3_2 {γ l θ : V} (hγ : IsCard γ) (hlγ : l ⊆ γ) (h : IsCove
   have hlδ : l ⊆ cardSucc θ := fun z hz =>
     hδs.isOrd.trans (hθ.1.1.trans (hlγ z hz) hγθ) (mem_cardSucc_self hθ.1.1 hθ.2.1)
   -- a set `Y` that contains a well-order of `V_α`, such that `l` is exacting relative to `Y`
-  obtain ⟨R, hR⟩ := exists_isWellOn (Vs (succ (cardSucc θ)))
+  obtain ⟨R, hR⟩ := exists_isWellOn_univ (Vs (succ (cardSucc θ)))
   have h12 : IsCoverExacting γ l ↔ ∀ x, ∃ Y, x ∈ Y ∧ Y ≼ᶜ γ ∧ IsExactingRel Y l :=
     (lemma2_4 hγ hl).out 1 2
   obtain ⟨Y, hRY, hY, hrel⟩ := h12.1 h R
@@ -456,7 +456,7 @@ theorem theorem3_2 {γ l θ : V} (hγ : IsCard γ) (hlγ : l ⊆ γ) (h : IsCove
 /-- **The lift in the proof of Theorem 3.2** (`claim:lift`): if `U` is a fine `ω₁`-complete
 ultrafilter on `P_κ(X)` and `κ ≤ l`, then the sets `A ⊆ P_l(X)` with `A ∩ P_κ(X) ∈ U` form a fine
 `ω₁`-complete ultrafilter on `P_l(X)`. -/
-theorem IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X)
+theorem _root_.SetModel.IsFineUltrafilter.lift {U κ l X : V} (hU : IsFineUltrafilter U κ X)
     (hκl : κ ⊆ l) :
     IsFineUltrafilter (sep (power (Pk l X)) fun A => A ∩ Pk κ X ∈ U) l X := by
   have hP : Pk κ X ⊆ Pk l X := fun s hs => by

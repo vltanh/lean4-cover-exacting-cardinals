@@ -1,7 +1,8 @@
 module
 
-public import CoverExacting.Basic.InnerModels
-public import CoverExacting.Basic.PredicateSat
+public import SetModel.Embeddings.InnerModels
+public import SetModel.Embeddings.PredicateSatisfaction
+public import SetModel.Embeddings.StronglyCompact
 
 /-!
 # The definitions of the paper
@@ -13,11 +14,20 @@ is expressed through the satisfaction relation of `V`.
 * `IsExacting l`: `l` is an exacting cardinal.
 * `IsCoverExacting γ l`: `l` is a `γ`-cover exacting cardinal.
 * `IsExactingRel Y l`: `l` is an exacting cardinal relative to `Y`.
-* `IsFineUltrafilter U κ X`: `U` is a fine `ω₁`-complete ultrafilter on `P_κ(X)`.
-* `IsOmega1StronglyCompact κ`, `IsStronglyCompact κ`.
 
-The inner model `HOD_{Y}` is the class `HD Y` of `SetModel.OrdinalDefinability.HOD`: the sets that
-are hereditarily definable from `Y` and ordinals.
+The general notions are those of the package `SetModel`:
+
+* `IsElemSub`, `IsElemSubP`, `IsElemEmbP` (`SetModel.Embeddings.PredicateSatisfaction`) and
+  `IsElemEmb` (`SetModel.SetTheory.LargeCardinals`): elementary submodels and elementary embeddings,
+  without and with a predicate.
+* `IsFineUltrafilter U κ X`, `IsOmega1StronglyCompact κ`, `IsStronglyCompact κ`
+  (`SetModel.Embeddings.StronglyCompact`): the fine `ω₁`-complete ultrafilters on `P_κ(X)`, the
+  `ω₁`-strongly compact cardinals of the paper's Definition 2.6, and the strongly compact cardinals.
+* `IsRegIn`, `IsSuccCardIn`, `SizeLtIn`, `HasCoverProperty`, `IsEmbedding`
+  (`SetModel.Embeddings.InnerModels`): the cardinal notions of an inner model, the cover property,
+  and the elementary embeddings of the universe.
+* `HD Y` (`SetModel.OrdinalDefinability.HOD`): the inner model `HOD_{Y}`, the class of the sets that
+  are hereditarily definable from `Y` and ordinals.
 
 The paper prints `X ≺ V_ζ` in the definitions of `γ`-cover exacting cardinals and of exactness
 relative to `Y`. The definitions here ask that `(X, X ∩ Y)` is an elementary submodel of `(V_ζ, Y)`,
@@ -68,27 +78,6 @@ def IsCoverExacting (γ l : V) : Prop :=
 def IsExactingRel (Y l : V) : Prop :=
   IsCard l ∧ ∀ ζ, IsOrd ζ → l ∈ ζ → rk Y ⊆ ζ → ∃ X j, IsWitnessP l ζ Y X j
 
-/-- `U` is a fine `ω₁`-complete ultrafilter on `P_κ(X)`, the set of the subsets of `X` of size less
-than `κ`. -/
-structure IsFineUltrafilter (U κ X : V) : Prop where
-  subset : ∀ A, A ∈ U → A ⊆ Pk κ X
-  empty_notMem : ∅ ∉ U
-  mono : ∀ A B, A ∈ U → A ⊆ B → B ⊆ Pk κ X → B ∈ U
-  ultra : ∀ A, A ⊆ Pk κ X → A ∈ U ∨ Pk κ X \ A ∈ U
-  complete : ∀ f, IsFunc f omega U → sep (Pk κ X) (fun s => ∀ k, k ∈ (omega : V) → s ∈ app f k) ∈ U
-  fine : ∀ x, x ∈ X → sep (Pk κ X) (fun s => x ∈ s) ∈ U
-
-/-- **Definition 2.6** (Bagaria and Magidor). The cardinal `κ` is **`ω₁`-strongly compact**: for
-every cardinal `l ≥ κ` there is a fine `ω₁`-complete ultrafilter on `P_κ(l)`. -/
-def IsOmega1StronglyCompact (κ : V) : Prop :=
-  IsCard κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l
-
-/-- The cardinal `κ` is **strongly compact**: it is uncountable, and for every cardinal `l ≥ κ`
-there is a fine `κ`-complete ultrafilter on `P_κ(l)`. -/
-def IsStronglyCompact (κ : V) : Prop :=
-  IsCard κ ∧ omega ∈ κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l ∧
-    ∀ α f, α ∈ κ → IsFunc f α U → sep (Pk κ l) (fun s => ∀ ξ, ξ ∈ α → s ∈ app f ξ) ∈ U
-
 /-! ### Definability -/
 
 section Def
@@ -111,20 +100,6 @@ variable {f₁ f₂ f₃ f₄ f₅ : (Fin n → V) → V}
 @[defn] protected theorem DP.isExactingRel (h₁ : DT f₁) (h₂ : DT f₂) :
     DP fun c => IsExactingRel (f₁ c) (f₂ c) := by unfold IsExactingRel; prove_def
 
-theorem isFineUltrafilter_iff {U κ X : V} : IsFineUltrafilter U κ X ↔
-    (∀ A, A ∈ U → A ⊆ Pk κ X) ∧ ∅ ∉ U ∧
-    (∀ A, ∀ B, A ∈ U → A ⊆ B → B ⊆ Pk κ X → B ∈ U) ∧
-    (∀ A, A ⊆ Pk κ X → A ∈ U ∨ Pk κ X \ A ∈ U) ∧
-    (∀ f, IsFunc f omega U →
-      sep (Pk κ X) (fun s => ∀ k, k ∈ (omega : V) → s ∈ app f k) ∈ U) ∧
-    ∀ x, x ∈ X → sep (Pk κ X) (fun s => x ∈ s) ∈ U :=
-  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6⟩, fun ⟨h1, h2, h3, h4, h5, h6⟩ =>
-    ⟨h1, h2, h3, h4, h5, h6⟩⟩
-
-@[defn] protected theorem DP.isFineUltrafilter (h₁ : DT f₁) (h₂ : DT f₂) (h₃ : DT f₃) :
-    DP fun c => IsFineUltrafilter (f₁ c) (f₂ c) (f₃ c) := by
-  simp only [isFineUltrafilter_iff]; prove_def
-
 end Def
 
 section Uniform
@@ -138,9 +113,6 @@ variable {f₁ f₂ f₃ f₄ f₅ : ∀ A : ZModel.{u}, (Fin n → A) → A}
 @[defnu] protected theorem UP.isWitnessP (h₁ : UT f₁) (h₂ : UT f₂) (h₃ : UT f₃) (h₄ : UT f₄)
     (h₅ : UT f₅) : UP fun A c => IsWitnessP (f₁ A c) (f₂ A c) (f₃ A c) (f₄ A c) (f₅ A c) := by
   unfold IsWitnessP; prove_up
-
-@[defnu] protected theorem UP.isCard (h₁ : UT f₁) : UP fun A c => IsCard (f₁ A c) := by
-  unfold IsCard IsOrd SetModel.IsTrans; prove_up
 
 @[defnu] protected theorem UP.isExacting (h₁ : UT f₁) : UP fun A c => IsExacting (f₁ A c) := by
   unfold IsExacting; prove_up

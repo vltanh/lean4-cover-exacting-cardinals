@@ -87,7 +87,7 @@ theorem solovay_splitting {Y κ : V} (hκ : IsReg κ) (hω : omega ∈ κ)
     ∃ S, HD Y S ∧ IsFn S κ ∧ (∀ ξ, ξ ∈ κ → app S ξ ⊆ cofOmega κ ∧ IsStationary (app S ξ) κ) ∧
       (∀ ξ, ξ ∈ κ → ∀ η, η ∈ κ → ∀ α, α ∈ app S ξ → α ∈ app S η → ξ = η) ∧
       ∀ α, α ∈ cofOmega κ → ∃ ξ, ξ ∈ κ ∧ α ∈ app S ξ :=
-  CoverExacting.solovay_splitting hκ hω hs
+  SetModel.solovay_splitting hκ hω hs
 
 /-- **Theorem 3.2**, first part. Let `l` be a cardinal that is `γ`-cover exacting for a
 cardinal `γ ≥ l`. Then for no singular cardinal `θ > γ` there is a fine `ω₁`-complete ultrafilter on

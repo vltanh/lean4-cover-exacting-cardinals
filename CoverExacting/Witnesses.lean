@@ -1,8 +1,8 @@
 module
 
 public import CoverExacting.Defs
-public import CoverExacting.Basic.Transfer
-public import CoverExacting.External.Kunen1971.Inconsistency
+public import SetModel.Embeddings.Transfer
+public import SetModel.Embeddings.KunenInconsistency
 
 /-!
 # The embeddings that witness exactness
@@ -51,8 +51,8 @@ variable {m : V}
 
 /-- The restriction of `j` to `X ∩ V_ζ` witnesses the exactness of `l` relative to `Y` at `ζ`, if
 `j` fixes `ζ` and `Y`. -/
-theorem ElemMap.isWitnessP (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m) (hlm : l ∈ m)
-    (hne : ∃ α, α ∈ l ∧ app j α ≠ α) (hjl : app j l = l) (hζ : IsOrd ζ) (hlζ : l ∈ ζ)
+theorem _root_.SetModel.ElemMap.isWitnessP (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m)
+    (hlm : l ∈ m) (hne : ∃ α, α ∈ l ∧ app j α ≠ α) (hjl : app j l = l) (hζ : IsOrd ζ) (hlζ : l ∈ ζ)
     (hζm : ζ ∈ m) (hjζ : app j ζ = ζ) (hY : Y ∈ m) (hjY : app j Y = Y) :
     IsWitnessP l ζ Y (m ∩ Vs ζ) (lam (m ∩ Vs ζ) (app j)) := by
   have h0 : ∅ ∈ ζ := isOrd_empty.mem_of_subset_of_mem hζ
@@ -67,16 +67,17 @@ theorem ElemMap.isWitnessP (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m) 
   · rwa [app_lam (mem_inter.2 ⟨hlm, hlV⟩)]
 
 /-- The ordinals below a fixed ordinal are mapped below it. -/
-theorem ElemMap.app_mem_of_mem (H : ElemMap m j) (hl : l ∈ m) (hjl : app j l = l) {α : V}
-    (hα : α ∈ m) (h : α ∈ l) : app j α ∈ l := by
+theorem _root_.SetModel.ElemMap.app_mem_of_mem (H : ElemMap m j) (hl : l ∈ m) (hjl : app j l = l)
+    {α : V} (hα : α ∈ m) (h : α ∈ l) : app j α ∈ l := by
   have := (H.mem_iff_mem hα hl).2 h
   rwa [hjl] at this
 
-theorem ElemMap.isOrd (H : ElemMap m j) {α : V} (hα : α ∈ m) (h : IsOrd α) : IsOrd (app j α) :=
+theorem _root_.SetModel.ElemMap.isOrd (H : ElemMap m j) {α : V} (hα : α ∈ m) (h : IsOrd α) :
+    IsOrd (app j α) :=
   (H.iff₁ (P := fun _ x => IsOrd x) (by prove_up) hα).2 h
 
 /-- The least ordinal below `l` that `j` moves. -/
-theorem ElemMap.exists_crit (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m)
+theorem _root_.SetModel.ElemMap.exists_crit (H : ElemMap m j) (hl : IsOrd l) (hsub : Vs l ⊆ m)
     (hne : ∃ α, α ∈ l ∧ app j α ≠ α) : ∃ κ, κ ∈ l ∧ IsCrit j κ := by
   have hm : ∀ {α}, α ∈ l → α ∈ m := fun hα => hsub _ ((ord_mem_Vs_iff hl (hl.mem hα)).2 hα)
   obtain ⟨κ, hκ, hκj, hmin⟩ := exists_minimal (x := l) (P := fun α => app j α ≠ α) hne
@@ -96,7 +97,7 @@ section ZFC
 variable [IsZFC V] {l m j : V}
 
 /-- A cardinal below which an elementary map moves some ordinal is an uncountable limit ordinal. -/
-theorem ElemMap.isLim_of_moved (H : ElemMap m j) (hl : IsCard l)
+theorem _root_.SetModel.ElemMap.isLim_of_moved (H : ElemMap m j) (hl : IsCard l)
     (hne : ∃ α, α ∈ l ∧ app j α ≠ α) : IsLim l ∧ SetModel.omega ∈ l := by
   obtain ⟨α, hα, hαj⟩ := hne
   have h1 : SetModel.omega ⊆ α := ((hl.1.mem hα).mem_or_subset isOrd_omega).resolve_left fun h =>
@@ -106,8 +107,9 @@ theorem ElemMap.isLim_of_moved (H : ElemMap m j) (hl : IsCard l)
 
 /-- By the Kunen inconsistency, an elementary map that fixes `μ < l` is the identity
 on `V_{μ+2}`. -/
-theorem ElemMap.app_eq_of_mem (H : ElemMap m j) (hl : IsLim l) (hsub : Vs l ⊆ m) {μ : V}
-    (hμ : μ ∈ l) (hjμ : app j μ = μ) {x : V} (hx : x ∈ Vs (succ (succ μ))) : app j x = x := by
+theorem _root_.SetModel.ElemMap.app_eq_of_mem (H : ElemMap m j) (hl : IsLim l) (hsub : Vs l ⊆ m)
+    {μ : V} (hμ : μ ∈ l) (hjμ : app j μ = μ) {x : V} (hx : x ∈ Vs (succ (succ μ))) :
+    app j x = x := by
   have h1 := hl.2.2 _ (hl.2.2 _ hμ)
   have hm : ∀ {α}, α ∈ l → α ∈ m := fun hα => hsub _ (ord_mem_Vs hl hα)
   have h2 : app j (succ (succ μ)) = succ (succ μ) := by
@@ -120,8 +122,8 @@ theorem ElemMap.app_eq_of_mem (H : ElemMap m j) (hl : IsLim l) (hsub : Vs l ⊆ 
   rwa [app_lam hx] at h5
 
 /-- An elementary map that fixes `μ < l` fixes the elements of `μ`. -/
-theorem ElemMap.app_ord_eq (H : ElemMap m j) (hl : IsLim l) (hsub : Vs l ⊆ m) {μ : V}
-    (hμ : μ ∈ l) (hjμ : app j μ = μ) {α : V} (hα : α ∈ μ) : app j α = α := by
+theorem _root_.SetModel.ElemMap.app_ord_eq (H : ElemMap m j) (hl : IsLim l) (hsub : Vs l ⊆ m)
+    {μ : V} (hμ : μ ∈ l) (hjμ : app j μ = μ) {α : V} (hα : α ∈ μ) : app j α = α := by
   have hμO := hl.1.mem hμ
   exact H.app_eq_of_mem hl hsub hμ hjμ ((ord_mem_Vs_iff hμO.succ.succ (hμO.mem hα)).2
     (mem_succ.2 (.inl (mem_succ.2 (.inl hα)))))

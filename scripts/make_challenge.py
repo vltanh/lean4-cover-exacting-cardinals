@@ -23,9 +23,12 @@ NOTATION = re.compile(r'^@\[inherit_doc\] scoped (?:infix|prefix|notation)\S* ".
 # The directory of the modules of each root.
 ROOTS = {'CoverExacting': ROOT, 'SetModel': ROOT / '.lake/packages/SetModel'}
 
-# Docstrings that describe a definition by its use elsewhere in the package, with the text for here.
+# Definitions of the package whose docstrings have another text in the Challenge, without their use
+# elsewhere in the package or with their number in the paper.
 DOCSTRINGS = {
     'SetModel.tv': '/-- The value of the term `t` when its variables have the values `v`. -/',
+    'SetModel.IsOmega1StronglyCompact': '/-- **Definition 2.6** (Bagaria and Magidor). The cardinal `κ` is **`ω₁`-strongly compact**: for\n'
+        'every cardinal `l ≥ κ` there is a fine `ω₁`-complete ultrafilter on `P_κ(l)`. -/',
 }
 
 SCOPE = re.compile(r'^(?:noncomputable )?(namespace|section)\b\s*(\S*)')

@@ -1,7 +1,7 @@
 module
 
 public import CoverExacting.Witnesses
-public import CoverExacting.Basic.ElementaryMaps
+public import SetModel.Embeddings.ElementaryMaps
 
 /-!
 # Cover exacting cardinals and exactness relative to a set

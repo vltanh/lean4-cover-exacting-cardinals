@@ -53,8 +53,8 @@ NAMESPACES = ['CoverExacting', 'CoverExactingChallenge']
 # {'docs/PaperA': ['PaperA', 'PaperAChallenge'], 'docs/PaperB': ['PaperB', 'PaperBChallenge']}.
 NAMESPACES_BY_DIR = {}
 # Top-level module names of the project: a code span naming such a module links to its file. With
-# one paper, every module is under `CoverExacting`: the library's (`CoverExacting.Main`,
-# `CoverExacting.Basic.…`) and the Challenge and the Solution (`CoverExacting.Challenge`,
+# one paper, every module is under `CoverExacting`: the library's (`CoverExacting.Defs`,
+# `CoverExacting.External.…`) and the Challenge and the Solution (`CoverExacting.Challenge`,
 # `CoverExacting.Solution`). With several papers, the project's root and every paper's name (the root
 # of its Challenge and Solution): ('ProjectName', 'PaperA', 'PaperB').
 MODULE_ROOTS = ('CoverExacting',)
@@ -67,7 +67,7 @@ PREFERRED_MODULE = 'CoverExacting.Challenge'
 # The source directory of each module root whose `lean_lib` has a `srcDir` other than the
 # repository root: the Challenges and Solutions are in `palomar/`. With several papers, one entry
 # per paper: {'PaperA': 'palomar', 'PaperB': 'palomar'}. A root can have modules in both places
-# (with one paper, `CoverExacting.Challenge` in `palomar/` and `CoverExacting.Main` at the root): a module
+# (with one paper, `CoverExacting.Challenge` in `palomar/` and `CoverExacting.Defs` at the root): a module
 # is looked for in its root's source directory first, then at the repository root.
 SOURCE_DIRS = {'CoverExacting': 'palomar'}
 # Directories, besides the document's own and the repository root, against which the paths in the
@@ -131,7 +131,7 @@ def module_file(module):
     """The file of `module`, relative to the repository root: in the source directory of its root
     (`SOURCE_DIRS`) when the file is there, otherwise at the repository root. Both hold modules of
     one root when the root is a paper's name (`CoverExacting.Challenge` in `palomar/`,
-    `CoverExacting.Basic.X` at the root)."""
+    `CoverExacting.Section1` at the root)."""
     path = '/'.join(module.split('.')) + '.lean'
     base = SOURCE_DIRS.get(module.split('.')[0])
     if base and (ROOT / base / path).is_file():

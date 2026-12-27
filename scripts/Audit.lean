@@ -2,24 +2,10 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.DocString
-import all CoverExacting.Basic.Cofinality
-import all CoverExacting.Basic.ElementaryMaps
-import all CoverExacting.Basic.Embeddings
-import all CoverExacting.Basic.InnerModels
-import all CoverExacting.Basic.PredicateSat
-import all CoverExacting.Basic.Relativization
-import all CoverExacting.Basic.SetEmbeddings
-import all CoverExacting.Basic.SingularCardinals
-import all CoverExacting.Basic.Stationary
-import all CoverExacting.Basic.Transfer
-import all CoverExacting.Basic.Ultrapower
 import all CoverExacting.Defs
 import all CoverExacting.External.AguileraBagariaLuecke.Exacting
 import all CoverExacting.External.BagariaMagidor.Embeddings
 import all CoverExacting.External.Goldberg2026.Relative
-import all CoverExacting.External.Kunen1971.Inconsistency
-import all CoverExacting.External.Kunen1971.Jonsson
-import all CoverExacting.External.Solovay1971.Splitting
 import all CoverExacting.Section1
 import all CoverExacting.Section2
 import all CoverExacting.Section3
@@ -90,6 +76,21 @@ import all SetModel.Determinacy.Wadge
 import all SetModel.Determinacy.WadgeDeterminacy
 import all SetModel.Determinacy.WadgeOrder
 import all SetModel.Determinacy.WeakHomogeneity
+import all SetModel.Embeddings.ClassEmbeddings
+import all SetModel.Embeddings.Cofinality
+import all SetModel.Embeddings.CompleteUltrapower
+import all SetModel.Embeddings.ElementaryMaps
+import all SetModel.Embeddings.InnerModels
+import all SetModel.Embeddings.Jonsson
+import all SetModel.Embeddings.KunenInconsistency
+import all SetModel.Embeddings.PredicateSatisfaction
+import all SetModel.Embeddings.Relativization
+import all SetModel.Embeddings.SetEmbeddings
+import all SetModel.Embeddings.SingularCardinals
+import all SetModel.Embeddings.Splitting
+import all SetModel.Embeddings.StationarySets
+import all SetModel.Embeddings.StronglyCompact
+import all SetModel.Embeddings.Transfer
 import all SetModel.Forcing.Absorption
 import all SetModel.Forcing.BethFixed
 import all SetModel.Forcing.BoxExtension
@@ -164,6 +165,7 @@ import all SetModel.Reflection.UltrapowerTreeAbsoluteness
 import all SetModel.Reflection.WoodinModelTrees
 import all SetModel.SetTheory.Axioms
 import all SetModel.SetTheory.BethFixed
+import all SetModel.SetTheory.Bijections
 import all SetModel.SetTheory.BrouwerKleene
 import all SetModel.SetTheory.Cardinals
 import all SetModel.SetTheory.Choice
@@ -183,6 +185,7 @@ import all SetModel.SetTheory.Delta0Embeddings
 import all SetModel.SetTheory.DerivedMeasures
 import all SetModel.SetTheory.Elementary
 import all SetModel.SetTheory.EndEmbedding
+import all SetModel.SetTheory.EndEmbeddingFactor
 import all SetModel.SetTheory.FinSeqOrder
 import all SetModel.SetTheory.Hessenberg
 import all SetModel.SetTheory.InnerMeasures
@@ -316,8 +319,7 @@ import all SetModel.UniversallyBaire.Trees
 Run with `lake env lean scripts/Audit.lean` after `lake build`.
 
 For every numbered result of the paper, this prints the axioms it depends on and the results from
-prior work (`External/`) that it uses, whether proved there or, in a conditional formalization,
-assumed as hypotheses of its statement. It then checks every declaration of the library and the
+prior work that it uses, which `External/` and the package `SetModel` prove. It then checks every declaration of the library and the
 theorems that Palomar's comparator checks. The run fails if any of them depends on an axiom other
 than Lean's standard `propext`, `Classical.choice` and `Quot.sound` (a `sorry` shows up as the
 axiom `sorryAx`). Its table of results is the source of the report's dependency table.
@@ -343,17 +345,17 @@ open Lean Elab Command
 
 namespace Audit
 
-/-- The results from prior work that `External/` proves, with a short label. The traversal stops at
-them. -/
+/-- The results from prior work that `External/` and the package `SetModel` prove, with a short
+label. The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
   [("Goldberg, Proposition 3.4, forward", ``CoverExacting.IsCoverExacting.exists_isExactingRel),
    ("Goldberg, Proposition 3.4, backward", ``CoverExacting.isCoverExacting_of_isExactingRel),
    ("Aguilera, Bagaria and Lücke, cofinality", ``CoverExacting.IsExacting.isSing),
    ("Aguilera, Bagaria and Lücke, critical points", ``CoverExacting.IsExacting.exists_witness_above),
-   ("Kunen, inconsistency", ``CoverExacting.kunen_inconsistency),
-   ("Bagaria and Magidor, ultrapower", ``CoverExacting.IsFineUltrafilter.exists_isEmbedding),
-   ("Bagaria and Magidor, derived ultrafilter", ``CoverExacting.IsEmbedding.exists_isFineUltrafilter),
-   ("Solovay, splitting", ``CoverExacting.solovay_splitting)]
+   ("Kunen, inconsistency", ``SetModel.kunen_inconsistency),
+   ("Bagaria and Magidor, ultrapower", ``SetModel.IsFineUltrafilter.exists_isEmbedding),
+   ("Bagaria and Magidor, derived ultrafilter", ``SetModel.IsEmbedding.exists_isFineUltrafilter),
+   ("Solovay, splitting", ``SetModel.solovay_splitting)]
 
 /-- The results of the paper, in the order of the paper. -/
 meta def paperResults : List (String × Name) :=
@@ -364,17 +366,17 @@ meta def paperResults : List (String × Name) :=
    ("Goldberg, Proposition 3.4, forward", ``CoverExacting.IsCoverExacting.exists_isExactingRel),
    ("Goldberg, Proposition 3.4, backward", ``CoverExacting.isCoverExacting_of_isExactingRel),
    ("Lemma 2.4", ``CoverExacting.lemma2_4),
-   ("Kunen, inconsistency", ``CoverExacting.kunen_inconsistency),
+   ("Kunen, inconsistency", ``SetModel.kunen_inconsistency),
    ("Aguilera, Bagaria and Lücke, cofinality", ``CoverExacting.IsExacting.isSing),
    ("Aguilera, Bagaria and Lücke, critical points", ``CoverExacting.IsExacting.exists_witness_above),
    ("Proposition 2.5(1)", ``CoverExacting.proposition2_5_1),
    ("Proposition 2.5(2)", ``CoverExacting.proposition2_5_2),
    ("Exacting cardinals in HOD", ``CoverExacting.IsExacting.isRegIn_HOD),
    ("Exacting cardinals and V = HOD", ``CoverExacting.IsExacting.exists_not_HOD),
-   ("Bagaria and Magidor, ultrapower", ``CoverExacting.IsFineUltrafilter.exists_isEmbedding),
-   ("Bagaria and Magidor, derived ultrafilter", ``CoverExacting.IsEmbedding.exists_isFineUltrafilter),
+   ("Bagaria and Magidor, ultrapower", ``SetModel.IsFineUltrafilter.exists_isEmbedding),
+   ("Bagaria and Magidor, derived ultrafilter", ``SetModel.IsEmbedding.exists_isFineUltrafilter),
    ("Embedding characterization", ``CoverExacting.isOmega1StronglyCompact_iff),
-   ("Strongly compact cardinals", ``CoverExacting.IsStronglyCompact.isOmega1StronglyCompact),
+   ("Strongly compact cardinals", ``SetModel.IsStronglyCompact.isOmega1StronglyCompact),
    ("Proposition 3.1, cofinality of the supremum", ``CoverExacting.proposition3_1_cofinality),
    ("Proposition 3.1, the supremum", ``CoverExacting.proposition3_1_deltaStar),
    ("Proposition 3.1, the ω-club", ``CoverExacting.proposition3_1_omegaClub),
@@ -383,14 +385,16 @@ meta def paperResults : List (String × Name) :=
    ("Proposition 3.1", ``CoverExacting.proposition3_1),
    ("Theorem 3.2, first claim", ``CoverExacting.theorem3_2_claim1),
    ("Theorem 3.2, second claim", ``CoverExacting.theorem3_2_claim2),
-   ("Solovay, splitting", ``CoverExacting.solovay_splitting),
+   ("Solovay, splitting", ``SetModel.solovay_splitting),
    ("Theorem 3.2, first part", ``CoverExacting.theorem3_2),
-   ("Theorem 3.2, lifted ultrafilter", ``CoverExacting.IsFineUltrafilter.lift),
+   ("Theorem 3.2, lifted ultrafilter", ``SetModel.IsFineUltrafilter.lift),
    ("Theorem 3.2, second part", ``CoverExacting.theorem3_2_second),
    ("Corollary 3.3", ``CoverExacting.corollary3_3)]
 
-/-- TeX labels of results whose docstrings do not name them. -/
-meta def packageLabels : List (Name × String) := []
+/-- TeX labels of the results that the package `SetModel` proves. -/
+meta def packageLabels : List (Name × String) :=
+  [(``SetModel.kunen_inconsistency, "kunen:inconsistency"),
+   (``SetModel.solovay_splitting, "fact:Solovay")]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
 `palomar/CoverExacting/comparator.json`), as the Solution restates them. -/

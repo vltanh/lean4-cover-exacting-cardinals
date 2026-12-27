@@ -433,17 +433,6 @@ variable {V : Type u} [L.Structure V] [IsZF V] {n : ℕ}
 /-- The double of a number. -/
 noncomputable def dbl (k : V) : V := natRec ∅ (fun _ r => succ (succ r)) k
 
-end
-
-end SetModel
-
-namespace CoverExacting
-
-section
-
-open FirstOrder FirstOrder.Language SetModel
-variable {V : Type u} [L.Structure V] [IsZF V] {n : ℕ}
-
 /-- The least ordinal that does not inject into `x`. For an infinite cardinal `κ` this is the
 successor cardinal `κ⁺`. -/
 noncomputable def cardSucc (x : V) : V := lst fun μ => ¬ μ ≼ᶜ x
@@ -456,27 +445,16 @@ def IsSing (θ : V) : Prop := IsCard θ ∧ omega ⊆ θ ∧ ¬ IsReg θ
 
 /-- `C` is a closed unbounded subset of the ordinal `δ`: it contains every nonzero `α < δ` in which
 it is unbounded. -/
-def IsClub (C δ : V) : Prop :=
+def IsClubIn (C δ : V) : Prop :=
   C ⊆ δ ∧ (∀ α, α ∈ δ → ∃ β, β ∈ C ∧ α ∈ β) ∧
     ∀ α, α ∈ δ → ∅ ∈ α → (∀ β, β ∈ α → ∃ η, η ∈ C ∧ η ∈ α ∧ β ∈ η) → α ∈ C
 
 /-- `S` is stationary in `δ`: it meets every closed unbounded subset of `δ`. -/
-def IsStationary (S δ : V) : Prop := ∀ C, IsClub C δ → ∃ α, α ∈ S ∧ α ∈ C
+def IsStationary (S δ : V) : Prop := ∀ C, IsClubIn C δ → ∃ α, α ∈ S ∧ α ∈ C
 
 /-- The set of the limit ordinals below `δ` that have a countable cofinal subset. -/
 noncomputable def cofOmega (δ : V) : V :=
   sep δ fun α => ∅ ∈ α ∧ ∃ a, a ≼ᶜ omega ∧ a ⊆ α ∧ ∀ β, β ∈ α → ∃ η, η ∈ a ∧ β ∈ η
-
-end
-
-end CoverExacting
-
-namespace SetModel
-
-section
-
-open FirstOrder FirstOrder.Language
-variable {V : Type u} [L.Structure V] [IsZF V] {n : ℕ}
 
 /-- The number `2^m (2n + 1)`, a code of the pair of `m` and `n`. -/
 noncomputable def pr (m n : V) : V := natRec (succ (dbl n)) (fun _ r => dbl r) m
@@ -529,13 +507,9 @@ def HD (P z : V) : Prop := ∀ u, u ∈ tc (upair z z) → IsOD P u
 
 end
 
-end SetModel
-
-namespace CoverExacting
-
 section
 
-open FirstOrder FirstOrder.Language SetModel
+open FirstOrder FirstOrder.Language
 variable {V : Type u} [L.Structure V] [IsZF V] {n : ℕ}
 
 /-- `κ` is an infinite regular cardinal in the class `N`. -/
@@ -594,6 +568,38 @@ def IsElemEmbP (j M P N Q : V) : Prop :=
   IsFunc j M N ∧
     ∀ c, c ∈ Vs (omega : V) → ∀ s, s ∈ FinSeq M → (s ∈ SatP M P c ↔ cmp j s ∈ SatP N Q c)
 
+/-- `U` is a fine `ω₁`-complete ultrafilter on `P_κ(X)`, the set of the subsets of `X` of size less
+than `κ`. -/
+structure IsFineUltrafilter (U κ X : V) : Prop where
+  subset : ∀ A, A ∈ U → A ⊆ Pk κ X
+  empty_notMem : ∅ ∉ U
+  mono : ∀ A B, A ∈ U → A ⊆ B → B ⊆ Pk κ X → B ∈ U
+  ultra : ∀ A, A ⊆ Pk κ X → A ∈ U ∨ Pk κ X \ A ∈ U
+  complete : ∀ f, IsFunc f omega U → sep (Pk κ X) (fun s => ∀ k, k ∈ (omega : V) → s ∈ app f k) ∈ U
+  fine : ∀ x, x ∈ X → sep (Pk κ X) (fun s => x ∈ s) ∈ U
+
+/-- **Definition 2.6** (Bagaria and Magidor). The cardinal `κ` is **`ω₁`-strongly compact**: for
+every cardinal `l ≥ κ` there is a fine `ω₁`-complete ultrafilter on `P_κ(l)`. -/
+def IsOmega1StronglyCompact (κ : V) : Prop :=
+  IsCard κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l
+
+/-- The cardinal `κ` is **strongly compact**: it is uncountable, and for every cardinal `l ≥ κ`
+there is a fine `κ`-complete ultrafilter on `P_κ(l)`. -/
+def IsStronglyCompact (κ : V) : Prop :=
+  IsCard κ ∧ omega ∈ κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l ∧
+    ∀ α f, α ∈ κ → IsFunc f α U → sep (Pk κ l) (fun s => ∀ ξ, ξ ∈ α → s ∈ app f ξ) ∈ U
+
+end
+
+end SetModel
+
+namespace CoverExacting
+
+section
+
+open FirstOrder FirstOrder.Language SetModel
+variable {V : Type u} [L.Structure V] [IsZF V] {n : ℕ}
+
 /-- `X` is an elementary submodel of `V_ζ` with `V_l ∪ {l} ⊆ X`, and `j : X → V_ζ` is an elementary
 embedding with `j ↾ l ≠ id` and `j(l) = l`. -/
 def IsWitness (l ζ X j : V) : Prop :=
@@ -620,27 +626,6 @@ def IsCoverExacting (γ l : V) : Prop :=
 `j(l) = l`. -/
 def IsExactingRel (Y l : V) : Prop :=
   IsCard l ∧ ∀ ζ, IsOrd ζ → l ∈ ζ → rk Y ⊆ ζ → ∃ X j, IsWitnessP l ζ Y X j
-
-/-- `U` is a fine `ω₁`-complete ultrafilter on `P_κ(X)`, the set of the subsets of `X` of size less
-than `κ`. -/
-structure IsFineUltrafilter (U κ X : V) : Prop where
-  subset : ∀ A, A ∈ U → A ⊆ Pk κ X
-  empty_notMem : ∅ ∉ U
-  mono : ∀ A B, A ∈ U → A ⊆ B → B ⊆ Pk κ X → B ∈ U
-  ultra : ∀ A, A ⊆ Pk κ X → A ∈ U ∨ Pk κ X \ A ∈ U
-  complete : ∀ f, IsFunc f omega U → sep (Pk κ X) (fun s => ∀ k, k ∈ (omega : V) → s ∈ app f k) ∈ U
-  fine : ∀ x, x ∈ X → sep (Pk κ X) (fun s => x ∈ s) ∈ U
-
-/-- **Definition 2.6** (Bagaria and Magidor). The cardinal `κ` is **`ω₁`-strongly compact**: for
-every cardinal `l ≥ κ` there is a fine `ω₁`-complete ultrafilter on `P_κ(l)`. -/
-def IsOmega1StronglyCompact (κ : V) : Prop :=
-  IsCard κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l
-
-/-- The cardinal `κ` is **strongly compact**: it is uncountable, and for every cardinal `l ≥ κ`
-there is a fine `κ`-complete ultrafilter on `P_κ(l)`. -/
-def IsStronglyCompact (κ : V) : Prop :=
-  IsCard κ ∧ omega ∈ κ ∧ ∀ l, IsCard l → κ ⊆ l → ∃ U, IsFineUltrafilter U κ l ∧
-    ∀ α f, α ∈ κ → IsFunc f α U → sep (Pk κ l) (fun s => ∀ ξ, ξ ∈ α → s ∈ app f ξ) ∈ U
 
 end
 end CoverExacting

@@ -1,7 +1,7 @@
 module
 
-public import CoverExacting.Basic.Ultrapower
-public import CoverExacting.Defs
+public import SetModel.Embeddings.CompleteUltrapower
+public import SetModel.Embeddings.StronglyCompact
 
 /-!
 # Fine ultrafilters and elementary embeddings of the universe
@@ -34,12 +34,14 @@ universe u
 
 variable {V : Type u} [L.Structure V] [IsZFC V]
 
-theorem IsFineUltrafilter.isCompleteUltrafilter {U κ X : V} (hU : IsFineUltrafilter U κ X) :
-    IsCompleteUltrafilter U (Pk κ X) := ⟨hU.1, hU.2, hU.3, hU.4, hU.5⟩
+theorem _root_.SetModel.IsFineUltrafilter.isCompleteUltrafilter {U κ X : V}
+    (hU : IsFineUltrafilter U κ X) : IsCompleteUltrafilter U (Pk κ X) :=
+  ⟨hU.1, hU.2, hU.3, hU.4, hU.5⟩
 
 /-- The ultrapower embedding of a fine `ω₁`-complete ultrafilter on `P_κ(X)`
 (`bagmag:ultrapower`). -/
-theorem IsFineUltrafilter.exists_isEmbedding {U κ X : V} (hU : IsFineUltrafilter U κ X) :
+theorem _root_.SetModel.IsFineUltrafilter.exists_isEmbedding {U κ X : V}
+    (hU : IsFineUltrafilter U κ X) :
     ∃ (j : V → V) (M : V → Prop), IsEmbedding j M ∧
       ∃ s, M s ∧ (∀ x, x ∈ X → j x ∈ s) ∧ SizeLtIn M s (j κ) := by
   have hc := hU.isCompleteUltrafilter
@@ -62,8 +64,8 @@ theorem IsFineUltrafilter.exists_isEmbedding {U κ X : V} (hU : IsFineUltrafilte
 
 /-- The ultrafilter on `P_κ(l)` derived from an elementary embedding `j` of the universe and a cover
 `s` of `j[l]` (`bagmag:derived`). -/
-theorem IsEmbedding.exists_isFineUltrafilter {j : V → V} {M : V → Prop} (hj : IsEmbedding j M)
-    {κ l s : V} (hs : M s) (hsl : ∀ α, α ∈ l → j α ∈ s)
+theorem _root_.SetModel.IsEmbedding.exists_isFineUltrafilter {j : V → V} {M : V → Prop}
+    (hj : IsEmbedding j M) {κ l s : V} (hs : M s) (hsl : ∀ α, α ∈ l → j α ∈ s)
     (hsκ : SizeLtIn M s (j κ)) : ∃ U, IsFineUltrafilter U κ l := by
   have := hj.isZFC
   have hd : ∀ {m : ℕ} {f : (Fin m → V) → V}, DT f → DT fun c => j (f c) := hj.dt
