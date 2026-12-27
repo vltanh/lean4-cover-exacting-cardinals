@@ -11,7 +11,7 @@ None of these works was consulted; the argument is the usual one.
 **What the paper uses.** The proof of Theorem 3.2 uses a "classical fact due to Solovay", without a reference: if an uncountable regular cardinal `κ` is a successor cardinal in `HOD_{Y}`, then `HOD_{Y}` has a
 partition of `κ ∩ cof(ω)` into `κ` many stationary sets.
 
-**Status: proved.** [`CoverExacting.solovay_splitting`](Splitting.lean#L188).
+**Status: proved**, in the package [lean4-set-model](https://github.com/vltanh/lean4-set-model). [`SetModel.solovay_splitting`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Splitting.lean#L188).
 
 ## The Lean statement and the sources
 

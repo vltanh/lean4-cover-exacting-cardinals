@@ -6,9 +6,9 @@ that version. Section and result numbers are the paper's; line numbers are those
 Status of the formalization:
 
 - **Proved:** Theorem 1.1, the main theorem and the answer to Goldberg's question, Lemma 2.4, Proposition 2.5, the characterization of `ω₁`-strongly compact cardinals by embeddings, Proposition 3.1,
-  Theorem 3.2 and Corollary 3.3, with the claims inside their proofs and those of the introduction. No result of the literature is a hypothesis: the cited results are proved in [`CoverExacting/External/`](../../CoverExacting/External) (Section 2).
+  Theorem 3.2 and Corollary 3.3, with the claims inside their proofs and those of the introduction. No result of the literature is a hypothesis: the cited results are proved in [`CoverExacting/External/`](../../CoverExacting/External) and in the package [lean4-set-model](https://github.com/vltanh/lean4-set-model) (Section 2).
 - **Statements.** Definitions 2.2 and 2.3 are formalized as in Goldberg's note, which the paper cites for them. As printed they are weaker than the proofs need (E1). No other statement is changed.
-- **Checks.** The build has no `sorry` outside the Challenge, and there is no project `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library and of the package [lean4-set-model](https://github.com/vltanh/lean4-set-model) depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext),
+- **Checks.** The build has no `sorry` outside the Challenge, and there is no project `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library and of the package depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext),
   [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound). Comparator accepts the Solution for every theorem of the Challenge, with the Lean kernel and with NanoDa.
 - **Proofs.** Every proof that the paper gives is followed (Section 7).
 - **Review.** AI agents that did not write the proofs reviewed the statements, the proofs and this report. No person has reviewed them.
@@ -28,33 +28,33 @@ All results of the paper hold, with the definitions of Goldberg's note.
 
 ## 2. Results from prior work and how the paper uses them
 
-### Proved in `External/`
+### Proved in `External/` and in the package
 
 | Result | Where the paper uses it | Source | In Lean | Argument |
 | --- | --- | --- | --- | --- |
 | `λ` is `γ`-cover exacting if and only if every set belongs to a set of size at most `γ` relative to which `λ` is exacting | Lemma 2.4 | [Goldberg, Proposition 3.4](../../CoverExacting/External/Goldberg2026/README.md) | [`CoverExacting.IsCoverExacting.exists_isExactingRel`](../../CoverExacting/External/Goldberg2026/Relative.lean#L39), [`CoverExacting.isCoverExacting_of_isExactingRel`](../../CoverExacting/External/Goldberg2026/Relative.lean#L107) | Goldberg's, with one rank `V_Θ` that reflects all formulas in place of a proper class of ranks and Fodor's lemma. He leaves the second direction to the reader |
 | An exacting cardinal is singular of cofinality `ω` | Proposition 2.5(1) | [Aguilera, Bagaria and Lücke, Section 2](../../CoverExacting/External/AguileraBagariaLuecke/README.md) | [`CoverExacting.IsExacting.isSing`](../../CoverExacting/External/AguileraBagariaLuecke/Exacting.lean#L130) | The critical sequence is cofinal, by the Kunen inconsistency |
 | The critical point of the embedding can be chosen arbitrarily high below `λ` | footnote to Definition 2.1 | [Aguilera, Bagaria and Lücke, Lemma 2.3](../../CoverExacting/External/AguileraBagariaLuecke/README.md) | [`CoverExacting.IsExacting.exists_witness_above`](../../CoverExacting/External/AguileraBagariaLuecke/Exacting.lean#L145) | The source's |
-| The Kunen inconsistency for `V_{α+2}` | Proposition 2.5 | [Kunen](../../CoverExacting/External/Kunen1971/README.md), no reference in the paper | [`CoverExacting.kunen_inconsistency`](../../CoverExacting/External/Kunen1971/Inconsistency.lean#L135) | The usual one, attributed to Kunen, inside `V_{α+2}`, with the proof of the theorem of Erdős and Hajnal on `ω`-Jónsson functions that is attributed to Galvin and Prikry. The articles were not available |
-| A fine `ω₁`-complete ultrafilter on `P_κ(λ)` gives an embedding `j : V → M` and a cover `s ∈ M` of `j[λ]` with `\|s\|^M < j(κ)`, and conversely | Section 2, Proposition 3.1 | [Bagaria and Magidor](../../CoverExacting/External/BagariaMagidor/README.md) | [`CoverExacting.IsFineUltrafilter.exists_isEmbedding`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L42), [`CoverExacting.IsEmbedding.exists_isFineUltrafilter`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L65) | The standard ones: the ultrapower of the universe and Łoś's theorem; the ultrafilter derived from `s` |
-| If `κ` is regular, uncountable and a successor cardinal in `HOD_{Y}`, then `HOD_{Y}` has a partition of `κ ∩ cof(ω)` into `κ` many stationary sets | Theorem 3.2 | [Solovay](../../CoverExacting/External/Solovay1971/README.md), no reference in the paper | [`CoverExacting.solovay_splitting`](../../CoverExacting/External/Solovay1971/Splitting.lean#L188) | An Ulam matrix in `HOD_{Y}`, the argument for successor cardinals |
+| The Kunen inconsistency for `V_{α+2}` | Proposition 2.5 | [Kunen](../../CoverExacting/External/Kunen1971/README.md), no reference in the paper | [`SetModel.kunen_inconsistency`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/KunenInconsistency.lean#L136) | The usual one, attributed to Kunen, inside `V_{α+2}`, with the proof of the theorem of Erdős and Hajnal on `ω`-Jónsson functions that is attributed to Galvin and Prikry. The articles were not available |
+| A fine `ω₁`-complete ultrafilter on `P_κ(λ)` gives an embedding `j : V → M` and a cover `s ∈ M` of `j[λ]` with `\|s\|^M < j(κ)`, and conversely | Section 2, Proposition 3.1 | [Bagaria and Magidor](../../CoverExacting/External/BagariaMagidor/README.md) | [`SetModel.IsFineUltrafilter.exists_isEmbedding`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L43), [`SetModel.IsEmbedding.exists_isFineUltrafilter`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L67) | The standard ones: the ultrapower of the universe and Łoś's theorem; the ultrafilter derived from `s` |
+| If `κ` is regular, uncountable and a successor cardinal in `HOD_{Y}`, then `HOD_{Y}` has a partition of `κ ∩ cof(ω)` into `κ` many stationary sets | Theorem 3.2 | [Solovay](../../CoverExacting/External/Solovay1971/README.md), no reference in the paper | [`SetModel.solovay_splitting`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Splitting.lean#L188) | An Ulam matrix in `HOD_{Y}`, the argument for successor cardinals |
 
 ### Quoted without a proof
 
 | Result | Where the paper uses it | Source | In Lean | Argument |
 | --- | --- | --- | --- | --- |
-| Theorem 1.1: there is no `γ`-cover exacting cardinal above an extendible cardinal | the introduction, for context | Blue and Goldberg, Theorem 3.6 of Goldberg's note | [`CoverExacting.theorem1_1`](../../CoverExacting/Section1.lean#L157) | The formalization's own, from the main theorem: an extendible cardinal is `ω₁`-strongly compact ([`SetModel.IsExtendible.isOmega1StronglyCompact`](../../CoverExacting/Section1.lean#L45)). Blue and Goldberg's proof goes through the model of hereditarily club definable sets |
+| Theorem 1.1: there is no `γ`-cover exacting cardinal above an extendible cardinal | the introduction, for context | Blue and Goldberg, Theorem 3.6 of Goldberg's note | [`CoverExacting.theorem1_1`](../../CoverExacting/Section1.lean#L136) | The formalization's own, from the main theorem: an extendible cardinal is `ω₁`-strongly compact ([`SetModel.IsExtendible.isOmega1StronglyCompact`](../../CoverExacting/Section1.lean#L24)). Blue and Goldberg's proof goes through the model of hereditarily club definable sets |
 
 ### Other facts that the paper uses
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
 | Exacting cardinals are regular in `HOD` and singular in `V`, and refute `V = HOD` | line 239 | [`CoverExacting.IsExacting.isRegIn_HOD`](../../CoverExacting/Section2.lean#L286), [`CoverExacting.IsExacting.exists_not_HOD`](../../CoverExacting/Section2.lean#L290), from Proposition 2.5(2) with `Y = ∅` |
-| A strongly compact cardinal is `ω₁`-strongly compact | line 393 | [`CoverExacting.IsStronglyCompact.isOmega1StronglyCompact`](../../CoverExacting/Section2.lean#L315) |
-| `HOD_{Y}` is a model of ZFC with a definable well-order | throughout | [`SetModel.OrdinalDefinability.HOD`](https://github.com/vltanh/lean4-set-model/blob/97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296/SetModel/OrdinalDefinability/HOD.lean) |
-| An ordinal of uncountable cofinality has at most as many disjoint stationary subsets as its cofinality | line 412 | [`CoverExacting.UncountableCof.leC_of_stationary`](../../CoverExacting/Basic/Stationary.lean#L166) |
-| An `ω`-club meets every stationary set of ordinals of cofinality `ω` | line 419 | [`CoverExacting.IsOmegaClub.exists_mem`](../../CoverExacting/Basic/Stationary.lean#L206) |
-| Fodor's lemma | in the proof of Solovay's fact | [`CoverExacting.IsStationary.fodor`](../../CoverExacting/Basic/Stationary.lean#L72) |
+| A strongly compact cardinal is `ω₁`-strongly compact | line 393 | [`SetModel.IsStronglyCompact.isOmega1StronglyCompact`](../../CoverExacting/Section2.lean#L315) |
+| `HOD_{Y}` is a model of ZFC with a definable well-order | throughout | [`SetModel.OrdinalDefinability.HOD`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/OrdinalDefinability/HOD.lean) |
+| An ordinal of uncountable cofinality has at most as many disjoint stationary subsets as its cofinality | line 412 | [`SetModel.UncountableCof.leC_of_stationary`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/StationarySets.lean#L166) |
+| An `ω`-club meets every stationary set of ordinals of cofinality `ω` | line 419 | [`SetModel.IsOmegaClub.exists_mem`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/StationarySets.lean#L206) |
+| Fodor's lemma | in the proof of Solovay's fact | [`SetModel.IsStationary.fodor`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/StationarySets.lean#L72) |
 
 ### Does the paper use each cited result correctly?
 
@@ -76,7 +76,7 @@ The definitions ask for "an elementary submodel `X ≺ V_ζ`" and an elementary 
 The proofs need the condition of the note. At line 349 the paper says that "the elementarity of `j` ensures that `Y` is also an element of `X` and `j(Y) = Y` holds", and line 377 uses the same. If `(X, X ∩ Y)` is an elementary submodel of `(V_ρ, Y)`, then `Y` is definable there from its predicate, so `Y ∈ X`, and
 `j(Y) = Y`. If only `X ≺ V_ρ`, then elementarity of `j` gives a set `Y* ∈ X` with `j(Y*) = Y` and `Y* ∩ X = Y ∩ X`, and nothing in the argument shows that `Y* = Y`.
 
-The formalization uses the condition of the note: [`CoverExacting.IsCoverExacting`](../../palomar/CoverExacting/Challenge.lean#L613), [`CoverExacting.IsExactingRel`](../../palomar/CoverExacting/Challenge.lean#L621). It implies the printed one. So the Lean theorems that no cardinal is `γ`-cover exacting are formally weaker than the printed sentences read literally.
+The formalization uses the condition of the note: [`CoverExacting.IsCoverExacting`](../../palomar/CoverExacting/Challenge.lean#L619), [`CoverExacting.IsExactingRel`](../../palomar/CoverExacting/Challenge.lean#L627). It implies the printed one. So the Lean theorems that no cardinal is `γ`-cover exacting are formally weaker than the printed sentences read literally.
 
 Whether the two definitions are equivalent is not settled here. On paper only: for `Y ⊆ V_λ` the two notions of exactness relative to `Y` agree, because then `Y* ⊆ V_λ ⊆ X`. Proposition 2.5(1) also holds for the printed definition. For Proposition 2.5(2), and so for the main theorem, this is not known.
 
@@ -102,7 +102,7 @@ The Kunen inconsistency and the "classical fact due to Solovay" are used without
 ### E5. Line 412, the size of `T` in `HOD^M`
 
 The claim is that `|T| < j(κ)` in `HOD^M_{j(Y)}`. The proof ends with "there are less than `j(κ)`-many such subsets in `M`", which bounds the size of `T` in `M`. The missing step is that `T` is a set of ordinals in `HOD^M_{j(Y)}`, so its order type is computed there. The order type is less than `j(κ)`, because `j(κ)` is a cardinal of `M`. In Lean:
-[`SetModel.HD.sizeLtIn`](../../CoverExacting/Basic/InnerModels.lean#L196), [`CoverExacting.proposition3_1_claim1`](../../CoverExacting/Section3.lean#L144).
+[`SetModel.HD.sizeLtIn`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/InnerModels.lean#L196), [`CoverExacting.proposition3_1_claim1`](../../CoverExacting/Section3.lean#L144).
 
 ### E6. Line 419, the `ω`-club `D`
 
@@ -148,19 +148,19 @@ The Challenge keeps the hypotheses of the paper.
 **The setting.**
 
 - *Models.* Every theorem is about an arbitrary model `V` of first-order ZFC ([`SetModel.IsZFC`](../../palomar/CoverExacting/Challenge.lean#L120)), well-founded or not, and all notions are defined inside `V`. A sentence that holds in all models of ZFC is a theorem of ZFC, by the completeness theorem.
-- *Elementary submodels and embeddings between sets* are elements of `V`, and elementarity is expressed by the satisfaction relation of `V`, for structures with one predicate: [`CoverExacting.IsElemSubP`](../../palomar/CoverExacting/Challenge.lean#L589), [`CoverExacting.IsElemEmbP`](../../palomar/CoverExacting/Challenge.lean#L593).
-- *Embeddings of the universe* ([`CoverExacting.IsEmbedding`](../../palomar/CoverExacting/Challenge.lean#L567)): `j : V → M` and the transitive class `M` are definable with parameters, and `j` preserves every formula.
-- *Inner models.* `HOD_{Y}` is [`SetModel.HD`](../../palomar/CoverExacting/Challenge.lean#L528): the sets that are hereditarily definable from `Y` and ordinals. The notions "regular in `N`", "successor cardinal in `N`" and "of size less than `κ` in `N`" restrict the functions in the definitions to `N`. For a transitive class that is a model of ZF and contains the ordinals they are truth in `N`:
-  [`CoverExacting.isRegIn_iff`](../../CoverExacting/Basic/InnerModels.lean#L82), [`CoverExacting.isCardIn_iff`](../../CoverExacting/Basic/InnerModels.lean#L99), [`CoverExacting.isSuccCardIn_iff`](../../CoverExacting/Basic/InnerModels.lean#L141), [`CoverExacting.sizeLtIn_iff`](../../CoverExacting/Basic/InnerModels.lean#L110).
-- *`V_ρ` sufficiently elementary in `V`.* The paper fixes a rank that reflects the formulas that a proof uses. The formalization proves the statement in the models of ZFC in which some `V_Θ` reflects all formulas, and transfers it to every model: [`CoverExacting.transfer`](../../CoverExacting/Basic/Transfer.lean#L40). Every countable model of ZFC has an elementary extension of this kind, and every model has a countable elementary submodel that contains given parameters.
+- *Elementary submodels and embeddings between sets* are elements of `V`, and elementarity is expressed by the satisfaction relation of `V`, for structures with one predicate: [`SetModel.IsElemSubP`](../../palomar/CoverExacting/Challenge.lean#L563), [`SetModel.IsElemEmbP`](../../palomar/CoverExacting/Challenge.lean#L567).
+- *Embeddings of the universe* ([`SetModel.IsEmbedding`](../../palomar/CoverExacting/Challenge.lean#L541)): `j : V → M` and the transitive class `M` are definable with parameters, and `j` preserves every formula.
+- *Inner models.* `HOD_{Y}` is [`SetModel.HD`](../../palomar/CoverExacting/Challenge.lean#L506): the sets that are hereditarily definable from `Y` and ordinals. The notions "regular in `N`", "successor cardinal in `N`" and "of size less than `κ` in `N`" restrict the functions in the definitions to `N`. For a transitive class that is a model of ZF and contains the ordinals they are truth in `N`:
+  [`SetModel.isRegIn_iff`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/InnerModels.lean#L82), [`SetModel.isCardIn_iff`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/InnerModels.lean#L99), [`SetModel.isSuccCardIn_iff`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/InnerModels.lean#L141), [`SetModel.sizeLtIn_iff`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/InnerModels.lean#L110).
+- *`V_ρ` sufficiently elementary in `V`.* The paper fixes a rank that reflects the formulas that a proof uses. The formalization proves the statement in the models of ZFC in which some `V_Θ` reflects all formulas, and transfers it to every model: [`SetModel.transfer`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Transfer.lean#L40). Every countable model of ZFC has an elementary extension of this kind, and every model has a countable elementary submodel that contains given parameters.
 
 **The notions.**
 
 - "`Y` has cardinality at most `γ`" is an injection of `Y` in `γ`. A set of size less than `κ` injects in some `α < κ`.
-- `P_κ(X)` is the set of the subsets of `X` of size less than `κ`, and an ultrafilter on it is `ω₁`-complete if it is closed under countable intersections ([`CoverExacting.IsFineUltrafilter`](../../palomar/CoverExacting/Challenge.lean#L626)).
+- `P_κ(X)` is the set of the subsets of `X` of size less than `κ`, and an ultrafilter on it is `ω₁`-complete if it is closed under countable intersections ([`SetModel.IsFineUltrafilter`](../../palomar/CoverExacting/Challenge.lean#L573)).
 - A cardinal `κ` is `ω₁`-strongly compact if there is such an ultrafilter on `P_κ(λ)` for every *cardinal* `λ ≥ κ`. For a definition that asks this of every ordinal, the theorems that no cardinal is `γ`-cover exacting are at least as strong.
-- `θ⁺` is [`CoverExacting.cardSucc`](../../palomar/CoverExacting/Challenge.lean#L449), `γ^{+ω}` is [`CoverExacting.cardSuccOmega`](../../palomar/CoverExacting/Challenge.lean#L452), and `γ^{+ω+1}` is the successor of the second.
-- An extendible cardinal is [`SetModel.IsExtendible`](https://github.com/vltanh/lean4-set-model/blob/97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296/SetModel/SetTheory/LargeCardinals.lean#L68): regular and uncountable, with embeddings `V_{l+1} → V_{l'+1}` that have critical point `κ` and `l < j(κ)`.
+- `θ⁺` is [`SetModel.cardSucc`](../../palomar/CoverExacting/Challenge.lean#L438), `γ^{+ω}` is [`SetModel.cardSuccOmega`](../../palomar/CoverExacting/Challenge.lean#L441), and `γ^{+ω+1}` is the successor of the second.
+- An extendible cardinal is [`SetModel.IsExtendible`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/SetTheory/LargeCardinals.lean#L90): regular and uncountable, with embeddings `V_{l+1} → V_{l'+1}` that have critical point `κ` and `l < j(κ)`.
 - A closed unbounded subset of `δ` contains the *nonzero* `α < δ` in which it is unbounded.
 
 **The heights of the embeddings.** Proposition 2.5(1) is proved with an embedding at the height `Θ`, not at `λ + 1`. The argument concerns `j ↾ V_λ` and `c`, and is the same at both heights.
@@ -188,12 +188,12 @@ From the output of [`scripts/Audit.lean`](../../scripts/Audit.lean). The cited r
 | Proposition 3.1 | [`CoverExacting.proposition3_1`](../../CoverExacting/Section3.lean#L254) | Bagaria and Magidor |
 | Theorem 3.2, the two claims | [`CoverExacting.theorem3_2_claim1`](../../CoverExacting/Section3.lean#L283), [`CoverExacting.theorem3_2_claim2`](../../CoverExacting/Section3.lean#L333) | none |
 | Theorem 3.2, first part | [`CoverExacting.theorem3_2`](../../CoverExacting/Section3.lean#L400) | Goldberg; Aguilera, Bagaria and Lücke; Kunen; Bagaria and Magidor; Solovay |
-| Theorem 3.2, the ultrafilter `𝒲` | [`CoverExacting.IsFineUltrafilter.lift`](../../CoverExacting/Section3.lean#L459) | none |
+| Theorem 3.2, the ultrafilter `𝒲` | [`SetModel.IsFineUltrafilter.lift`](../../CoverExacting/Section3.lean#L459) | none |
 | Theorem 3.2, second part | [`CoverExacting.theorem3_2_second`](../../CoverExacting/Section3.lean#L496) | those of the first part |
 | Corollary 3.3 | [`CoverExacting.corollary3_3`](../../CoverExacting/Section3.lean#L510) | those of Theorem 3.2 |
-| The main theorem | [`CoverExacting.main_theorem`](../../CoverExacting/Section1.lean#L162) | those of Theorem 3.2 |
-| The answer to Goldberg's question | [`CoverExacting.answer_to_question`](../../CoverExacting/Section1.lean#L167) | those of Theorem 3.2 |
-| Theorem 1.1 | [`CoverExacting.theorem1_1`](../../CoverExacting/Section1.lean#L157) | those of Theorem 3.2 |
+| The main theorem | [`CoverExacting.main_theorem`](../../CoverExacting/Section1.lean#L141) | those of Theorem 3.2 |
+| The answer to Goldberg's question | [`CoverExacting.answer_to_question`](../../CoverExacting/Section1.lean#L146) | those of Theorem 3.2 |
+| Theorem 1.1 | [`CoverExacting.theorem1_1`](../../CoverExacting/Section1.lean#L136) | those of Theorem 3.2 |
 
 [`scripts/route_check.py`](../../scripts/route_check.py) checks that every proof uses the results that the paper's proof cites ([`paper_routes.tsv`](paper_routes.tsv)).
 
@@ -247,7 +247,7 @@ No formalization of the paper, or of exacting or `ω₁`-strongly compact cardin
 - [atlas-lean](https://github.com/facebookresearch/atlas-lean/pull/16041): the splitting of stationary subsets of successor cardinals, by an Ulam matrix;
 - [definable-saturated](https://github.com/elliotglazer/definable-saturated): ordinal definability as a predicate.
 
-The package [lean4-set-model](https://github.com/vltanh/lean4-set-model), which this project uses, has `HOD_{Y}` as a model of ZFC.
+The package [lean4-set-model](https://github.com/vltanh/lean4-set-model), which this project uses, has `HOD_{Y}` as a model of ZFC, the Kunen inconsistency for `V_{α+2}`, `ω`-Jónsson functions on sequences, and the splitting of stationary sets in `HOD_{Y}`.
 
 ## 11. What's next
 
@@ -267,14 +267,14 @@ The first concerns a result of the paper, the others the results that it cites. 
 
 - **Proposition 3.1 without two of its steps.** The conclusion needs neither `δ_* < j(δ)` nor that `j` is nontrivial, so the hypothesis `κ ≤ δ` can go (Section 5). Checked in Lean: [`CoverExacting.proposition3_1`](../../CoverExacting/Section3.lean#L254).
 - **Solovay's fact.** The paper states this fact without proof, for the successor cardinals of `HOD_{Y}`. For these the full theorem of Solovay is not needed: an Ulam matrix in `HOD_{Y}` and Fodor's lemma in `V` are enough, and they give at once that the pieces are stationary in `V`. Checked in Lean:
-  [`CoverExacting.solovay_splitting`](../../CoverExacting/External/Solovay1971/Splitting.lean#L188).
-- **The Kunen inconsistency for `V_{α+2}`.** The supremum of the critical sequence can be replaced by the largest limit ordinal `β` below `α + 2`. The embedding fixes `β` because it is definable, so the proof does not iterate `j`. Checked in Lean: [`CoverExacting.kunen_inconsistency`](../../CoverExacting/External/Kunen1971/Inconsistency.lean#L135).
+  [`SetModel.solovay_splitting`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Splitting.lean#L188).
+- **The Kunen inconsistency for `V_{α+2}`.** The supremum of the critical sequence can be replaced by the largest limit ordinal `β` below `α + 2`. The embedding fixes `β` because it is definable, so the proof does not iterate `j`. Checked in Lean: [`SetModel.kunen_inconsistency`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/KunenInconsistency.lean#L136).
 - **Goldberg's Proposition 3.4, from (1) to (2).** One rank `V_Θ` that reflects the formulas of the proof and contains its subsets of size at most `γ` replaces a proper class of ranks and Fodor's lemma. Checked in Lean: [`CoverExacting.IsCoverExacting.exists_isExactingRel`](../../CoverExacting/External/Goldberg2026/Relative.lean#L39).
 
 ### The formalization
 
-- **The context of the paper.** The consistency of a cover exacting cardinal relative to `I2` (Goldberg's Theorem 3.5) needs the limit of the iterates of an `I2`-embedding, Prikry forcing over it, and an absoluteness argument. The package has Prikry forcing, and the project has ultrapowers of the universe by `ω₁`-complete ultrafilters. The iteration is missing.
-- **The claimed sharpening of Corollary 3.3** (Section 10). It needs that every closed unbounded subset of a regular cardinal above `γ` contains one in `HOD_{Y}`. The splitting of the ordinals of cofinality `ω` inside `HOD_{Y}` can come from the package ([`SetModel.exists_splitting`](https://github.com/vltanh/lean4-set-model/blob/97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296/SetModel/SetTheory/Club.lean#L197)), and Proposition 3.1 applies unchanged. The form with `μ^ω > γ` needs one more step, a push-forward of the ultrafilter.
-- **For the package.** [`CoverExacting/Basic/`](../../CoverExacting/Basic) does not depend on the paper, and could move to [lean4-set-model](https://github.com/vltanh/lean4-set-model): satisfaction in a set with a predicate and its relativizations, closed unbounded and stationary subsets of ordinals of uncountable cofinality, the cardinal notions of an inner model, ultrapowers of the universe by
-  `ω₁`-complete ultrafilters with Łoś's theorem, and the transfer to ranks that reflect all formulas.
-- **For other projects.** [`CoverExacting/External/`](../../CoverExacting/External) has the Kunen inconsistency for `V_{α+2}`, `ω`-Jónsson functions on sequences, the characterization of fine `ω₁`-complete ultrafilters by embeddings, and the cofinality of exacting cardinals.
+- **The context of the paper.** The consistency of a cover exacting cardinal relative to `I2` (Goldberg's Theorem 3.5) needs the limit of the iterates of an `I2`-embedding, Prikry forcing over it, and an absoluteness argument. The package has Prikry forcing and ultrapowers of the universe by `ω₁`-complete ultrafilters. The iteration is missing.
+- **The claimed sharpening of Corollary 3.3** (Section 10). It needs that every closed unbounded subset of a regular cardinal above `γ` contains one in `HOD_{Y}`. The splitting of the ordinals of cofinality `ω` inside `HOD_{Y}` can come from the package ([`SetModel.exists_splitting`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/SetTheory/Club.lean#L197)), and Proposition 3.1 applies unchanged. The form with `μ^ω > γ` needs one more step, a push-forward of the ultrafilter.
+- **For the package.** The characterization of fine `ω₁`-complete ultrafilters by embeddings ([`SetModel.IsFineUltrafilter.exists_isEmbedding`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L43), [`SetModel.IsEmbedding.exists_isFineUltrafilter`](../../CoverExacting/External/BagariaMagidor/Embeddings.lean#L67)), and the theorem that an extendible cardinal is
+  `ω₁`-strongly compact ([`SetModel.IsExtendible.isOmega1StronglyCompact`](../../CoverExacting/Section1.lean#L24)), do not depend on the paper, and could move to [lean4-set-model](https://github.com/vltanh/lean4-set-model).
+- **For other projects.** [`CoverExacting/External/`](../../CoverExacting/External) has the characterization of fine `ω₁`-complete ultrafilters by embeddings, and the cofinality of exacting cardinals.

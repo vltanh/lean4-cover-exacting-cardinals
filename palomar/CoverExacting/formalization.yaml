@@ -72,7 +72,7 @@ sources:
     relationship: "adapts"
     note: >-
       The inconsistency is proved for elementary embeddings of V_{alpha+2} in itself, by the usual argument, attributed to Kunen,
-      carried out inside V_{alpha+2}. The article was not consulted.
+      carried out inside V_{alpha+2}. The proof is in the package lean4-set-model. The article was not consulted.
   - title: "Infinitary Jonsson algebras and partition relations"
     authors:
       - "F. Galvin"
@@ -82,7 +82,7 @@ sources:
     relationship: "adapts"
     note: >-
       The proof attributed to them of the theorem of Erdős and Hajnal on omega-Jónsson functions, for sequences in place of
-      countable sets. The article was not consulted.
+      countable sets. The proof is in the package lean4-set-model. The article was not consulted.
   - title: "Real-valued measurable cardinals"
     authors:
       - "R. M. Solovay"
@@ -91,8 +91,8 @@ sources:
     relationship: "adapts"
     note: >-
       The splitting of stationary sets, for the ordinals of cofinality omega below a regular cardinal that is a successor cardinal
-      in HOD_{Y}, with the partition in HOD_{Y}. The proof uses an Ulam matrix, the argument for successor cardinals. The
-      article was not consulted.
+      in HOD_{Y}, with the partition in HOD_{Y}. The proof uses an Ulam matrix, the argument for successor cardinals, and
+      is in the package lean4-set-model. The article was not consulted.
   - title: "On ω₁-strongly compact cardinals"
     authors:
       - "J. Bagaria"
@@ -247,4 +247,6 @@ acknowledgements: >-
   Mathlib: first-order logic and model theory, order theory and the tactics.
 
   The package lean4-set-model (https://github.com/vltanh/lean4-set-model), by the same maintainer: set theory in models of ZF and
-  ZFC, with definability, ordinal definability, large cardinals, and models in which a rank reflects all formulas.
+  ZFC, from which the general set theory comes: definability, ordinal definability, large cardinals, satisfaction with a
+  predicate, stationary sets, cardinals of inner models, elementary embeddings, the Kunen inconsistency, the splitting of
+  stationary sets in HOD_{Y}, ultrapowers of the universe, and models in which a rank reflects all formulas.

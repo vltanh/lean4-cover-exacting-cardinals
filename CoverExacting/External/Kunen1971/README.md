@@ -10,7 +10,7 @@ The original articles were not consulted.
 
 **What the paper uses.** The proof of Proposition 2.5 uses "the Kunen Inconsistency" without a reference: there is no nontrivial elementary embedding of `V_{α+2}` in itself.
 
-**Status: proved.** [`CoverExacting.kunen_inconsistency`](Inconsistency.lean#L135), from [`CoverExacting.exists_jonsson`](Jonsson.lean#L213).
+**Status: proved**, in the package [lean4-set-model](https://github.com/vltanh/lean4-set-model). [`SetModel.kunen_inconsistency`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/KunenInconsistency.lean#L136), from [`SetModel.exists_jonsson`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Jonsson.lean#L213).
 
 ## The Lean statements and the sources
 
@@ -21,8 +21,8 @@ The original articles were not consulted.
 
 ## The proof
 
-1. *The function* ([`Jonsson.lean`](Jonsson.lean)). The proof is the one that is usually attributed to Galvin and Prikry, for sequences in place of countable sets. Choose a representative of every class of sequences that agree from some point on. The value of a sequence is the
+1. *The function* ([`SetModel.Embeddings.Jonsson`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Jonsson.lean)). The proof is the one that is usually attributed to Galvin and Prikry, for sequences in place of countable sets. Choose a representative of every class of sequences that agree from some point on. The value of a sequence is the
    value of its representative at the last place where the two differ. There is a set `A ⊆ X` of the size of `X` whose elements are all values on each of its subsets of the size of `X`, by a descending sequence of
-   sets for a contradiction ([`CoverExacting.exists_large_values`](Jonsson.lean#L120)). An injection of `X` in `A` carries the function to `X`.
-2. *The inconsistency* ([`Inconsistency.lean`](Inconsistency.lean)). The argument is the usual one, attributed to Kunen, inside `V_{α+2}`. Let `κ` be the critical point of `j` and let `β` be the largest limit ordinal below `α + 2`, which `j` fixes. The usual choice for `β` is the
+   sets for a contradiction ([`SetModel.exists_large_values`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Jonsson.lean#L120)). An injection of `X` in `A` carries the function to `X`.
+2. *The inconsistency* ([`SetModel.Embeddings.KunenInconsistency`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/KunenInconsistency.lean)). The argument is the usual one, attributed to Kunen, inside `V_{α+2}`. Let `κ` be the critical point of `j` and let `β` be the largest limit ordinal below `α + 2`, which `j` fixes. The usual choice for `β` is the
    supremum of the critical sequence. If `F` is the function for `β`, then `j(F)` takes the value `κ` on a sequence of elements of `j[β]`. This sequence is `j(t)` for a sequence `t` of elements of `β`, so `κ = j(F(t))` is in the range of `j`: a contradiction.

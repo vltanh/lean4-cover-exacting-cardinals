@@ -21,7 +21,7 @@
 
 ## The proof
 
-Let `j : X → V_Θ` be a witness at a rank `V_Θ` that reflects all formulas ([`CoverExacting.transfer`](../../Basic/Transfer.lean#L40)).
+Let `j : X → V_Θ` be a witness at a rank `V_Θ` that reflects all formulas ([`SetModel.transfer`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Transfer.lean#L40)).
 
 1. *Cofinality.* The critical sequence `κ, j(κ), j(j(κ)), …` is cofinal in `λ`. Otherwise its supremum `μ < λ` is fixed by `j`, and the restriction
    of `j` to `V_{μ+2}` contradicts the [Kunen inconsistency](../Kunen1971/README.md). The source derives the countable cofinality from the embedding `j ↾ V_λ : V_λ → V_λ` in a

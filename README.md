@@ -28,26 +28,28 @@ The theorems marked ★ are in the Challenge, [`palomar/CoverExacting/Challenge.
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
-| Main theorem ★ | [`CoverExactingChallenge.main_theorem`](palomar/CoverExacting/Challenge.lean#L658) | If `κ` is `ω₁`-strongly compact, no cardinal `λ > κ` is `γ`-cover exacting for a cardinal `γ` |
-| Goldberg's question ★ | [`CoverExactingChallenge.answer_to_question`](palomar/CoverExacting/Challenge.lean#L664) | There is no `γ`-cover exacting cardinal above a strongly compact cardinal |
-| Theorem 1.1 (Blue and Goldberg) | [`CoverExacting.theorem1_1`](CoverExacting/Section1.lean#L157) | There is none above an extendible cardinal. The paper quotes this theorem; here it is derived from the main theorem |
-| Lemma 2.4 ★ | [`CoverExactingChallenge.lemma2_4`](palomar/CoverExacting/Challenge.lean#L674) | `λ` is `γ`-cover exacting if and only if every set belongs to a set `Y` of size at most `γ` relative to which `λ` is exacting, if and only if every set belongs to a set of size at most `γ` that is fixed by such embeddings at every height above `λ` and its rank |
-| Proposition 2.5 ★ | [`CoverExactingChallenge.proposition2_5_1`](palomar/CoverExacting/Challenge.lean#L683), [`CoverExactingChallenge.proposition2_5_2`](palomar/CoverExacting/Challenge.lean#L689) | A `γ`-cover exacting cardinal `λ` satisfies `γ ≥ λ` and is singular of cofinality `ω`. If `λ` is exacting relative to `Y`, then `λ` is regular in `HOD_{Y}` |
-| Section 2 ★ | [`CoverExactingChallenge.isOmega1StronglyCompact_iff`](palomar/CoverExacting/Challenge.lean#L695) | The characterization of `ω₁`-strongly compact cardinals by elementary embeddings of the universe |
-| Proposition 3.1 ★ | [`CoverExactingChallenge.proposition3_1`](palomar/CoverExacting/Challenge.lean#L704) | Let `δ` be regular and uncountable. A sequence in `HOD_{Y}` of `λ` many disjoint stationary subsets of `δ ∩ cof(ω)`, and a fine `ω₁`-complete ultrafilter on `P_κ(δ)`, give the `(ω₁, κ)`-cover property of `HOD_{Y}` at `λ` |
-| Solovay's fact ★ | [`CoverExactingChallenge.solovay_splitting`](palomar/CoverExacting/Challenge.lean#L715) | If `κ` is regular, uncountable and a successor cardinal in `HOD_{Y}`, then `HOD_{Y}` has a partition of `κ ∩ cof(ω)` into `κ` many stationary sets |
-| Theorem 3.2 ★ | [`CoverExactingChallenge.theorem3_2`](palomar/CoverExacting/Challenge.lean#L725) | If `γ ≥ λ`, `λ` is `γ`-cover exacting and `θ > γ` is singular, there is no fine `ω₁`-complete ultrafilter on `P_λ(θ⁺)` |
-| Corollary 3.3 ★ | [`CoverExactingChallenge.corollary3_3`](palomar/CoverExacting/Challenge.lean#L731) | If `κ ≤ γ` are cardinals and there is a fine `ω₁`-complete ultrafilter on `P_κ(γ^{+ω+1})`, no cardinal above `κ` is `γ`-cover exacting |
+| Main theorem ★ | [`CoverExactingChallenge.main_theorem`](palomar/CoverExacting/Challenge.lean#L643) | If `κ` is `ω₁`-strongly compact, no cardinal `λ > κ` is `γ`-cover exacting for a cardinal `γ` |
+| Goldberg's question ★ | [`CoverExactingChallenge.answer_to_question`](palomar/CoverExacting/Challenge.lean#L649) | There is no `γ`-cover exacting cardinal above a strongly compact cardinal |
+| Theorem 1.1 (Blue and Goldberg) | [`CoverExacting.theorem1_1`](CoverExacting/Section1.lean#L136) | There is none above an extendible cardinal. The paper quotes this theorem; here it is derived from the main theorem |
+| Lemma 2.4 ★ | [`CoverExactingChallenge.lemma2_4`](palomar/CoverExacting/Challenge.lean#L659) | `λ` is `γ`-cover exacting if and only if every set belongs to a set `Y` of size at most `γ` relative to which `λ` is exacting, if and only if every set belongs to a set of size at most `γ` that is fixed by such embeddings at every height above `λ` and its rank |
+| Proposition 2.5 ★ | [`CoverExactingChallenge.proposition2_5_1`](palomar/CoverExacting/Challenge.lean#L668), [`CoverExactingChallenge.proposition2_5_2`](palomar/CoverExacting/Challenge.lean#L674) | A `γ`-cover exacting cardinal `λ` satisfies `γ ≥ λ` and is singular of cofinality `ω`. If `λ` is exacting relative to `Y`, then `λ` is regular in `HOD_{Y}` |
+| Section 2 ★ | [`CoverExactingChallenge.isOmega1StronglyCompact_iff`](palomar/CoverExacting/Challenge.lean#L680) | The characterization of `ω₁`-strongly compact cardinals by elementary embeddings of the universe |
+| Proposition 3.1 ★ | [`CoverExactingChallenge.proposition3_1`](palomar/CoverExacting/Challenge.lean#L689) | Let `δ` be regular and uncountable. A sequence in `HOD_{Y}` of `λ` many disjoint stationary subsets of `δ ∩ cof(ω)`, and a fine `ω₁`-complete ultrafilter on `P_κ(δ)`, give the `(ω₁, κ)`-cover property of `HOD_{Y}` at `λ` |
+| Solovay's fact ★ | [`CoverExactingChallenge.solovay_splitting`](palomar/CoverExacting/Challenge.lean#L700) | If `κ` is regular, uncountable and a successor cardinal in `HOD_{Y}`, then `HOD_{Y}` has a partition of `κ ∩ cof(ω)` into `κ` many stationary sets |
+| Theorem 3.2 ★ | [`CoverExactingChallenge.theorem3_2`](palomar/CoverExacting/Challenge.lean#L710) | If `γ ≥ λ`, `λ` is `γ`-cover exacting and `θ > γ` is singular, there is no fine `ω₁`-complete ultrafilter on `P_λ(θ⁺)` |
+| Corollary 3.3 ★ | [`CoverExactingChallenge.corollary3_3`](palomar/CoverExacting/Challenge.lean#L716) | If `κ ≤ γ` are cardinals and there is a fine `ω₁`-complete ultrafilter on `P_κ(γ^{+ω+1})`, no cardinal above `κ` is `γ`-cover exacting |
 
 ## The cited results
+
+The proofs of the Kunen inconsistency and of Solovay's splitting are in the package [lean4-set-model](https://github.com/vltanh/lean4-set-model), the others in [`CoverExacting/External/`](CoverExacting/External).
 
 | Result | Source | Lean |
 | --- | --- | --- |
 | Cover exacting cardinals and exactness relative to a set | [Goldberg](CoverExacting/External/Goldberg2026/README.md) | [`CoverExacting.IsCoverExacting.exists_isExactingRel`](CoverExacting/External/Goldberg2026/Relative.lean#L39), [`CoverExacting.isCoverExacting_of_isExactingRel`](CoverExacting/External/Goldberg2026/Relative.lean#L107) |
 | Exacting cardinals have cofinality `ω` | [Aguilera, Bagaria and Lücke](CoverExacting/External/AguileraBagariaLuecke/README.md) | [`CoverExacting.IsExacting.isSing`](CoverExacting/External/AguileraBagariaLuecke/Exacting.lean#L130) |
-| The Kunen inconsistency, for `V_{α+2}` | [Kunen](CoverExacting/External/Kunen1971/README.md) | [`CoverExacting.kunen_inconsistency`](CoverExacting/External/Kunen1971/Inconsistency.lean#L135) |
-| Fine ultrafilters and embeddings of the universe | [Bagaria and Magidor](CoverExacting/External/BagariaMagidor/README.md) | [`CoverExacting.IsFineUltrafilter.exists_isEmbedding`](CoverExacting/External/BagariaMagidor/Embeddings.lean#L42), [`CoverExacting.IsEmbedding.exists_isFineUltrafilter`](CoverExacting/External/BagariaMagidor/Embeddings.lean#L65) |
-| Splitting stationary sets in `HOD_{Y}` | [Solovay](CoverExacting/External/Solovay1971/README.md) | [`CoverExacting.solovay_splitting`](CoverExacting/External/Solovay1971/Splitting.lean#L188) |
+| The Kunen inconsistency, for `V_{α+2}` | [Kunen](CoverExacting/External/Kunen1971/README.md) | [`SetModel.kunen_inconsistency`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/KunenInconsistency.lean#L136) |
+| Fine ultrafilters and embeddings of the universe | [Bagaria and Magidor](CoverExacting/External/BagariaMagidor/README.md) | [`SetModel.IsFineUltrafilter.exists_isEmbedding`](CoverExacting/External/BagariaMagidor/Embeddings.lean#L43), [`SetModel.IsEmbedding.exists_isFineUltrafilter`](CoverExacting/External/BagariaMagidor/Embeddings.lean#L67) |
+| Splitting stationary sets in `HOD_{Y}` | [Solovay](CoverExacting/External/Solovay1971/README.md) | [`SetModel.solovay_splitting`](https://github.com/vltanh/lean4-set-model/blob/4bc5e18c9cf44e5aa6e29ccebf4f2b4224d47f30/SetModel/Embeddings/Splitting.lean#L188) |
 
 ## What the audit found
 
@@ -70,7 +72,7 @@ The results of the paper hold, with the definitions of the source. The full list
 
 ## Building
 
-The project uses the Lean release in [`lean-toolchain`](lean-toolchain), Mathlib, and the package [lean4-set-model](https://github.com/vltanh/lean4-set-model): set theory in models of ZF and ZFC, with definability, ordinal definability, large cardinals and reflection. The names that begin with `SetModel.` are in that package, or extend its
+The project uses the Lean release in [`lean-toolchain`](lean-toolchain), Mathlib, and the package [lean4-set-model](https://github.com/vltanh/lean4-set-model): set theory in models of ZF and ZFC. The general set theory comes from it: definability, ordinal definability, large cardinals, satisfaction with a predicate, closed unbounded and stationary sets, cardinals of inner models, elementary embeddings, ultrapowers of the universe by `ω₁`-complete ultrafilters, and reflection. The names that begin with `SetModel.` are in that package, or extend its
 namespaces.
 
 ```sh
@@ -88,8 +90,7 @@ The files for the [Palomar](https://palomar-registry.org) registry are in [`palo
 | Directory | Contents |
 | --- | --- |
 | [`CoverExacting/`](CoverExacting) | the paper, by section, with its definitions in [`Defs.lean`](CoverExacting/Defs.lean) |
-| [`CoverExacting/Basic/`](CoverExacting/Basic) | set theory on top of the package: satisfaction with a predicate, closed unbounded and stationary sets, cardinals of inner models, ultrapowers of the universe by `ω₁`-complete ultrafilters |
-| [`CoverExacting/External/`](CoverExacting/External) | the cited results, by source |
+| [`CoverExacting/External/`](CoverExacting/External) | the cited results, by source: their proofs, or notes on the proofs in the package |
 | [`palomar/CoverExacting/`](palomar/CoverExacting) | the Challenge, the Solution and their configuration |
 | [`docs/CoverExacting/`](docs/CoverExacting) | the report, the credits and the routes of the proofs |
 | [`scripts/`](scripts) | the audit, the route check and the tools for the documents |

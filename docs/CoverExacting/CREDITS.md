@@ -15,7 +15,7 @@ How it was made:
 
 - The main session read the TeX source and the sources that the paper cites, made the inventory of the claims and citations, and chose the setting: an arbitrary model of first-order ZFC, with the package [lean4-set-model](https://github.com/vltanh/lean4-set-model).
 - The main session wrote the definitions, the statements and the Challenge. One sub-agent compared them with the paper and its sources before the proofs were written.
-- The main session wrote the proofs of the paper's results and of the cited results, the general theory in [`CoverExacting/Basic/`](../../CoverExacting/Basic), and the Solution.
+- The main session wrote the proofs of the paper's results and of the cited results, the general set theory under them, and the Solution.
 - One sub-agent compared the proofs with the paper's arguments. After its report, the claims in the proofs of Proposition 3.1 and Theorem 3.2 were proved again through the paper's intermediate steps.
 - One sub-agent compared the cited results with their sources. After its report, the attributions of the arguments for Solovay's fact, the `ω`-Jónsson functions and the characterization by embeddings were corrected.
 - One sub-agent searched the literature. The main session wrote the report.
@@ -37,3 +37,7 @@ Figures, from the start (2026-12-26 08:35 PST) to the commit that completes [`RE
 | Model calls | Claude Opus 5.6: 386 |
 
 The figures come from the transcript of the session (`session_stats.py` of the skill). They leave out what came after that commit: these credits, the metadata of the submission and the last checks.
+
+## The general set theory from SetModel (2026-12-26)
+
+The general set theory of the first formalization, with the Kunen inconsistency and Solovay's splitting, became part of the package [lean4-set-model](https://github.com/vltanh/lean4-set-model), in its folder `SetModel/Embeddings/`, and the project takes it from there.
